@@ -1,0 +1,143 @@
+import numpy as np
+import pandas as pd
+import pytest
+
+from headroom import model as M
+
+
+def hours(n, start="2024-01-01"):
+    return pd.date_range(start, periods=n, freq="h")
+
+
+def test_curtailment_is_clipped_between_zero_and_load():
+    m = np.array([-500.0, 0.0, 300.0, 1000.0, 5000.0])
+    c = M.curtailment(m, 1000.0)
+    assert c.tolist() == [1000.0, 1000.0, 700.0, 0.0, 0.0]
+
+
+def test_curtail_rate_matches_hand_calculation():
+    # 100 hours, margin 400 MW in 10 of them, ample otherwise.
+    m = np.full(100, 1e6)
+    m[:10] = 400.0
+    # a 1000 MW load sheds 600 MW for 10 of 100 hours = 6% of its energy
+    assert M.curtail_rate(m, 1000.0) == pytest.approx(0.06)
+    assert M.curtail_rate(m, 400.0) == 0.0
+
+
+def test_headroom_inverts_curtail_rate():
+    rng = np.random.default_rng(0)
+    m = rng.gamma(4.0, 3000.0, size=8760)
+    for rate in (0.001, 0.005, 0.02):
+        L = M.headroom(m, rate)
+        assert M.curtail_rate(m, L) == pytest.approx(rate, rel=1e-3)
+        assert M.curtail_rate(m, L * 1.05) > rate
+
+
+def test_headroom_is_monotone_in_rate_and_zero_when_floor_already_breached():
+    rng = np.random.default_rng(1)
+    m = rng.normal(8000, 3000, size=8760)
+    hs = [M.headroom(m, r) for r in M.RATES]
+    assert hs == sorted(hs)
+    # 5% of hours already below the floor: nothing fits at a 1% budget
+    m2 = np.full(1000, 5000.0)
+    m2[:50] = -1.0
+    assert M.headroom(m2, 0.01) == 0.0
+    assert M.headroom(m2, 0.06) > 0.0
+
+
+def test_headroom_closed_form_uniform_margin():
+    # margin uniform on [0, A]: rate(L) = L / (2A) for L <= A, so L = 2*A*rate
+    A = 10_000.0
+    m = np.linspace(0, A, 200_001)
+    assert M.headroom(m, 0.01) == pytest.approx(2 * A * 0.01, rel=1e-3)
+
+
+def test_events_split_merge_and_measure():
+    idx = hours(24)
+    m = pd.Series(1e6, index=idx)
+    m.iloc[2:5] = 0.0      # 3 h, full curtailment
+    m.iloc[7:8] = 500.0    # 1 h, half curtailment, 2 clear hours after the first
+    ev = M.events(m, 1000.0)
+    assert len(ev) == 2
+    assert ev.hours.tolist() == [3.0, 1.0]
+    assert ev.mwh.tolist() == [3000.0, 500.0]
+    assert ev.depth.tolist() == [1.0, 0.5]
+    merged = M.events(m, 1000.0, merge_gap_h=2)
+    assert len(merged) == 1 and merged.hours.iloc[0] == 6.0
+    assert merged.mwh.iloc[0] == 3500.0
+
+
+def test_events_break_on_missing_hours():
+    idx = hours(10).delete([4, 5])
+    m = pd.Series(0.0, index=idx)
+    assert len(M.events(m, 100.0)) == 2
+
+
+def test_event_stats_energy_share_equals_curtail_rate():
+    rng = np.random.default_rng(2)
+    m = pd.Series(rng.gamma(3.0, 2500.0, size=8760), index=hours(8760))
+    L = 4000.0
+    st = M.event_stats(m, L)
+    assert st.energy_share == pytest.approx(M.curtail_rate(m.values, L))
+
+
+def test_seasonal_margin_is_zero_at_the_seasonal_peak():
+    idx = hours(8760, "2023-01-01")
+    load = 40_000 + 20_000 * np.sin(np.arange(8760) / 8760 * 2 * np.pi) ** 2
+    h = pd.DataFrame({"load": load, "gen_wind": 0.0, "gen_solar": 0.0}, index=idx)
+    m = M.margin_seasonal(h, by="season")
+    assert m.min() == 0.0
+    assert (m >= 0).all()
+    # each season has its own peak hour with zero margin (Jan-Feb and Dec belong to different winters)
+    assert (m == 0).sum() >= 4
+
+
+def test_recommit_margin_never_below_as_operated():
+    rng = np.random.default_rng(3)
+    idx = hours(2000)
+    h = pd.DataFrame({
+        "load": 50_000 + rng.normal(0, 5000, 2000),
+        "gen_wind": rng.uniform(0, 20_000, 2000),
+        "gen_solar": rng.uniform(0, 10_000, 2000),
+        "rtolcap_min": rng.uniform(3000, 15_000, 2000),
+        "rtoffcap_min": rng.uniform(0, 5000, 2000),
+    }, index=idx)
+    h["rtotcap_min"] = h.rtolcap_min + h.rtoffcap_min
+    a = M.margin_as_operated(h, 3000.0)
+    r = M.margin_recommit(h, 3000.0)
+    assert (r >= a - 1e-9).all()
+    # at the hour of maximum online capability the two agree
+    cap = M.net_load(h) + h.rtolcap_min
+    t = cap.idxmax()
+    assert r[t] == pytest.approx(a[t])
+
+
+def test_battery_covers_short_events_and_respects_energy():
+    m = np.full(200, 5000.0)
+    m[50:53] = 0.0  # one 3-hour full curtailment of a 1000 MW load
+    L = 1000.0
+    assert M.battery_coverage(m, L, energy_h=4.0, rte=1.0)["energy_covered"] == pytest.approx(1.0)
+    half = M.battery_coverage(m, L, energy_h=1.5, rte=1.0)
+    assert half["energy_covered"] == pytest.approx(0.5)
+    assert M.battery_hours_needed(m, L, rte=1.0) == pytest.approx(3.0, abs=1e-3)
+
+
+def test_battery_cannot_recharge_without_spare_margin():
+    m = np.full(100, 1000.0)   # grid can serve the 1000 MW load but has nothing spare
+    m[10:12] = 0.0
+    m[20:22] = 0.0
+    L = 1000.0
+    r = M.battery_coverage(m, L, energy_h=2.0, rte=1.0)
+    assert r["energy_covered"] == pytest.approx(0.5)   # second event finds it empty
+    m[12:20] = 3000.0          # spare margin between the events: it refills
+    r = M.battery_coverage(m, L, energy_h=2.0, rte=1.0)
+    assert r["energy_covered"] == pytest.approx(1.0)
+
+
+def test_battery_round_trip_losses_raise_required_energy():
+    m = np.full(100, 5000.0)
+    m[10:14] = 0.0
+    lossless = M.battery_hours_needed(m, 1000.0, rte=1.0)
+    lossy = M.battery_hours_needed(m, 1000.0, rte=0.81)
+    assert lossless == pytest.approx(4.0, abs=1e-3)
+    assert lossy == pytest.approx(4.0 / 0.9, abs=1e-2)
