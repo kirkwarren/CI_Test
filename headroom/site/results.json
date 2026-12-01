@@ -1376,6 +1376,26 @@
     }
    }
   },
+  "spare_online": {
+   "0": {
+    "2024": {
+     "0.001": 250,
+     "0.0025": 405,
+     "0.005": 555,
+     "0.01": 769,
+     "0.02": 1084,
+     "0.05": 1784
+    },
+    "2025": {
+     "0.001": 220,
+     "0.0025": 325,
+     "0.005": 450,
+     "0.01": 636,
+     "0.02": 904,
+     "0.05": 1517
+    }
+   }
+  },
   "peak_pooled": {
    "0": {
     "2015": {
@@ -2718,6 +2738,25 @@
    "hours_at_floor_with_load": 249
   }
  },
+ "uri": {
+  "hours": 72,
+  "below_6500": 67,
+  "below_3000": 36
+ },
+ "interval_counting": {
+  "2019": {
+   "3000": 2517,
+   "6500": 0
+  },
+  "2024": {
+   "3000": 7717,
+   "6500": 2966
+  },
+  "2025": {
+   "3000": 9658,
+   "6500": 5300
+  }
+ },
  "composition": {
   "2024": {
    "tightest_100": {
@@ -2735,7 +2774,10 @@
     "thermal_off_available": 2532,
     "thermal_on_outage": 9627,
     "battery_power_online": 5263,
-    "battery_output": 1449
+    "battery_output": 1449,
+    "thermal_award_total": 2034,
+    "battery_share_of_reported": 0.4438,
+    "battery_and_load_share_of_reported": 0.6662
    },
    "all_hours": {
     "thermal_spare": 6351,
@@ -2752,7 +2794,10 @@
     "thermal_off_available": 13388,
     "thermal_on_outage": 8761,
     "battery_power_online": 5242,
-    "battery_output": 249
+    "battery_output": 249,
+    "thermal_award_total": 1006,
+    "battery_share_of_reported": 0.2306,
+    "battery_and_load_share_of_reported": 0.3293
    },
    "hours": 8231,
    "first": "2024-01-24 00:00:00",
@@ -2774,7 +2819,10 @@
     "thermal_off_available": 3028,
     "thermal_on_outage": 11400,
     "battery_power_online": 10088,
-    "battery_output": 4195
+    "battery_output": 4195,
+    "thermal_award_total": 1080,
+    "battery_share_of_reported": 0.5643,
+    "battery_and_load_share_of_reported": 0.7251
    },
    "all_hours": {
     "thermal_spare": 5664,
@@ -2791,12 +2839,33 @@
     "thermal_off_available": 12319,
     "thermal_on_outage": 10324,
     "battery_power_online": 9332,
-    "battery_output": 570
+    "battery_output": 570,
+    "thermal_award_total": 518,
+    "battery_share_of_reported": 0.358,
+    "battery_and_load_share_of_reported": 0.4524
    },
    "hours": 8111,
    "first": "2025-01-01 00:00:00",
    "last": "2025-12-04 23:00:00"
   }
+ },
+ "outages": {
+  "by_month": {
+   "1": 4342,
+   "2": 3984,
+   "3": 15691,
+   "4": 16878,
+   "5": 13071,
+   "6": 7912,
+   "7": 4935,
+   "8": 5220,
+   "9": 5454,
+   "10": 10403,
+   "11": 14877,
+   "12": 9533
+  },
+  "mar_apr_nov_mean": 15814,
+  "jul_aug_mean": 5077
  },
  "heatmaps": {
   "2015-2019": [

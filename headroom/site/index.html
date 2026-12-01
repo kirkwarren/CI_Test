@@ -122,10 +122,10 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
   <header>
     <div class="kicker">ERCOT · measured reserves, 2015 – 2025</div>
     <h1>How much new load can the Texas grid take if the load can step back?</h1>
-    <p class="lede">As of mid-2026 ERCOT was tracking about 474 GW of large loads asking to connect to a grid whose all-time peak is 91 GW. A widely cited method says about 10 GW of it could connect today if it agreed to curtail half a percent of the time. ERCOT's own reserve record, read every five minutes for eleven years and unit by unit for the last two, supports a smaller number, and shows that almost all of it rests on batteries.</p>
+    <p class="lede">As of mid-2026 ERCOT was tracking about 474 GW of large loads asking to connect to a grid whose all-time peak is 91 GW. The method behind a widely cited national estimate, applied to ERCOT, says about 10 GW of it could connect today if it gave up half a percent of its energy. ERCOT's own reserve record, read every five minutes for eleven years and unit by unit for the last two, supports a smaller number, and shows that the recent growth in it is battery power.</p>
     <div class="figures">
-      <div class="figure"><div class="num"><span data-v="lo25">–</span> – <span data-v="hi25">–</span><small>GW</small></div><div class="cap">of new round-the-clock load fit in 2025, curtailing 0.5% of its energy, without touching capacity promised to reserves. The low end counts thermal plants only, the high end spare battery power too.</div></div>
-      <div class="figure"><div class="num"><span data-v="batshare25">–</span></div><div class="cap">of the reserves ERCOT reported in 2025's 100 tightest hours were batteries or interruptible customers. Gas, coal and hydro plants had <span class="v" data-v="thspare25">–</span> GW to spare.</div></div>
+      <div class="figure"><div class="num"><span data-v="lo25">–</span> – <span data-v="hi25">–</span><small>GW</small></div><div class="cap">of new round-the-clock load fit in 2025, curtailing 0.5% of its energy, without touching capacity that carries a reserve award. The low end counts thermal plants, including ones that were off but available. The high end adds spare battery power.</div></div>
+      <div class="figure"><div class="num"><span data-v="batshare25">–</span></div><div class="cap">of the reserves ERCOT reported in 2025's 100 tightest hours were batteries (<span class="v" data-v="batonly25">–</span>) or interruptible customers. Thermal plants on line had <span class="v" data-v="thspare25">–</span> GW free.</div></div>
       <div class="figure"><div class="num"><span data-v="in4cp25">–</span><small>of 100</small></div><div class="cap">of 2025's tightest hours fell in the summer-afternoon window that 4CP transmission charges reward loads for avoiding. In 2019 it was <span class="v" data-v="in4cp19">–</span>.</div></div>
     </div>
   </header>
@@ -134,7 +134,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     <h2>How much fits</h2>
     <div class="prose">
       <p>The test: add a flat load of a given size to every hour of a past year. In any hour where that would have pushed ERCOT's operating reserves below a floor, the load curtails by the shortfall. The chart shows the largest load whose curtailed energy stays within the budget you pick.</p>
-      <p>The floor matters more than anything else. With 6,500 MW held back, nothing fit before 2024, <span class="v" data-v="h24w">–</span> GW fit in 2024 and <span class="v" data-v="h25w">–</span> GW in 2025. Let the load run reserves down to 3,000 MW, the level at which ERCOT issues a Watch, and the 2025 figure is <span class="v" data-v="h25e">–</span> GW. That second number is an outer bound, not a plan: a load that size would have held reserves under 6,500 MW for <span class="v" data-v="exp25">–</span> hours of 2025, against <span class="v" data-v="exp25act">–</span> in reality, and pinned them at 3,000 MW, where prices sit at the cap, for <span class="v" data-v="exp25floor">–</span>.</p>
+      <p>The floor matters more than anything else. With 6,500 MW held back, nothing fit before 2024, <span class="v" data-v="h24w">–</span> GW fit in 2024 and <span class="v" data-v="h25w">–</span> GW in 2025. Let the load run reserves down to 3,000 MW, numerically ERCOT's Watch level, and the 2025 figure is <span class="v" data-v="h25e">–</span> GW. That second number is an outer bound, not a plan: a load that size would have held reserves under 6,500 MW for <span class="v" data-v="exp25">–</span> hours of 2025, against <span class="v" data-v="exp25act">–</span> in reality, and pinned them at 3,000 MW, where prices sit at the cap, for <span class="v" data-v="exp25floor">–</span>.</p>
       <p>The published seasonal-peak method (Norris et al., 2025) compares hourly demand with the highest summer and winter peaks of 2016 – 2024. Applied to ERCOT it gives <span class="v" data-v="pub05">–</span> GW at a 0.5% budget, more than measured reserves support in any year under either floor. Most of that is an artefact of pooling a growing system: 2016 on its own "has room" for <span class="v" data-v="pub2016">–</span> GW, 2024 for <span class="v" data-v="pub2024">–</span>. The method also cannot see outages. During the Winter Storm Uri load shed it reports an average of <span class="v" data-v="puburi">–</span> GW of room.</p>
     </div>
     <div class="controls">
@@ -153,20 +153,21 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
   <section id="made-of">
     <h2>What the reserves are made of</h2>
     <div class="prose">
-      <p>ERCOT's reserve figure is one number. Its unit-level dispatch disclosure, published 60 days after each operating day, shows what is inside it. In the 100 tightest hours of 2025, the gas, coal and hydro plants that were on line had <span class="v" data-v="thhead25">–</span> GW of headroom between them, and <span class="v" data-v="thprom25">–</span> GW of that was promised to an ancillary service. About <span class="v" data-v="thout25">–</span> GW of thermal capacity was on outage. Three quarters of the reported reserve was battery power and customers who can be interrupted.</p>
-      <p>So the grid's tight hours are physically tight. Thermal plants on line were producing <span class="v" data-v="thrun25">–</span> GW of the <span class="v" data-v="thcap25">–</span> GW they could; only about <span class="v" data-v="thidle25">–</span> GW more was available and not running. What grew was not spare generation but batteries: <span class="v" data-v="bathsl24">–</span> GW on line in the tight hours of 2024, <span class="v" data-v="bathsl25">–</span> GW in 2025. They hold power in reserve with a limited amount of energy behind it. Counting only capacity that no one has promised to a reserve service, the largest flat load at a 0.5% budget in 2025 was <span class="v" data-v="sp25th">–</span> GW on thermal plants alone, hardly more than in 2024, and <span class="v" data-v="sp25all">–</span> GW if spare battery power is counted as if it could run indefinitely.</p>
+      <p>ERCOT's reserve figure is one number. Its unit-level dispatch disclosure, published 60 days after each operating day, shows what is inside it. In the 100 tightest hours of 2025, the gas, coal and hydro plants that were on line had <span class="v" data-v="thhead25">–</span> GW of headroom between them, and <span class="v" data-v="thprom25">–</span> GW of that was promised to an ancillary service. About <span class="v" data-v="thout25">–</span> GW of thermal capacity was on outage. Batteries were <span class="v" data-v="batonly25">–</span> of the reported reserve, and customers who can be interrupted most of the rest.</p>
+      <p>So the grid's tight hours are physically tight. Thermal plants on line were producing <span class="v" data-v="thrun25">–</span> GW of the <span class="v" data-v="thcap25">–</span> GW they could. Another <span class="v" data-v="thidle25">–</span> GW was off but available: some of it quick-start units already counted in the reserve figure, the rest cold units that need hours of notice. What grew was batteries, from <span class="v" data-v="bathsl24">–</span> GW on line in the tight hours of 2024 to <span class="v" data-v="bathsl25">–</span> GW in 2025. They hold power in reserve with a limited amount of energy behind it.</p>
+      <p>Counting only capacity with no reserve award, the largest flat load at a 0.5% budget in 2025 was <span class="v" data-v="sp25on">–</span> GW on thermal plants already running, <span class="v" data-v="sp25th">–</span> GW if every available cold unit could be started in time, and <span class="v" data-v="sp25all">–</span> GW if spare battery power is counted as if it could run indefinitely. The first two are about what they were in 2024. Only the third grew.</p>
     </div>
     <figure>
       <div class="chart">
         <div class="legend" id="legend-comp"></div>
         <div id="chart-comp"></div>
       </div>
-      <figcaption>Average make-up of reported reserves in each year's 100 tightest hours, GW. "Promised" capacity carries an ancillary-service obligation (regulation, responsive reserve, contingency reserve or non-spin). Unit-level data starts on January 24, 2024.</figcaption>
+      <figcaption>Average make-up of reported reserves in each year's 100 tightest hours, GW. "Promised" headroom is covered by an ancillary-service award (regulation, responsive reserve, contingency reserve or non-spin). A unit whose award has already been deployed shows no headroom, so those segments understate total obligations. Unit-level data starts on January 24, 2024.</figcaption>
       <details class="table"><summary>Show as a table</summary><div class="scroll" id="table-comp"></div></details>
     </figure>
     <figure>
       <div class="scroll" id="table-ladder"></div>
-      <figcaption>Largest flat load at a 0.5% curtailment budget, GW, counted five ways. The first two leave every reserve obligation intact and differ only in whether spare battery power counts. They bracket the 6,500 MW floor, which was chosen independently.</figcaption>
+      <figcaption>Largest flat load at a 0.5% curtailment budget, GW, counted six ways. The three rows without a reserve award come from unit-level data, which starts on January 24, 2024 and so misses that month's winter storm. They sample one dispatch run every 15 minutes, which flatters them by roughly 6 to 10%.</figcaption>
     </figure>
   </section>
 
@@ -179,8 +180,9 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
         <div class="field"><label for="c-year">Year</label><select id="c-year"></select></div>
         <div class="field"><label for="c-method">Measure</label><select id="c-method">
           <option value="reserve">Reported reserves</option>
-          <option value="spare_all">Unpromised, with batteries (2024 – 25)</option>
-          <option value="spare_thermal">Unpromised, thermal only (2024 – 25)</option>
+          <option value="spare_all">No award, plus batteries (2024 – 25)</option>
+          <option value="spare_thermal">No award, thermal incl. off-line (2024 – 25)</option>
+          <option value="spare_online">No award, thermal on line (2024 – 25)</option>
           <option value="peak">Published peak method</option></select></div>
         <div class="field"><label for="c-floor">Reserve floor</label><select id="c-floor"></select></div>
         <div class="field"><label for="c-batt">On-site battery <span class="readout" id="c-batt-out"></span></label><input type="range" id="c-batt" min="0" max="12" step="0.5" value="2"></div>
@@ -197,7 +199,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
   <section id="when">
     <h2>The tight hours moved, and the price signal did not follow</h2>
     <div class="prose">
-      <p>Through 2019 the grid was shortest on summer afternoons, when demand peaked. Solar now covers those hours. Since 2023 the short hours are the ones just after sunset, and since 2024 most of them are not in summer at all: they fall on spring and autumn evenings, when plants are out for maintenance. In 2025 the 100 tightest hours had net demand of about <span class="v" data-v="tnet25">–</span> GW, well under the <span class="v" data-v="topnet25">–</span> GW of the year's 100 highest hours.</p>
+      <p>Through 2019 the grid was shortest on summer afternoons, when demand peaked. Solar now covers those hours. Since 2023 the short hours are the ones just after sunset, and since 2024 most of them are not in summer at all: they fall on spring and autumn evenings, when plants are out for maintenance. Thermal outages averaged <span class="v" data-v="outsf">–</span> GW in March, April and November of 2024 and 2025, against <span class="v" data-v="outsu">–</span> GW in July and August. In 2025 the 100 tightest hours had net demand of about <span class="v" data-v="tnet25">–</span> GW, well under the <span class="v" data-v="topnet25">–</span> GW of the year's 100 highest hours.</p>
     </div>
     <figure>
       <div class="chart"><div class="multiples" id="heat-eras"></div></div>
@@ -222,7 +224,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
       <div class="prose">
         <p>Under either floor, and in every year except 2021, the typical curtailment lasts two to four hours and the longest between <span class="v" data-v="maxlo">–</span> and <span class="v" data-v="maxhi">–</span> hours. A half-percent energy budget sounds small but it is spread thin: for the <span class="v" data-v="h25w">–</span> GW load in 2025 it meant <span class="v" data-v="ev25">–</span> separate events on <span class="v" data-v="days25">–</span> days, nearly all between 6 and 10 pm.</p>
         <p>That is the shape a battery at the load can cover. In 2025, <span class="v" data-v="bat25">–</span> hours of on-site storage would have carried the load through all of it; in 2024, <span class="v" data-v="bat24">–</span> hours. Storage at the load is not the same as leaning on the grid's batteries: it is energy the load has set aside for itself.</p>
-        <p>Winter Storm Uri is the exception that sizing has to respect. In February 2021 reserves stayed below the floor for most of three days. No battery covers that. A load that wants to run through an event like it needs fuel on site, or has to accept being off.</p>
+        <p>Winter Storm Uri is the exception that sizing has to respect. From February 15 to 17, 2021, reserves were below 6,500 MW for <span class="v" data-v="uriw">–</span> of 72 hours and below 3,000 MW for <span class="v" data-v="urie">–</span>. No battery covers that. A load that wants to run through an event like it needs fuel on site, or has to accept being off.</p>
       </div>
       <figure>
         <div class="chart">
@@ -253,9 +255,9 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
       <li><b>It is the grid as it was, not as it will be.</b> Each figure describes one past year. Through October 2026 average demand was <span class="v" data-v="ld26">–</span> GW higher than in the same months of 2025 and peak demand net of wind and solar was <span class="v" data-v="np26">–</span> GW higher, while battery output peaked <span class="v" data-v="st26">–</span> GW higher. ERCOT's new market design reports reserves differently, so 2026 cannot be put on the chart; part of the 2025 room has certainly been used.</li>
       <li><b>Batteries run out, and this cannot see how full they were.</b> The disclosure gives each battery's power, not its state of charge. Counting spare battery power as usable gives an upper figure; ignoring it gives a lower one. A sustained evening event sits nearer the lower.</li>
       <li><b>Reported reserves include customers.</b> About <span class="v" data-v="lr25">–</span> GW of the 2025 figure is load that has agreed to be interrupted, not generation.</li>
-      <li><b>Generators respond to load they know is coming.</b> Outside the tight hours more plant would be committed than the record shows. In the tight hours the unit data shows there was none left to commit.</li>
+      <li><b>Cold plants need notice.</b> The thermal figure that includes off-line units assumes every one of them could be started in time for every tight hour, which needs perfect foresight. The on-line figure assumes none could. Outside the tight hours far more plant is available than either shows.</li>
       <li><b>Eleven years is a short weather record</b>, and 2024 and 2025 had mild summers. At the 100 hours of highest net demand, 2025 ran <span class="v" data-v="wxnet">–</span> GW below 2023 while capability was <span class="v" data-v="wxcap">–</span> GW higher, so more than half of the gain since 2023 in those hours came from lower demand.</li>
-      <li><b>Hourly bookkeeping.</b> Curtailment is counted on the worst five-minute reading in each hour, which is conservative; counting interval by interval would raise the figures by roughly a tenth to a quarter.</li>
+      <li><b>Hourly bookkeeping.</b> On the reserve measures an hour counts as its worst five-minute reading. Counting every reading separately raises the 2025 figures to <span class="v" data-v="ic25w">–</span> GW at the 6,500 MW floor and <span class="v" data-v="ic25e">–</span> GW at 3,000 MW.</li>
     </ul>
   </section>
 
@@ -389,6 +391,9 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
       ld26: gw(stress[2026].mean_load - stress[2025].mean_load), np26: gw(stress[2026].net_p999 - stress[2025].net_p999),
       st26: gw(stress[2026].storage_max - stress[2025].storage_max),
       nsced: fmt(R.meta.intervals_with_reserves),
+      uriw: fmt(R.uri.below_6500), urie: fmt(R.uri.below_3000),
+      ic25w: gw(R.interval_counting[2025]["6500"]), ic25e: gw(R.interval_counting[2025]["3000"]),
+      outsf: fmt((R.outages.mar_apr_nov_mean || 0) / 1000), outsu: fmt((R.outages.jul_aug_mean || 0) / 1000),
       tnet25: fmt(cap[2025].tight_net / 1000), topnet25: fmt(cap[2025].top_net / 1000),
       wxnet: gw(cap[2023].top_net - cap[2025].top_net), wxcap: gw(cap[2025].top_capability - cap[2023].top_capability),
     };
@@ -402,14 +407,14 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     ];
     const c25 = comp(2025);
     if (c25) {
-      const total = PARTS.reduce((a, p) => a + c25[p.k], 0);
       Object.assign(V, {
-        batshare25: pct((c25.battery_spare + c25.battery_promised + c25.interruptible_load) / total, 0),
+        batshare25: pct(c25.battery_and_load_share_of_reported, 0),
         thspare25: gw(c25.thermal_spare), thhead25: gw(c25.thermal_spare + c25.thermal_promised),
         thprom25: gw(c25.thermal_promised), thout25: fmt(c25.thermal_on_outage / 1000), bathsl25: fmt(c25.battery_power_online / 1000),
         lo25: gw(H("spare_thermal", 0, 2025, 0.005)), hi25: gw(H("spare_all", 0, 2025, 0.005)),
-        lr25: gw(c25.interruptible_load),
-        thrun25: fmt(c25.thermal_running / 1000), thcap25: fmt(c25.thermal_online_capability / 1000), thidle25: fmt(c25.thermal_off_available / 1000),
+        lr25: gw(c25.interruptible_load), batonly25: pct(c25.battery_share_of_reported, 0),
+        sp25on: gw(H("spare_online", 0, 2025, 0.005)),
+        thrun25: gw(c25.thermal_running), thcap25: gw(c25.thermal_online_capability), thidle25: fmt(c25.thermal_off_available / 1000),
         bathsl24: comp(2024) ? fmt(comp(2024).battery_power_online / 1000) : "–",
         sp25th: gw(H("spare_thermal", 0, 2025, 0.005)), sp25all: gw(H("spare_all", 0, 2025, 0.005)),
         unitdays: "January 24, 2024 to December 4, 2025",
@@ -443,7 +448,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
         hover(hit, el => { tipTitle(el, r.y + (r.y === 2025 ? " (to Dec 4)" : "")); tipRow(el, "var(--s1)", "Reserves kept above 6,500 MW", gw(r.w) + " GW"); tipRow(el, "var(--s2)", "Reserves run down to 3,000 MW", gw(r.e) + " GW"); tipRow(el, "var(--s3)", "Published method, pooled", gw(pub) + " GW"); });
       });
       const u = svg("text", { x: f.x0 - 30, y: 12 }, f.s); u.textContent = "GW";
-      table($("#table-fits"), ["Year", "Reserves kept above 6,500 MW", "Reserves run down to 3,000 MW", "Unpromised capacity, batteries included", "Unpromised capacity, thermal only"],
+      table($("#table-fits"), ["Year", "Reserves kept above 6,500 MW", "Reserves run down to 3,000 MW", "No reserve award, with batteries", "No reserve award, thermal incl. off-line"],
         rows.map(r => { const a = H("spare_all", 0, r.y, state.rate), t = H("spare_thermal", 0, r.y, state.rate); return [r.y, gw(r.w), gw(r.e), a == null ? null : gw(a), t == null ? null : gw(t)]; }));
     }
     responsive(drawFits);
@@ -479,8 +484,9 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     }
     responsive(drawComp);
     table($("#table-ladder"), ["How the room is counted", "2024", "2025"], [
-      ["Unpromised capacity on thermal plants only", "spare_thermal", 0], ["Reported reserves kept above 6,500 MW", "reserve", 6500],
-      ["Unpromised capacity, spare battery power included", "spare_all", 0], ["Reported reserves run down to 3,000 MW (outer bound)", "reserve", 3000],
+      ["No reserve award: thermal plants already on line", "spare_online", 0], ["No reserve award: plus thermal plants off but available", "spare_thermal", 0],
+      ["Reported reserves kept above 6,500 MW", "reserve", 6500], ["No reserve award: plus spare battery power", "spare_all", 0],
+      ["Reported reserves run down to 3,000 MW (outer bound)", "reserve", 3000],
     ].map(r => [r[0], gw(H(r[1], r[2], 2024, 0.005) || 0), gw(H(r[1], r[2], 2025, 0.005) || 0)]).concat([["Published seasonal-peak method, 2016 – 2024 pooled", gw(P.pooled["0.005"]), gw(P.pooled["0.005"])]]));
 
     /* ---- era heatmaps ---- */

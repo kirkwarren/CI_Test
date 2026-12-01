@@ -30,7 +30,9 @@ UA = {"User-Agent": "Mozilla/5.0 (research; headroom-model)"}
 REPORT_TYPE = 13052
 LAST_DAY = dt.date(2025, 12, 4)   # ORDC-era reserve data ends here
 
-# Statuses that count as on-line and dispatchable; matches RTOLHSL to within ~0.5 GW.
+# Statuses that count as on line and dispatchable.  The unit sum runs a median 1.0 GW
+# below RTOLHSL over the whole period (2 GW early 2024, 0.4 GW in the tightest runs);
+# base points match.  Excluded: ONTEST, ONRUC, STARTUP, SHUTDOWN, EMR.
 ONLINE = {"ON", "ONREG", "ONOS", "ONOSREG", "ONFFRRRS", "ONEMR", "ONDSR", "ONDSRREG", "ONHOLD",
           "ONOPTOUT", "ONECRS", "FRRSUP", "ONRR"}
 OFFLINE_AVAILABLE = {"OFF", "OFFNS", "OFFQS"}

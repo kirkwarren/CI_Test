@@ -35,8 +35,8 @@ What follows from that:
   would have been covered by a few hundred megawatts for one to two hours. The proposed
   budget is more than ten times the combined shortfall of all of them, and none of them
   fell more than 450 MW below the line.
-- **A winter deployment is neither.** In Uri, reserves were below the emergency line for
-  most of three days while ERCOT shed up to 20,000 MW. A service sized at 10,800 MWh covers
+- **A winter deployment is neither.** In Uri, PRC was below the emergency line for 44
+  hours over three days while ERCOT shed up to 20,000 MW. A service sized at 10,800 MWh covers
   about half an hour of that at full depth. If the service is meant chiefly for winter, as
   ERCOT's comments suggest, its cost cap and its lack of a maximum deployment duration
   describe two different products, and the rule should say which one it is buying.
@@ -71,21 +71,24 @@ reserves below a floor, the largest load that gives up 0.5% of its energy was:
 
 | How the room is counted | 2024 | 2025 |
 |---|---|---|
-| Unpromised capacity on thermal plants only | 2.1 GW | 2.3 GW |
+| No reserve award: thermal plants already on line | 0.6 GW | 0.5 GW |
+| No reserve award: plus thermal plants off but available | 2.1 GW | 2.3 GW |
 | Reported reserves kept above 6,500 MW | 2.0 GW | 4.0 GW |
-| Unpromised capacity, spare battery power included | 3.5 GW | 5.8 GW |
+| No reserve award: plus spare battery power | 3.5 GW | 5.8 GW |
 | Reported reserves run down to 3,000 MW (outer bound) | 6.9 GW | 8.5 GW |
 
-"Unpromised" capacity comes from ERCOT's unit-level 60-Day SCED Disclosure: each unit's
-high sustained limit, less its dispatch, less whatever it owes to an ancillary service.
+The "no reserve award" rows come from ERCOT's unit-level 60-Day SCED Disclosure: each
+unit's high sustained limit, less its dispatch, less its ancillary-service award. The
+2024 rows start on January 24 and miss that month's winter storm.
 
 - The amount is a few gigawatts. Applying the published seasonal-peak method to ERCOT gives
   about 10 GW at the same curtailment rate, which is more than the reserve record supports
   in any year. With 6,500 MW held back, nothing fit in any year before 2024.
-- Nearly all of it is battery power. In the 100 tightest hours of 2025, thermal plants on
-  line had 1.3 GW of headroom and 11 GW of thermal capacity was on outage; three quarters of
-  reported reserves were batteries or interruptible customers. Thermal-only room did not
-  grow between 2024 and 2025.
+- More than half of it rests on batteries, and all of the growth does. In the 100 tightest
+  hours of 2025, thermal plants on line were producing 45.1 of the 46.6 GW they could;
+  batteries were 56% of reported reserves and interruptible customers another 16%. Room on
+  thermal plants did not grow between 2024 and 2025, and most of it is cold units that
+  would have to be started hours ahead.
 - The flexibility needed is a few hours at a time, in the evening, mostly outside summer
   since 2024: for a 4 GW load in 2025, 72 events on 71 days, none longer than three hours.
   About two hours of storage at the load would have covered it.

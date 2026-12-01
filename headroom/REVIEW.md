@@ -44,8 +44,38 @@ and what changed.
   days from earlier years moves the result by 5% or less, except in 2021.
 - **Transmission.** Not modelled. Stated as the first limit.
 
+## Second review: the unit-level analysis and the prose
+
+The unit-level work was added in response to the first review, so a second reviewer was
+given that code, the raw archives, and all three documents to fact-check.
+
+Confirmed: the reducer matches the raw disclosure exactly at seven dispatch runs on two
+days, for every class and field; all 681 days are present with 96 runs each; no thermal
+capacity is double counted or materially mis-bucketed; the composition figures and the
+unit-level headroom figures reproduce with the reviewer's own code; every table cell in
+README.md and BRIEF.md, the emergency figures, the 4CP figures and the published-method
+figures check against the data.
+
+| Finding | Response |
+|---|---|
+| The "thermal only" figure (2.1 and 2.3 GW) is mostly plant that was off, counted as if it could always be started in time. On plant already on line the figure is about 0.5 GW. The text also said both that 3 GW was available and that none was left to commit. | Accepted. A third unit-level measure, on-line thermal only, is reported beside the other two, and the text says what separates them. The contradiction is removed. |
+| "Almost all of it rests on batteries" overstates. Batteries were 56% of reported reserves in the tight hours, 73% with interruptible customers, and thermal plant supplies 40% of the largest unit-level figure. | Accepted. The claim is now that more than half of the reserve and all of the growth from 2024 to 2025 is batteries. The headline share uses the reported total as its denominator. |
+| The interval-counting caveat ("a tenth to a quarter") is wrong at the 6,500 MW floor, where it is a third to a half. | Fixed. The analysis now computes it and the text quotes the result (5.3 against 4.0 GW for 2025). |
+| The unit sum was said to reproduce on-line capability to within 0.5 GW; over the whole period the median gap is 1.0 GW. | Corrected in the README and the code comment. |
+| The unit-level 2024 figures start on January 24 and miss that month's winter storm, so "did not grow" compares unequal samples. Four runs an hour instead of twelve flatters the unit-level figures by 6 to 10%. | Stated in the table caption and the limits. |
+| Smaller wording errors: "half a percent of the time" (it is energy), "45 of 47 GW" (rounding), a caption claiming the unit-level rows bracket the 6,500 MW floor (false for 2024), 2026 battery growth quoted against the wrong base, "most of three days" for Uri (true at 6,500 MW, not at 3,000). | Each corrected, with the Uri hours now computed (67 and 36 of 72). |
+| "Promised" headroom understates obligations, because a unit whose award has been deployed shows none. | Stated in the chart caption. |
+
+Biases in the unit-level thermal figures that remain, by direction. Overstating: cold units
+counted with perfect foresight; 15-minute sampling; telemetered limits that ignore ramp
+rate and deliverability. Understating: emergency-rated hydro, units in start-up and units
+committed for reliability are excluded; DC ties and behind-the-fence surplus are not in the
+file; planned outages could be rescheduled around a load known in advance.
+
 ## Not reviewed
 
 The price parser was not checked against raw files, and the 2015 – 2016 fuel-mix layout was
-not spot-checked. The unit-level analysis was added after the review and has not had a
-second reader.
+not spot-checked. Claims taken from outside this dataset were not verified here: the size
+of ERCOT's large-load queue, the terms of the proposed rules, the load shed during Winter
+Storm Uri, and the published paper's own ERCOT figure, which could not be reached from the
+build environment.

@@ -21,41 +21,44 @@ than 0.5% of its energy.
 
 | How the room is counted | 2019 | 2023 | 2024 | 2025 (to Dec 4) |
 |---|---|---|---|---|
-| Unpromised capacity on thermal plants only | n/a | n/a | 2.1 GW | 2.3 GW |
+| No reserve award: thermal plants already on line | n/a | n/a | 0.6 GW | 0.5 GW |
+| No reserve award: plus thermal plants off but available | n/a | n/a | 2.1 GW | 2.3 GW |
 | Reported reserves kept above 6,500 MW | 0 | 0 | 2.0 GW | 4.0 GW |
-| Unpromised capacity, spare battery power included | n/a | n/a | 3.5 GW | 5.8 GW |
+| No reserve award: plus spare battery power | n/a | n/a | 3.5 GW | 5.8 GW |
 | Reported reserves run down to 3,000 MW (outer bound) | 2.0 GW | 4.8 GW | 6.9 GW | 8.5 GW |
 | Published seasonal-peak method, 2016-2024 pooled | 10.1 GW | | | |
 
-1. **A few gigawatts fit, not ten.** For 2025 the defensible range is about 2 to 6 GW. The
-   seasonal-peak method of Norris et al. (*Rethinking Load Growth*, 2025), applied to ERCOT,
-   gives 10.1 GW. That is more than measured reserves supported in any year, and most of
-   it comes from pooling a growing system: on the same thresholds 2016 alone "has room"
-   for 24 GW and 2024 for 4.5 GW. The method also reports about 30 GW of room during the
-   Winter Storm Uri load shed.
-2. **The room is made of batteries.** In the 100 tightest hours of 2025, thermal plants on
-   line had 1.3 GW of headroom, with 11 GW of thermal capacity on outage. Three quarters of
-   what ERCOT reported as reserves was battery power or interruptible customers. Thermal
-   plants alone supported 2.1 GW of new load in 2024 and 2.3 GW in 2025; counting spare
-   battery power, 3.5 and 5.8 GW.
+1. **A few gigawatts fit, not ten.** For 2025 the defensible range is about 2 to 6 GW, and
+   only half a gigawatt of that needs no notice and no batteries. The seasonal-peak method
+   of Norris et al. (*Rethinking Load Growth*, 2025), applied to ERCOT, gives 10.1 GW. That
+   is more than measured reserves supported in any year, and most of it comes from pooling
+   a growing system: on the same thresholds 2016 alone "has room" for 24 GW and 2024 for
+   4.5 GW. The method also reports about 30 GW of room during the Winter Storm Uri load
+   shed.
+2. **More than half of the reserve, and all of the recent growth, is batteries.** In the
+   100 tightest hours of 2025, thermal plants on line were producing 45.1 of the 46.6 GW
+   they could. Batteries were 56% of what ERCOT reported as reserves and interruptible
+   customers another 16%. Room on thermal plants was flat from 2024 to 2025 (0.6 and 0.5 GW
+   on line; 2.1 and 2.3 GW if every available cold unit could be started in time). Room
+   counting spare battery power went from 3.5 to 5.8 GW.
 3. **The 3,000 MW figure is an outer bound.** An 8.5 GW load sized that way would have held
    2025 reserves under 6,500 MW for 832 hours, against 1 hour in reality.
 4. **The tight hours moved from summer afternoons to evenings after sunset**, and since 2024
    most are in spring and autumn, when plants are out for maintenance. In 2019, 64 of the
    year's 100 tightest hours fell in the window that 4CP transmission charges reward loads
    for avoiding (June to September, 3 to 6 pm). In 2024 and 2025, none did. In 2025 the hour
-   of monthly peak demand typically had about 20 GW in reserve.
+   of monthly peak demand typically had about 21 GW in reserve.
 5. **Curtailments are short, except in a winter storm.** Two to four hours is typical in
    every year but 2021, and a 4 GW load in 2025 would have been asked to move 72 times on
-   71 days. About two hours of battery at the load covers that. In February 2021 reserves
-   stayed below the floor for most of three days.
+   71 days. About two hours of battery at the load covers that. From February 15 to 17, 2021
+   reserves were below 6,500 MW for 67 of 72 hours.
 6. **The emergency record is thin outside Uri.** PRC was below 2,500 MW (today's Level 1
    emergency line) for 5.8 hours in eleven years outside Uri, never by more than 450 MW,
    with a combined shortfall of about 730 MWh. The proposed Large Load Demand Management
    Service (PUC Project 58482) is budgeted for 10,800 MWh a year.
 
 `BRIEF.md` puts findings 4 to 6 in the form of comments on the two open PUC rulemakings.
-`REVIEW.md` records an independent review of the method and what changed because of it.
+`REVIEW.md` records two independent reviews and what changed because of them.
 
 ## What it does not show
 
@@ -63,14 +66,18 @@ than 0.5% of its energy.
   site can connect.
 - **The future.** Each figure describes one past year. ERCOT's December 2025 market
   redesign stopped publishing these reserve fields, so 2026 is not included. Through
-  October 2026 demand net of wind and solar peaked about 5 GW higher than in 2025 and
-  battery output about 5 GW higher; part of the 2025 room has been used.
+  October 2026 demand net of wind and solar peaked about 5 GW higher than in the same
+  months of 2025 and battery output 4.6 GW higher; part of the 2025 room has been used.
 - **How full the batteries were.** The disclosure gives power, not state of charge. The
   "thermal only" and "batteries included" rows bracket the answer; a sustained evening
   event sits nearer the lower one.
-- **How generators would respond** to load they know is coming. Outside the tight hours
-  more plant would be committed than the record shows. In the tight hours the unit data
-  shows almost none was left.
+- **Whether cold plants could start in time.** The thermal row that includes off-line
+  units assumes perfect foresight; the on-line row assumes none. Outside the tight hours
+  far more plant is available than either shows.
+- **The cost of hourly bookkeeping.** An hour counts as its worst five-minute reading.
+  Counting every reading separately gives 5.3 GW instead of 4.0 at the 6,500 MW floor in
+  2025. The unit-level rows sample one run per 15 minutes, which flatters them by 6 to 10%,
+  and for 2024 they start on January 24, after that month's winter storm.
 - **Weather outside the sample.** Eleven years, with mild summers in 2024 and 2025. More
   than half of the gain in reserves at high-demand hours between 2023 and 2025 came from
   lower net demand.
@@ -87,7 +94,8 @@ energy over `L x hours`. Headroom at a given rate is the largest L that stays wi
 | Margin | Definition | Years |
 |---|---|---|
 | `reserve` | RTOLCAP + RTOFFCAP (lowest five-minute reading in the hour) minus a floor | 2015-2025 |
-| `spare_thermal` | per-unit `HSL - base point - ancillary-service obligation`, summed over thermal plant on line or off but available, plus curtailed wind and solar | 2024-2025 |
+| `spare_online` | per-unit `HSL - base point - ancillary-service award`, summed over thermal plant on line, plus curtailed wind and solar | 2024-2025 |
+| `spare_thermal` | the same plus thermal plant that is off but available | 2024-2025 |
 | `spare_all` | the same plus batteries | 2024-2025 |
 | `peak_pooled` | highest summer / winter hourly demand of 2016-2024 minus demand | 2015-2025 |
 
@@ -127,8 +135,10 @@ the interval-level file (`sced.parquet`, 46 MB, rebuilt by `ingest`).
 - Telemetry glitches (a reserve value or on-line capability that collapses for one
   dispatch run and snaps back, or reads zero or hugely negative) are blanked by `clean_sced`.
 - The unit-level disclosure has one dispatch run per 15 minutes. Units count as on line in
-  the statuses listed in `composition.ONLINE`, which reproduces RTOLHSL to within about
-  0.5 GW; the components sum to within 3% of the reported reserve total in the tight hours.
+  the statuses listed in `composition.ONLINE`. The unit sum runs a median 1.0 GW below
+  RTOLHSL over the period (0.4 GW in the tightest runs); the components sum to within 3%
+  of the reported reserve total in the tight hours. A reviewer matched the reducer to the
+  raw files exactly on two days.
 - Validation against known events: the 2023 hourly peak is 85,464 MW (ERCOT's record was
   85,508 MW); the 2026 peak is 91,134 MW on July 22, matching ERCOT's figure; the days with
   PRC below 2,500 MW include the Level 1 emergencies of August 13 and 15, 2019, Winter

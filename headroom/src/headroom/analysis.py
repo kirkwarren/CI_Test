@@ -29,20 +29,25 @@ URI = ("2021-02-15", "2021-02-18")
 def hourly_composition() -> pd.DataFrame | None:
     """Unit-level disclosure reduced to hourly spare-capacity series.
 
-    spare_thermal  capacity on thermal plant not promised to an ancillary
-                   service: on-line headroom, plus plant that is off but
-                   available, plus curtailed wind and solar.  Lowest SCED run
-                   in the hour.
-    spare_all      the same plus un-promised battery power.
+    spare_online   headroom on thermal plant that is on line and not covered
+                   by an ancillary-service award, plus curtailed wind and
+                   solar.  Usable with no notice.
+    spare_thermal  the same plus thermal plant that is off but available.
+                   Usable only by a load known far enough ahead for cold
+                   units to be started.
+    spare_all      the same plus battery headroom not covered by an award.
+    Each is the lowest of the (15-minute) SCED runs in the hour.
     """
     path = PROC / "composition.parquet"
     if not path.exists():
         return None
     c = pd.read_parquet(path)
-    c["spare_thermal"] = c["thermal_free"] + c["thermal_off_free"] + c["irr_free"]
+    c["spare_online"] = c["thermal_free"] + c["irr_free"]
+    c["spare_thermal"] = c["spare_online"] + c["thermal_off_free"]
     c["spare_all"] = c["spare_thermal"] + c["storage_free"]
     g = c.groupby(c["ts"].dt.floor("h"))
     out = pd.DataFrame({
+        "spare_online": g["spare_online"].min(),
         "spare_thermal": g["spare_thermal"].min(), "spare_all": g["spare_all"].min(),
         "n_runs": g.size(),
     })
@@ -66,10 +71,10 @@ def load_hourly() -> pd.DataFrame:
     if comp is not None:
         h = h.join(comp, how="left")
         # an hour needs most of its dispatch runs to count
-        h.loc[h["n_runs"].fillna(0) < 3, ["spare_thermal", "spare_all"]] = np.nan
+        h.loc[h["n_runs"].fillna(0) < 3, ["spare_online", "spare_thermal", "spare_all"]] = np.nan
     else:
-        h["spare_thermal"] = np.nan
-        h["spare_all"] = np.nan
+        for c in ("spare_online", "spare_thermal", "spare_all"):
+            h[c] = np.nan
     return h
 
 
@@ -80,13 +85,14 @@ def raw_margins(h: pd.DataFrame) -> pd.DataFrame:
     m["recommit"] = M.margin_recommit(h, 0.0, 169).where(h["rtotcap_min"].notna())
     m["spare_all"] = h["spare_all"]
     m["spare_thermal"] = h["spare_thermal"]
+    m["spare_online"] = h["spare_online"]
     m["peak_pooled"] = M.margin_pooled_peak(h, 2016, 2024).reindex(h.index)
     m["peak_year"] = M.margin_seasonal(h, net=False, by="year")
     return m
 
 
 FLOORED = ("reserve", "recommit")           # methods to which a reserve floor applies
-UNFLOORED = ("spare_all", "spare_thermal", "peak_pooled", "peak_year")
+UNFLOORED = ("spare_all", "spare_thermal", "spare_online", "peak_pooled", "peak_year")
 
 
 # ---------------------------------------------------------------- pieces
@@ -209,6 +215,24 @@ def system_exposure(m: pd.DataFrame) -> dict:
     return out
 
 
+def uri_hours(m: pd.DataFrame) -> dict:
+    """Hours of the 72 from February 15 to 17, 2021 with reserves below each floor."""
+    r = m.loc["2021-02-15":"2021-02-17", "reserve"].dropna()
+    return {"hours": int(len(r)), "below_6500": int((r < WHOLE).sum()), "below_3000": int((r < EDGE).sum())}
+
+
+def interval_counting(sced: pd.DataFrame) -> dict:
+    """How much the hourly-minimum convention costs: the same test on every dispatch run."""
+    s = ingest.clean_sced(sced)
+    tot = (s["rtolcap"] + s["rtoffcap"]).dropna()
+    year = s.loc[tot.index, "sced_ts"].dt.year
+    out = {}
+    for y in (2019, 2024, 2025):
+        v = tot[year == y].values
+        out[str(y)] = {str(f): round(M.headroom(v - f, 0.005)) for f in (EDGE, WHOLE)}
+    return out
+
+
 def reserve_composition(h: pd.DataFrame) -> dict:
     """What reported reserves were made of in each year's 100 tightest hours (unit-level years)."""
     out = {}
@@ -237,10 +261,26 @@ def reserve_composition(h: pd.DataFrame) -> dict:
                 "thermal_on_outage": round(float(d["u_thermal_outage_hsl"].mean())),
                 "battery_power_online": round(float(d["u_storage_hsl"].mean())),
                 "battery_output": round(float(d["u_storage_out"].mean())),
+                "thermal_award_total": round(float(d["u_thermal_as_up"].mean())),
+                "battery_share_of_reported": round(float(d["u_storage_head"].mean() / d["rtotcap"].mean()), 4),
+                "battery_and_load_share_of_reported": round(float(
+                    (d["u_storage_head"] + d["rtnclrrrs"] + d["rtclrcap"]).mean() / d["rtotcap"].mean()), 4),
             }
         out[str(year)] = {"tightest_100": parts(tight), "all_hours": parts(g), "hours": int(len(g)),
                           "first": str(g.index.min()), "last": str(g.index.max())}
     return out
+
+
+def outages_by_month(h: pd.DataFrame) -> dict:
+    """Average thermal capacity on outage by calendar month, from unit statuses (2024-2025)."""
+    if "u_thermal_outage_hsl" not in h:
+        return {}
+    u = h[h["u_thermal_outage_hsl"].notna()]
+    by = u.groupby(u.index.month)["u_thermal_outage_hsl"].mean()
+    spring_fall = u[u.index.month.isin([3, 4, 11])]["u_thermal_outage_hsl"].mean()
+    summer = u[u.index.month.isin([7, 8])]["u_thermal_outage_hsl"].mean()
+    return {"by_month": {str(m): round(float(v)) for m, v in by.items()},
+            "mar_apr_nov_mean": round(float(spring_fall)), "jul_aug_mean": round(float(summer))}
 
 
 def heatmaps(m: pd.DataFrame) -> dict:
@@ -408,6 +448,7 @@ def explorer_bundle(h: pd.DataFrame, m: pd.DataFrame) -> dict:
         years[str(year)] = {
             "reserve": _b64(mm["reserve"].values, 10), "peak": _b64(mm["peak_pooled"].values, 10),
             "spare_all": _b64(mm["spare_all"].values, 10), "spare_thermal": _b64(mm["spare_thermal"].values, 10),
+            "spare_online": _b64(mm["spare_online"].values, 10),
             "price": _b64(hh["price"].values, 1),
         }
     return {"scale_mw": 10, "nan": -32768, "years": years}
@@ -434,7 +475,10 @@ def run() -> dict:
         "published": published_method(m),
         "events": event_profiles(m, h),
         "exposure": system_exposure(m),
+        "uri": uri_hours(m),
+        "interval_counting": interval_counting(sced),
         "composition": reserve_composition(h),
+        "outages": outages_by_month(h),
         "heatmaps": heatmaps(m),
         "emergency": emergency_record(sced),
         "peak_alignment": peak_alignment(h),
@@ -460,7 +504,8 @@ if __name__ == "__main__":
     hd = r["headroom"]
     print("largest flat load at 0.5% curtailed energy, GW")
     rows = [("reserves above 3,000", hd["reserve"]["3000"]), ("reserves above 6,500", hd["reserve"]["6500"]),
-            ("spare incl. batteries", hd["spare_all"]["0"]), ("spare thermal only", hd["spare_thermal"]["0"])]
+            ("spare incl. batteries", hd["spare_all"]["0"]), ("spare thermal incl. off", hd["spare_thermal"]["0"]),
+            ("spare thermal on line", hd["spare_online"]["0"])]
     print(" " * 24 + " ".join(str(y) for y in RESERVE_YEARS))
     for name, t in rows:
         print(f"{name:24s}" + " ".join(_gw(t.get(str(y), {}).get("0.005")) for y in RESERVE_YEARS))
