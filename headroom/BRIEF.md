@@ -22,19 +22,19 @@ The record from 2015 to 2025:
 
 | Period | Hours with PRC below 2,500 MW | Shortfall below 2,500 MW |
 |---|---|---|
-| All years, excluding February 14-19, 2021 | 5.8 | about 800 MWh |
+| All years, excluding February 14-19, 2021 | 5.8 | about 730 MWh |
 | Winter Storm Uri, February 14-19, 2021 | 44 | about 26,000 MWh, with firm load shed holding PRC up |
 
 Outside Uri, the sustained events were August 13, 2015 (96 minutes), August 13 and 15, 2019
 (55 and 67 minutes, both declared Level 1 emergencies) and September 6, 2023 (35 minutes,
-a declared Level 2 emergency). The deepest of them fell 450 MW below the line. PRC has not
-been below 2,000 MW for a sustained period in any event other than Uri.
+a declared Level 2 emergency). PRC has not been below 2,000 MW in any event other than Uri.
 
 What follows from that:
 
 - **A summer deployment is small and short.** Every non-winter emergency in eleven years
   would have been covered by a few hundred megawatts for one to two hours. The proposed
-  budget is more than ten times the combined shortfall of all of them.
+  budget is more than ten times the combined shortfall of all of them, and none of them
+  fell more than 450 MW below the line.
 - **A winter deployment is neither.** In Uri, reserves were below the emergency line for
   most of three days while ERCOT shed up to 20,000 MW. A service sized at 10,800 MWh covers
   about half an hour of that at full depth. If the service is meant chiefly for winter, as
@@ -64,31 +64,41 @@ demand: the monthly demand peak is the hour in the table above. A coincident-pea
 that is meant to reward load for being off when the system needs it would have to be
 measured on demand net of wind and solar, or on reserves directly.
 
-## 3. How much flexible load fits, and what flexibility has to look like
+## 3. How much flexible load fits, and what it rests on
 
 Adding a flat load to each past year and curtailing it whenever it would have pushed
-reserves below 3,000 MW:
+reserves below a floor, the largest load that gives up 0.5% of its energy was:
 
-| | 2019 | 2023 | 2024 | 2025 |
-|---|---|---|---|---|
-| Largest load that gives up 0.5% of its energy | 2.0 GW | 4.8 GW | 6.9 GW | 8.5 GW |
-| Same, not counting idle battery power | 2.0 GW | 3.6 GW | 5.3 GW | 5.3 GW |
-| Same, holding 6,500 MW in reserve | 0 | 0 | 2.0 GW | 4.0 GW |
-| Median and longest curtailment at that size | 3 h, 6 h | 2.5 h, 10 h | 2 h, 7 h | 2 h, 5 h |
+| How the room is counted | 2024 | 2025 |
+|---|---|---|
+| Unpromised capacity on thermal plants only | 2.1 GW | 2.3 GW |
+| Reported reserves kept above 6,500 MW | 2.0 GW | 4.0 GW |
+| Unpromised capacity, spare battery power included | 3.5 GW | 5.8 GW |
+| Reported reserves run down to 3,000 MW (outer bound) | 6.9 GW | 8.5 GW |
 
-- The amount is a few gigawatts to somewhat under ten, not tens. It is real, it has grown
-  quickly, and it is small beside a 474 GW queue.
+"Unpromised" capacity comes from ERCOT's unit-level 60-Day SCED Disclosure: each unit's
+high sustained limit, less its dispatch, less whatever it owes to an ancillary service.
+
+- The amount is a few gigawatts. Applying the published seasonal-peak method to ERCOT gives
+  about 10 GW at the same curtailment rate, which is more than the reserve record supports
+  in any year. With 6,500 MW held back, nothing fit in any year before 2024.
+- Nearly all of it is battery power. In the 100 tightest hours of 2025, thermal plants on
+  line had 1.3 GW of headroom and 11 GW of thermal capacity was on outage; three quarters of
+  reported reserves were batteries or interruptible customers. Thermal-only room did not
+  grow between 2024 and 2025.
 - The flexibility needed is a few hours at a time, in the evening, mostly outside summer
-  since 2024. That is within reach of on-site batteries: in 2025, 1.6 hours of storage at
-  the load would have covered all of it; in 2023, about five hours.
+  since 2024: for a 4 GW load in 2025, 72 events on 71 days, none longer than three hours.
+  About two hours of storage at the load would have covered it.
 - None of that holds in a multi-day winter event. Firm-load-shed curtailability and on-site
   fuel are what address that case, and they are a separate requirement from everyday
   flexibility.
 
 ## Limits
 
-System-wide figures only; local transmission is not modelled. Reserve figures include
-battery power that may have little energy behind it, which is why the table gives both
-bounds. Eleven years is a short weather record and the last two summers were mild. ERCOT
-stopped publishing these reserve fields with its December 2025 market redesign, so 2026 is
-not included; demand net of wind and solar peaked about 5 GW higher in 2026 than in 2025.
+System-wide figures only; local transmission is not modelled. Each figure describes one
+past year, not a forecast. The unit-level data gives battery power, not state of charge,
+which is why the table gives a figure with and without batteries. Eleven years is a short
+weather record and the last two summers were mild. ERCOT stopped publishing these reserve
+fields with its December 2025 market redesign, so 2026 is not included; demand net of wind
+and solar peaked about 5 GW higher in 2026 than in 2025. The method and code were reviewed
+independently; see REVIEW.md.

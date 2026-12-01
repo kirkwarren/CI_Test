@@ -101,3 +101,16 @@ def test_clean_sced_removes_spikes_but_keeps_real_scarcity():
     assert out.rtolcap[40:52].min() == 1500.0
     assert np.isnan(out.prc[5]) and np.isnan(out.prc[6])
     assert out.prc.notna().sum() == n - 2
+
+
+def test_clean_sced_drops_a_snapshot_whose_online_capability_collapses():
+    import numpy as np
+    n = 30
+    ts = pd.date_range("2016-07-07 11:00", periods=n, freq="5min")
+    sced = pd.DataFrame({"sced_ts": ts, "lambda": 25.0, "prc": np.full(n, 3400.0),
+                         "rtolcap": np.full(n, 6000.0), "rtoffcap": np.full(n, 2000.0),
+                         "rtolhsl": np.full(n, 59_000.0)})
+    sced.loc[8, ["prc", "rtolhsl", "rtoffcap"]] = [811.0, 43_800.0, 0.0]
+    out = I.clean_sced(sced)
+    assert np.isnan(out.prc[8]) and np.isnan(out.rtolcap[8]) and np.isnan(out.rtoffcap[8])
+    assert out.prc.notna().sum() == n - 1

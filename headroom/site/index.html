@@ -83,7 +83,7 @@ details.table summary { cursor: pointer; width: fit-content; padding: 4px 0; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
 th, td { text-align: right; padding: 6px 12px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
-th:first-child, td:first-child { text-align: left; padding-left: 0; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; white-space: normal; min-width: 9ch; }
 th { font: 500 11px/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); border-bottom-color: var(--axis); vertical-align: bottom; white-space: normal; }
 td.note { text-align: left; white-space: normal; color: var(--ink-2); min-width: 16ch; }
 
@@ -122,10 +122,10 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
   <header>
     <div class="kicker">ERCOT · measured reserves, 2015 – 2025</div>
     <h1>How much new load can the Texas grid take if the load can step back?</h1>
-    <p class="lede">As of mid-2026 ERCOT was tracking about 474 GW of large loads asking to connect to a grid whose all-time peak is 91 GW. Most of the year the grid has room. This page measures how much, using what ERCOT actually held in reserve every five minutes for eleven years, and what a new load would have had to do in the hours when that reserve ran thin.</p>
+    <p class="lede">As of mid-2026 ERCOT was tracking about 474 GW of large loads asking to connect to a grid whose all-time peak is 91 GW. A widely cited method says about 10 GW of it could connect today if it agreed to curtail half a percent of the time. ERCOT's own reserve record, read every five minutes for eleven years and unit by unit for the last two, supports a smaller number, and shows that almost all of it rests on batteries.</p>
     <div class="figures">
-      <div class="figure"><div class="num"><span data-v="h25">–</span><small>GW</small></div><div class="cap">of new round-the-clock load fit in 2025 if it gave up 0.5% of its energy. In 2019 the same test gives <span class="v" data-v="h19">–</span> GW.</div></div>
-      <div class="figure"><div class="num"><span data-v="med25">–</span><small>hours</small></div><div class="cap">median length of a curtailment in 2025 at that size. The longest was <span class="v" data-v="max25">–</span> hours.</div></div>
+      <div class="figure"><div class="num"><span data-v="lo25">–</span> – <span data-v="hi25">–</span><small>GW</small></div><div class="cap">of new round-the-clock load fit in 2025, curtailing 0.5% of its energy, without touching capacity promised to reserves. The low end counts thermal plants only, the high end spare battery power too.</div></div>
+      <div class="figure"><div class="num"><span data-v="batshare25">–</span></div><div class="cap">of the reserves ERCOT reported in 2025's 100 tightest hours were batteries or interruptible customers. Gas, coal and hydro plants had <span class="v" data-v="thspare25">–</span> GW to spare.</div></div>
       <div class="figure"><div class="num"><span data-v="in4cp25">–</span><small>of 100</small></div><div class="cap">of 2025's tightest hours fell in the summer-afternoon window that 4CP transmission charges reward loads for avoiding. In 2019 it was <span class="v" data-v="in4cp19">–</span>.</div></div>
     </div>
   </header>
@@ -133,20 +133,40 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
   <section id="fits">
     <h2>How much fits</h2>
     <div class="prose">
-      <p>The test is simple. Add a flat load of a given size to every hour of a past year. In any hour where that would have pushed ERCOT's operating reserves below a floor, the load curtails by the shortfall. The chart shows the largest load that keeps its curtailed energy within the budget you pick.</p>
-      <p>Measured this way, room for flexible load roughly quadrupled between 2019 and 2025. Batteries and solar are most of the reason, so the answer depends on how much you trust idle batteries to carry a new load: counting them gives <span class="v" data-v="h25">–</span> GW for 2025, ignoring them gives <span class="v" data-v="b25">–</span> GW. The method most published estimates use, which compares load with the year's peak and never looks at reserves, gives <span class="v" data-v="p25">–</span> GW and shows no trend at all.</p>
+      <p>The test: add a flat load of a given size to every hour of a past year. In any hour where that would have pushed ERCOT's operating reserves below a floor, the load curtails by the shortfall. The chart shows the largest load whose curtailed energy stays within the budget you pick.</p>
+      <p>The floor matters more than anything else. With 6,500 MW held back, nothing fit before 2024, <span class="v" data-v="h24w">–</span> GW fit in 2024 and <span class="v" data-v="h25w">–</span> GW in 2025. Let the load run reserves down to 3,000 MW, the level at which ERCOT issues a Watch, and the 2025 figure is <span class="v" data-v="h25e">–</span> GW. That second number is an outer bound, not a plan: a load that size would have held reserves under 6,500 MW for <span class="v" data-v="exp25">–</span> hours of 2025, against <span class="v" data-v="exp25act">–</span> in reality, and pinned them at 3,000 MW, where prices sit at the cap, for <span class="v" data-v="exp25floor">–</span>.</p>
+      <p>The published seasonal-peak method (Norris et al., 2025) compares hourly demand with the highest summer and winter peaks of 2016 – 2024. Applied to ERCOT it gives <span class="v" data-v="pub05">–</span> GW at a 0.5% budget, more than measured reserves support in any year under either floor. Most of that is an artefact of pooling a growing system: 2016 on its own "has room" for <span class="v" data-v="pub2016">–</span> GW, 2024 for <span class="v" data-v="pub2024">–</span>. The method also cannot see outages. During the Winter Storm Uri load shed it reports an average of <span class="v" data-v="puburi">–</span> GW of room.</p>
     </div>
     <div class="controls">
       <div class="field"><span class="lab" id="rate-lab">Curtailment budget</span><div class="seg" id="rate-seg" role="group" aria-labelledby="rate-lab"></div></div>
-      <div class="field"><span class="lab" id="floor-lab">Reserve floor</span><div class="seg" id="floor-seg" role="group" aria-labelledby="floor-lab"></div></div>
     </div>
     <figure>
       <div class="chart">
-        <div class="legend"><span><i class="sw-bar"></i>Measured reserves</span><span><i class="sw-dot"></i>Idle batteries not counted</span><span><i class="sw-dia"></i>Peak-load method</span></div>
+        <div class="legend"><span><i class="sw-bar"></i>Reserves kept above 6,500 MW</span><span><i class="sw-dot"></i>Reserves run down to 3,000 MW (outer bound)</span><span><i class="sw-line" style="background:var(--s3)"></i>Published seasonal-peak method, 2016 – 2024 pooled</span></div>
         <div id="chart-fits"></div>
       </div>
-      <figcaption>Largest flat load, in GW, by year. Reserve data ends on December 4, 2025, when ERCOT changed its market design and stopped publishing these fields, so 2025 is missing its last 27 days. In 2021 Winter Storm Uri alone used up most of any curtailment budget.</figcaption>
+      <figcaption>Largest flat load, in GW, by year. Reserves are on-line reserve capacity plus off-line capacity that can start in 30 minutes, lowest reading in each hour. The data ends on December 4, 2025, when ERCOT changed its market design and stopped publishing these fields. In 2021 Winter Storm Uri alone used up most of any curtailment budget.</figcaption>
       <details class="table"><summary>Show as a table</summary><div class="scroll" id="table-fits"></div></details>
+    </figure>
+  </section>
+
+  <section id="made-of">
+    <h2>What the reserves are made of</h2>
+    <div class="prose">
+      <p>ERCOT's reserve figure is one number. Its unit-level dispatch disclosure, published 60 days after each operating day, shows what is inside it. In the 100 tightest hours of 2025, the gas, coal and hydro plants that were on line had <span class="v" data-v="thhead25">–</span> GW of headroom between them, and <span class="v" data-v="thprom25">–</span> GW of that was promised to an ancillary service. About <span class="v" data-v="thout25">–</span> GW of thermal capacity was on outage. Three quarters of the reported reserve was battery power and customers who can be interrupted.</p>
+      <p>So the grid's tight hours are physically tight. Thermal plants on line were producing <span class="v" data-v="thrun25">–</span> GW of the <span class="v" data-v="thcap25">–</span> GW they could; only about <span class="v" data-v="thidle25">–</span> GW more was available and not running. What grew was not spare generation but batteries: <span class="v" data-v="bathsl24">–</span> GW on line in the tight hours of 2024, <span class="v" data-v="bathsl25">–</span> GW in 2025. They hold power in reserve with a limited amount of energy behind it. Counting only capacity that no one has promised to a reserve service, the largest flat load at a 0.5% budget in 2025 was <span class="v" data-v="sp25th">–</span> GW on thermal plants alone, hardly more than in 2024, and <span class="v" data-v="sp25all">–</span> GW if spare battery power is counted as if it could run indefinitely.</p>
+    </div>
+    <figure>
+      <div class="chart">
+        <div class="legend" id="legend-comp"></div>
+        <div id="chart-comp"></div>
+      </div>
+      <figcaption>Average make-up of reported reserves in each year's 100 tightest hours, GW. "Promised" capacity carries an ancillary-service obligation (regulation, responsive reserve, contingency reserve or non-spin). Unit-level data starts on January 24, 2024.</figcaption>
+      <details class="table"><summary>Show as a table</summary><div class="scroll" id="table-comp"></div></details>
+    </figure>
+    <figure>
+      <div class="scroll" id="table-ladder"></div>
+      <figcaption>Largest flat load at a 0.5% curtailment budget, GW, counted five ways. The first two leave every reserve obligation intact and differ only in whether spare battery power counts. They bracket the 6,500 MW floor, which was chosen independently.</figcaption>
     </figure>
   </section>
 
@@ -155,20 +175,20 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     <p>Pick a size and a year. Everything below is computed in your browser from the hourly record.</p>
     <div class="calc">
       <div class="controls">
-        <div class="field"><label for="c-size">Load size <span class="readout" id="c-size-out"></span></label><input type="range" id="c-size" min="100" max="20000" step="100" value="8000"></div>
+        <div class="field"><label for="c-size">Load size <span class="readout" id="c-size-out"></span></label><input type="range" id="c-size" min="100" max="15000" step="100" value="4000"></div>
         <div class="field"><label for="c-year">Year</label><select id="c-year"></select></div>
-        <div class="field"><label for="c-floor">Reserve floor</label><select id="c-floor"></select></div>
         <div class="field"><label for="c-method">Measure</label><select id="c-method">
-          <option value="asop">Measured reserves</option>
-          <option value="blind">Idle batteries not counted</option>
-          <option value="week">Units online that week stay on</option>
-          <option value="peak">Peak-load method</option></select></div>
+          <option value="reserve">Reported reserves</option>
+          <option value="spare_all">Unpromised, with batteries (2024 – 25)</option>
+          <option value="spare_thermal">Unpromised, thermal only (2024 – 25)</option>
+          <option value="peak">Published peak method</option></select></div>
+        <div class="field"><label for="c-floor">Reserve floor</label><select id="c-floor"></select></div>
         <div class="field"><label for="c-batt">On-site battery <span class="readout" id="c-batt-out"></span></label><input type="range" id="c-batt" min="0" max="12" step="0.5" value="2"></div>
       </div>
       <p class="verdict" id="c-verdict"></p>
       <div class="tiles" id="c-tiles"></div>
       <div class="calc-charts">
-        <div><h3>When it curtails</h3><canvas id="c-raster" height="198" role="img" aria-label="Hours of the year in which the load curtails, by day and hour of day"></canvas><div class="sub">Each column is a day, each row an hour of the day (midnight at top). Darker means a larger share of the load is off. Hatched days have no reserve data.</div></div>
+        <div><h3>When it curtails</h3><canvas id="c-raster" height="198" role="img" aria-label="Hours of the year in which the load curtails, by day and hour of day"></canvas><div class="sub">Each column is a day, each row an hour of the day (midnight at top). Darker means a larger share of the load is off. Hatched days have no data for this measure.</div></div>
         <div><h3>How long each event lasts</h3><div id="c-hist"></div><div class="sub">Count of events by length in hours.</div></div>
       </div>
     </div>
@@ -177,14 +197,14 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
   <section id="when">
     <h2>The tight hours moved, and the price signal did not follow</h2>
     <div class="prose">
-      <p>Through 2019 the grid was shortest on summer afternoons, when demand peaked. Solar now covers those hours. Since 2023 the short hours are the ones just after sunset, and since 2024 most of them are not in summer at all: they fall on spring and autumn evenings, when plants are out for maintenance.</p>
+      <p>Through 2019 the grid was shortest on summer afternoons, when demand peaked. Solar now covers those hours. Since 2023 the short hours are the ones just after sunset, and since 2024 most of them are not in summer at all: they fall on spring and autumn evenings, when plants are out for maintenance. In 2025 the 100 tightest hours had net demand of about <span class="v" data-v="tnet25">–</span> GW, well under the <span class="v" data-v="topnet25">–</span> GW of the year's 100 highest hours.</p>
     </div>
     <figure>
       <div class="chart"><div class="multiples" id="heat-eras"></div></div>
       <figcaption>Where each year's 100 tightest hours fall, by month (rows) and hour of day (columns), pooled over each period. Tightness is the lowest reserve reading in the hour.</figcaption>
     </figure>
     <div class="prose">
-      <p>Large customers in ERCOT pay for transmission according to their demand during four summer peaks (4CP), so they have a strong reason to switch off on hot afternoons between 3 and 6 pm. In 2019, <span class="v" data-v="in4cp19">–</span> of the year's 100 tightest hours fell in that window. In 2024 and 2025, none did. In 2025 the hour of the monthly demand peak was typically only the <span class="v" data-v="cprank25">–</span>th tightest hour of its month, with <span class="v" data-v="rescp25">–</span> GW in reserve; the hour of peak demand net of wind and solar was typically the <span class="v" data-v="netrank25">–</span>. A proposal before the PUC would move from four peaks to twelve. If the twelve are still peaks of total demand, the signal stays pointed at the wrong hours.</p>
+      <p>Large customers in ERCOT pay for transmission according to their demand during four summer peaks (4CP), so they have a strong reason to switch off on hot afternoons between 3 and 6 pm. In 2019, <span class="v" data-v="in4cp19">–</span> of the year's 100 tightest hours fell in that window. In 2024 and 2025, none did. In 2025 the hour of the monthly demand peak was typically only the <span class="v" data-v="cprank25">–</span>th tightest hour of its month, with <span class="v" data-v="rescp25">–</span> GW in reserve; the hour of peak demand net of wind and solar was typically the <span class="v" data-v="netrank25">–</span>. A proposal published in July 2026 would move from four peaks to twelve. If the twelve are still peaks of total demand, the signal stays pointed at the wrong hours.</p>
     </div>
     <figure>
       <div class="chart">
@@ -200,16 +220,16 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     <h2>Curtailments are short, except in a winter storm</h2>
     <div class="two">
       <div class="prose">
-        <p>For a load sized to give up 0.5% of its energy, the typical event in every year except 2021 lasts two to four hours, and the longest lasts between <span class="v" data-v="maxlo">–</span> and <span class="v" data-v="maxhi">–</span> hours. A battery at the load that can carry it for a few hours removes most of the curtailment: in 2025, <span class="v" data-v="bat25">–</span> hours of storage covered all of it; in 2023, a harder summer, <span class="v" data-v="bat23">–</span> hours.</p>
+        <p>Under either floor, and in every year except 2021, the typical curtailment lasts two to four hours and the longest between <span class="v" data-v="maxlo">–</span> and <span class="v" data-v="maxhi">–</span> hours. A half-percent energy budget sounds small but it is spread thin: for the <span class="v" data-v="h25w">–</span> GW load in 2025 it meant <span class="v" data-v="ev25">–</span> separate events on <span class="v" data-v="days25">–</span> days, nearly all between 6 and 10 pm.</p>
+        <p>That is the shape a battery at the load can cover. In 2025, <span class="v" data-v="bat25">–</span> hours of on-site storage would have carried the load through all of it; in 2024, <span class="v" data-v="bat24">–</span> hours. Storage at the load is not the same as leaning on the grid's batteries: it is energy the load has set aside for itself.</p>
         <p>Winter Storm Uri is the exception that sizing has to respect. In February 2021 reserves stayed below the floor for most of three days. No battery covers that. A load that wants to run through an event like it needs fuel on site, or has to accept being off.</p>
-        <p>The hours a load gives up are also the expensive ones. Curtailing 0.5% of energy would have avoided <span class="v" data-v="av23">–</span> of a flat load's 2023 energy bill at real-time prices, and <span class="v" data-v="av25">–</span> in 2025, a calm year.</p>
       </div>
       <figure>
         <div class="chart">
           <div class="legend" id="legend-batt"></div>
           <div id="chart-batt"></div>
         </div>
-        <figcaption>Curtailment left over, as a share of the load's energy, for a load sized to a 0.5% budget, against hours of on-site battery. Round-trip efficiency 85%; the battery recharges only from reserves the grid has to spare.</figcaption>
+        <figcaption>Curtailment left over, as a share of the load's energy, for a load sized to a 0.5% budget with reserves kept above 6,500 MW, against hours of on-site battery. Round-trip efficiency 85%; the battery recharges only from reserves the grid has to spare.</figcaption>
       </figure>
     </div>
   </section>
@@ -218,7 +238,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     <h2>What the emergency record says about a curtailment service</h2>
     <div class="prose">
       <p>The PUC has proposed a Large Load Demand Management Service (Project 58482) that ERCOT would deploy during an energy emergency caused by extreme weather. The proposal caps spending at $54 million a year and offers at $5,000 per MWh; at that cap the budget buys 10,800 MWh, or 1,000 MW for about eleven hours. The filings we read (the proposed rule and the comments from ERCOT, the market monitor and several of the largest parties) give no data on how often or how long such a service would have run. The reserve record does.</p>
-      <p>From 2015 to December 2025, ERCOT's responsive reserve (PRC) was below the 2,500 MW level that now defines a Level 1 emergency for <span class="v" data-v="eea1ex">–</span> hours in total outside Winter Storm Uri, and the combined shortfall below that line was <span class="v" data-v="eea1mwh">–</span> MWh. During Uri it was below 2,500 MW for <span class="v" data-v="eea1uri">–</span> hours while ERCOT, by its own account, shed up to 20,000 MW of firm load. The service as budgeted is far larger than every summer emergency on record and far smaller than the winter one.</p>
+      <p>From 2015 to December 2025, ERCOT's responsive reserve (PRC) was below the 2,500 MW level that now defines a Level 1 emergency for <span class="v" data-v="eea1ex">–</span> hours in total outside Winter Storm Uri. The combined shortfall below that line was <span class="v" data-v="eea1mwh">–</span> MWh and it was never deeper than <span class="v" data-v="eea1max">–</span> MW. During Uri PRC was below 2,500 MW for <span class="v" data-v="eea1uri">–</span> hours while ERCOT, by its own account, shed up to 20,000 MW of firm load. The service as budgeted is far larger than every summer emergency on record and far smaller than the winter one.</p>
     </div>
     <figure>
       <div class="scroll" id="table-eea"></div>
@@ -230,11 +250,12 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     <h2>What this does not show</h2>
     <ul class="limits">
       <li><b>It is a system-wide count.</b> Whether a specific site can connect depends on local transmission, which this ignores. West Texas load has more than tripled since 2015 and is the hardest place to add more.</li>
-      <li><b>Reserves are not a promise.</b> Some of what ERCOT holds is deliberately bought as insurance. The 3,000 MW floor lets a new load use everything above the level at which ERCOT issues a Watch; the 6,500 MW floor is a stricter test that leaves a buffer above it. The two differ by about half.</li>
-      <li><b>Batteries run out.</b> Reserve figures count battery power that may have little energy behind it. The "idle batteries not counted" measure assumes that power is worth nothing to a new load, which is too harsh; the measured figure assumes it is worth everything, which is too kind.</li>
-      <li><b>Generators respond.</b> A load that is known in advance changes which plants are committed. Letting anything online that week stay online raises the 2025 figure from <span class="v" data-v="h25">–</span> to <span class="v" data-v="w25">–</span> GW, but that assumption fails exactly when plants trip together, as in 2021.</li>
-      <li><b>Eleven years is a short weather record</b>, and 2024 and 2025 had mild summers. Part of the recent gain is weather.</li>
-      <li><b>2026 is not in the reserve figures.</b> ERCOT's new market design reports reserves differently. What can be compared: through October 2026 average demand was <span class="v" data-v="ld26">–</span> GW higher than in the same months of 2025 and peak demand net of wind and solar was <span class="v" data-v="np26">–</span> GW higher, while battery output peaked <span class="v" data-v="st26">–</span> GW higher and the system price exceeded $1,000 in only <span class="v" data-v="lam26">–</span> hours. Some of the 2025 headroom has been used.</li>
+      <li><b>It is the grid as it was, not as it will be.</b> Each figure describes one past year. Through October 2026 average demand was <span class="v" data-v="ld26">–</span> GW higher than in the same months of 2025 and peak demand net of wind and solar was <span class="v" data-v="np26">–</span> GW higher, while battery output peaked <span class="v" data-v="st26">–</span> GW higher. ERCOT's new market design reports reserves differently, so 2026 cannot be put on the chart; part of the 2025 room has certainly been used.</li>
+      <li><b>Batteries run out, and this cannot see how full they were.</b> The disclosure gives each battery's power, not its state of charge. Counting spare battery power as usable gives an upper figure; ignoring it gives a lower one. A sustained evening event sits nearer the lower.</li>
+      <li><b>Reported reserves include customers.</b> About <span class="v" data-v="lr25">–</span> GW of the 2025 figure is load that has agreed to be interrupted, not generation.</li>
+      <li><b>Generators respond to load they know is coming.</b> Outside the tight hours more plant would be committed than the record shows. In the tight hours the unit data shows there was none left to commit.</li>
+      <li><b>Eleven years is a short weather record</b>, and 2024 and 2025 had mild summers. At the 100 hours of highest net demand, 2025 ran <span class="v" data-v="wxnet">–</span> GW below 2023 while capability was <span class="v" data-v="wxcap">–</span> GW higher, so more than half of the gain since 2023 in those hours came from lower demand.</li>
+      <li><b>Hourly bookkeeping.</b> Curtailment is counted on the worst five-minute reading in each hour, which is conservative; counting interval by interval would raise the figures by roughly a tenth to a quarter.</li>
     </ul>
   </section>
 
@@ -242,7 +263,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     <h2>The grid each year</h2>
     <div class="scroll" id="table-context"></div>
     <div class="prose">
-      <p class="sub">Sources, all public files on ercot.com: hourly native load by weather zone; 15-minute generation by fuel; the Historical Real-Time ORDC and Reliability Deployment Price Adders and Reserves workbooks (<span data-v="nsced">–</span> SCED intervals); historical real-time settlement point prices. Reserves here mean on-line reserve capacity plus off-line capacity that can start within 30 minutes (RTOLCAP + RTOFFCAP), taking the lowest reading in each hour. In 2023 – 2025, when that total was between 3,000 and 3,500 MW, PRC had a median of about 3,150 MW, so a 3,000 MW floor sits close to ERCOT's Watch level. Code, tests and the processed hourly data are in the <span class="v">headroom/</span> folder of the repository.</p>
+      <p class="sub">Sources, all public files on ercot.com: hourly native load by weather zone; 15-minute generation by fuel; the Historical Real-Time ORDC and Reliability Deployment Price Adders and Reserves workbooks (<span data-v="nsced">–</span> dispatch intervals with reserve readings); the 60-Day SCED Disclosure (unit-level, <span data-v="unitdays">–</span>); historical real-time settlement point prices. ERCOT's Watch and emergency thresholds are defined on PRC, a narrower measure than the total used here; the two have tracked each other differently over the years, which is why two floors are shown. An independent review of the method and code is summarised in the repository, with the changes it led to. Code, tests and the processed hourly data are in the <span class="v">headroom/</span> folder.</p>
     </div>
   </section>
 
@@ -343,60 +364,124 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     .catch(err => { const d = html("div", { className: "err", textContent: "The data files did not load, so the charts cannot be drawn. (" + err.message + ")" }); $(".page").insertBefore(d, $("#fits")); });
 
   function init(R, B) {
-    const YEARS = Object.keys(R.headroom.asop["3000"]).map(Number);
-    const H = (method, floor, year, rate) => { const f = method.startsWith("peak") ? "0" : String(floor); const y = R.headroom[method][f][year]; return y ? y[String(rate)] : null; };
+    const YEARS = Object.keys(R.headroom.reserve["3000"]).map(Number);
+    const H = (method, floor, year, rate) => { const t = R.headroom[method][String(floor)] || {}; const y = t[year]; return y ? y[String(rate)] : null; };
     const ev = (key, year) => (R.events[key] || {})[year];
     const pa = Object.fromEntries(R.peak_alignment.map(r => [r.year, r]));
-    const ctx = Object.fromEntries(R.context.map(r => [r.year, r]));
     const stress = Object.fromEntries(R.stress_hours.map(r => [r.year, r]));
-    const e05 = y => ev("asop|3000|0.005", y);
+    const cap = Object.fromEntries(R.capability.map(r => [r.year, r]));
+    const eW = y => ev("reserve|6500|0.005", y), eE = y => ev("reserve|3000|0.005", y);
+    const comp = y => (R.composition[y] || {}).tightest_100;
 
     /* ---- prose values ---- */
-    const maxes = YEARS.filter(y => y !== 2021 && e05(y)).map(y => e05(y).event_h_max);
+    const maxes = YEARS.filter(y => y !== 2021).flatMap(y => [eW(y), eE(y)]).filter(Boolean).map(e => e.event_h_max);
     const ord = n => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+    const E1 = R.emergency.thresholds.eea1_2500, X25 = R.exposure[2025], P = R.published;
     const V = {
-      h25: gw(H("asop", 3000, 2025, 0.005)), h19: gw(H("asop", 3000, 2019, 0.005)),
-      b25: gw(H("blind", 3000, 2025, 0.005)), p25: gw(H("peak_gross", 0, 2025, 0.005)), w25: gw(H("week", 3000, 2025, 0.005)),
-      med25: fmt(e05(2025).event_h_median), max25: fmt(e05(2025).event_h_max),
+      h25w: gw(H("reserve", 6500, 2025, 0.005)), h24w: gw(H("reserve", 6500, 2024, 0.005)), h25e: gw(H("reserve", 3000, 2025, 0.005)),
+      exp25: fmt(X25.hours_below_6500_with_load), exp25act: fmt(X25.hours_below_6500_actual), exp25floor: fmt(X25.hours_at_floor_with_load),
+      pub05: gw(P.pooled["0.005"]), pub2016: fmt(P["single_year_at_0.005"][2016] / 1000), pub2024: gw(P["single_year_at_0.005"][2024]), puburi: fmt(P.margin_during_uri_mean / 1000),
       in4cp25: fmt(pa[2025].tight_in_4cp_window * 100), in4cp19: fmt(pa[2019].tight_in_4cp_window * 100),
       cprank25: fmt(pa[2025].cp_rank_median), netrank25: ord(Math.round(pa[2025].net_peak_rank_median)), rescp25: gw(pa[2025].reserve_at_cp_median),
       maxlo: fmt(Math.min(...maxes)), maxhi: fmt(Math.max(...maxes)),
-      bat25: fmt(ev("asop|3000|0.005", 2025).battery_h_all, 1), bat23: fmt(ev("asop|3000|0.005", 2023).battery_h_all, 1),
-      av23: pct(e05(2023).energy_cost_avoided_share, 0), av25: pct(e05(2025).energy_cost_avoided_share, 0),
-      eea1ex: fmt(R.emergency.thresholds.eea1_2500.total_hours_ex_uri, 1), eea1mwh: fmt(R.emergency.thresholds.eea1_2500.mwh_ex_uri),
-      eea1uri: fmt(R.emergency.thresholds.eea1_2500.uri_hours),
+      ev25: fmt(eW(2025).events), days25: fmt(eW(2025).days), bat25: fmt(eW(2025).battery_h_all, 1), bat24: fmt(eW(2024).battery_h_all, 1),
+      eea1ex: fmt(E1.total_hours_ex_uri, 1), eea1mwh: fmt(E1.mwh_ex_uri), eea1max: fmt(E1.max_mw_ex_uri), eea1uri: fmt(E1.uri_hours),
       ld26: gw(stress[2026].mean_load - stress[2025].mean_load), np26: gw(stress[2026].net_p999 - stress[2025].net_p999),
-      st26: gw(stress[2026].storage_max - stress[2025].storage_max), lam26: fmt(stress[2026].over_1000),
-      nsced: fmt(R.meta.sced_intervals),
+      st26: gw(stress[2026].storage_max - stress[2025].storage_max),
+      nsced: fmt(R.meta.intervals_with_reserves),
+      tnet25: fmt(cap[2025].tight_net / 1000), topnet25: fmt(cap[2025].top_net / 1000),
+      wxnet: gw(cap[2023].top_net - cap[2025].top_net), wxcap: gw(cap[2025].top_capability - cap[2023].top_capability),
     };
+    const PARTS = [
+      { k: "thermal_spare", n: "Thermal plants, spare", c: "var(--s1)", o: 1 },
+      { k: "thermal_promised", n: "Thermal plants, promised to a reserve service", c: "var(--s1)", o: 0.45 },
+      { k: "battery_spare", n: "Batteries, spare", c: "var(--s2)", o: 1 },
+      { k: "battery_promised", n: "Batteries, promised to a reserve service", c: "var(--s2)", o: 0.45 },
+      { k: "interruptible_load", n: "Interruptible customers", c: "var(--s3)", o: 1 },
+      { k: "offline_quick_start", n: "Off-line quick-start plants", c: "var(--mute)", o: 1 },
+    ];
+    const c25 = comp(2025);
+    if (c25) {
+      const total = PARTS.reduce((a, p) => a + c25[p.k], 0);
+      Object.assign(V, {
+        batshare25: pct((c25.battery_spare + c25.battery_promised + c25.interruptible_load) / total, 0),
+        thspare25: gw(c25.thermal_spare), thhead25: gw(c25.thermal_spare + c25.thermal_promised),
+        thprom25: gw(c25.thermal_promised), thout25: fmt(c25.thermal_on_outage / 1000), bathsl25: fmt(c25.battery_power_online / 1000),
+        lo25: gw(H("spare_thermal", 0, 2025, 0.005)), hi25: gw(H("spare_all", 0, 2025, 0.005)),
+        lr25: gw(c25.interruptible_load),
+        thrun25: fmt(c25.thermal_running / 1000), thcap25: fmt(c25.thermal_online_capability / 1000), thidle25: fmt(c25.thermal_off_available / 1000),
+        bathsl24: comp(2024) ? fmt(comp(2024).battery_power_online / 1000) : "–",
+        sp25th: gw(H("spare_thermal", 0, 2025, 0.005)), sp25all: gw(H("spare_all", 0, 2025, 0.005)),
+        unitdays: "January 24, 2024 to December 4, 2025",
+      });
+    }
     document.querySelectorAll("[data-v]").forEach(el => { if (V[el.dataset.v] != null) el.textContent = V[el.dataset.v]; });
 
     /* ---- chart: how much fits ---- */
-    const state = { rate: 0.005, floor: 3000 };
+    const state = { rate: 0.005 };
     seg($("#rate-seg"), [0.0025, 0.005, 0.01, 0.02].map(r => ({ value: r, label: pct(r, r < 0.005 ? 2 : 1) })), state.rate, v => { state.rate = v; drawFits(); });
-    seg($("#floor-seg"), [{ value: 3000, label: "3,000 MW (Watch level)" }, { value: 6500, label: "6,500 MW (stricter)" }], state.floor, v => { state.floor = v; drawFits(); });
     function drawFits() {
-      const host = $("#chart-fits"), f = frame(host, 300, { l: 40, r: 12, t: 22, b: 30 });
-      const rows = YEARS.map(y => ({ y, a: H("asop", state.floor, y, state.rate), b: H("blind", state.floor, y, state.rate), p: H("peak_gross", 0, y, state.rate) }));
-      const ax = niceAxis(Math.max(...rows.map(r => Math.max(r.a, r.b, r.p))) / 1000 * 1.06), max = ax.max;
-      f.s.setAttribute("aria-label", "Largest flat load by year");
+      const host = $("#chart-fits"), f = frame(host, 310, { l: 40, r: 12, t: 26, b: 30 });
+      const rows = YEARS.map(y => ({ y, w: H("reserve", 6500, y, state.rate), e: H("reserve", 3000, y, state.rate) }));
+      const pub = P.pooled[String(state.rate)];
+      const ax = niceAxis(Math.max(pub, ...rows.map(r => Math.max(r.w, r.e))) / 1000 * 1.04), max = ax.max;
+      f.s.setAttribute("aria-label", "Largest flat load by year under two reserve floors, with the published estimate");
       yAxis(f, max, ax.n, t => fmt(t, ax.decimals));
       const band = (f.x1 - f.x0) / rows.length, bw = Math.min(24, band * 0.5), Y = v => f.y0 - (v / 1000 / max) * (f.y0 - f.y1);
+      svg("line", { x1: f.x0, x2: f.x1, y1: Y(pub), y2: Y(pub), stroke: "var(--s3)", "stroke-width": 2 }, f.s);
+      const pl = svg("text", { x: f.x0 + 6, y: Y(pub) - 7, class: "strong" }, f.s); pl.textContent = gw(pub) + " GW published";
       rows.forEach((r, i) => {
-        const cx = f.x0 + band * (i + 0.5), top = Y(r.a), h = f.y0 - top;
+        const cx = f.x0 + band * (i + 0.5), top = Y(r.w), h = f.y0 - top;
         if (h > 0.5) { const rr = Math.min(4, h); svg("path", { d: `M${cx - bw / 2},${f.y0}V${top + rr}q0,${-rr} ${rr},${-rr}H${cx + bw / 2 - rr}q${rr},0 ${rr},${rr}V${f.y0}Z`, fill: "var(--s1)" }, f.s); }
-        svg("circle", { cx: cx - bw * 0.22, cy: Y(r.b), r: 4.5, fill: "var(--s2)", stroke: "var(--surface)", "stroke-width": 2 }, f.s);
-        const py = Y(r.p), px = cx + bw * 0.22;
-        svg("path", { d: `M${px},${py - 5.5}L${px + 5.5},${py}L${px},${py + 5.5}L${px - 5.5},${py}Z`, fill: "var(--s3)", stroke: "var(--surface)", "stroke-width": 2 }, f.s);
+        svg("circle", { cx, cy: Y(r.e), r: 4.5, fill: "var(--s2)", stroke: "var(--surface)", "stroke-width": 2 }, f.s);
         const lab = svg("text", { x: cx, y: f.y0 + 18, "text-anchor": "middle" }, f.s); lab.textContent = band < 44 ? "'" + String(r.y).slice(2) : r.y;
-        if (r.y === 2025) { const t = svg("text", { x: cx, y: Math.min(top, Y(r.b), Y(r.p)) - 9, "text-anchor": "middle", class: "strong" }, f.s); t.textContent = gw(Math.max(r.a, r.b, r.p)); }
+        if (r.y === 2025) {
+          const t1 = svg("text", { x: cx, y: Y(r.e) - 10, "text-anchor": "middle", class: "strong" }, f.s); t1.textContent = gw(r.e);
+          if (h > 18) { const t2 = svg("text", { x: cx + bw / 2 + 5, y: top + 12 }, f.s); t2.setAttribute("class", "strong"); t2.textContent = gw(r.w); }
+        }
         const hit = svg("rect", { x: cx - band / 2, y: f.y1, width: band, height: f.y0 - f.y1, fill: "transparent", class: "hit" }, f.s);
-        hover(hit, el => { tipTitle(el, r.y + (r.y === 2025 ? " (to Dec 4)" : "")); tipRow(el, "var(--s1)", "Measured reserves", gw(r.a) + " GW"); tipRow(el, "var(--s2)", "Idle batteries not counted", gw(r.b) + " GW"); tipRow(el, "var(--s3)", "Peak-load method", gw(r.p) + " GW"); });
+        hover(hit, el => { tipTitle(el, r.y + (r.y === 2025 ? " (to Dec 4)" : "")); tipRow(el, "var(--s1)", "Reserves kept above 6,500 MW", gw(r.w) + " GW"); tipRow(el, "var(--s2)", "Reserves run down to 3,000 MW", gw(r.e) + " GW"); tipRow(el, "var(--s3)", "Published method, pooled", gw(pub) + " GW"); });
       });
       const u = svg("text", { x: f.x0 - 30, y: 12 }, f.s); u.textContent = "GW";
-      table($("#table-fits"), ["Year", "Measured reserves", "Idle batteries not counted", "Peak-load method"], rows.map(r => [r.y, gw(r.a), gw(r.b), gw(r.p)]));
+      table($("#table-fits"), ["Year", "Reserves kept above 6,500 MW", "Reserves run down to 3,000 MW", "Unpromised capacity, batteries included", "Unpromised capacity, thermal only"],
+        rows.map(r => { const a = H("spare_all", 0, r.y, state.rate), t = H("spare_thermal", 0, r.y, state.rate); return [r.y, gw(r.w), gw(r.e), a == null ? null : gw(a), t == null ? null : gw(t)]; }));
     }
     responsive(drawFits);
+
+    /* ---- what the reserves are made of ---- */
+    PARTS.forEach(p => { const sp = html("span", {}, $("#legend-comp")); const i = html("i", {}, sp); i.style.cssText = `width:12px;height:12px;border-radius:2px;background:${p.c};opacity:${p.o}`; sp.appendChild(document.createTextNode(p.n)); });
+    function drawComp() {
+      const host = $("#chart-comp"), years = Object.keys(R.composition);
+      if (!years.length) { host.textContent = "Unit-level data is not loaded."; return; }
+      const f = frame(host, 44 + years.length * 58, { l: 46, r: 16, t: 8, b: 30 });
+      const tot = y => PARTS.reduce((a, p) => a + comp(y)[p.k], 0);
+      const top = Math.ceil(Math.max(...years.map(tot)) / 2000) * 2, ax = { max: top, n: top / 2, decimals: 0 }, X = v => f.x0 + (v / 1000 / ax.max) * (f.x1 - f.x0);
+      f.s.setAttribute("aria-label", "Make-up of reported reserves in the 100 tightest hours of each year");
+      for (let i = 0; i <= ax.n; i++) {
+        const v = ax.max * i / ax.n * 1000, x = X(v);
+        svg("line", { x1: x, x2: x, y1: f.y1, y2: f.y0, stroke: i ? "var(--rule)" : "var(--axis)", "stroke-width": 1 }, f.s);
+        const t = svg("text", { x, y: f.y0 + 18, "text-anchor": "middle" }, f.s); t.textContent = fmt(v / 1000, ax.decimals) + (i === ax.n ? " GW" : "");
+      }
+      years.forEach((y, row) => {
+        const cy = f.y1 + 12 + row * 58, c = comp(y);
+        const yl = svg("text", { x: f.x0 - 8, y: cy + 19, "text-anchor": "end", class: "strong" }, f.s); yl.textContent = y;
+        let acc = 0;
+        PARTS.forEach(p => {
+          const v = c[p.k], x0 = X(acc), x1 = X(acc + v); acc += v;
+          if (x1 - x0 < 1) return;
+          const r = svg("rect", { x: x0 + 1, y: cy, width: Math.max(1, x1 - x0 - 2), height: 28, rx: 4, fill: p.c, "fill-opacity": p.o }, f.s);
+          if (x1 - x0 > 40) { const t = svg("text", { x: x0 + 8, y: cy + 18.5 }, f.s); t.textContent = gw(v); t.style.fill = p.o === 1 && p.c !== "var(--mute)" ? "#fff" : "var(--ink)"; t.style.fontWeight = 600; t.style.pointerEvents = "none"; }
+          hover(r, el => { tipTitle(el, y + ", 100 tightest hours"); tipRow(el, p.c, p.n, gw(v) + " GW"); tipRow(el, null, "Share of the total", pct(v / tot(y), 0)); });
+        });
+      });
+      table($("#table-comp"), ["Year"].concat(PARTS.map(p => p.n + ", GW"), ["Thermal capacity on outage, GW", "Battery power on line, GW"]),
+        years.map(y => [y].concat(PARTS.map(p => gw(comp(y)[p.k])), [gw(comp(y).thermal_on_outage), gw(comp(y).battery_power_online)])));
+    }
+    responsive(drawComp);
+    table($("#table-ladder"), ["How the room is counted", "2024", "2025"], [
+      ["Unpromised capacity on thermal plants only", "spare_thermal", 0], ["Reported reserves kept above 6,500 MW", "reserve", 6500],
+      ["Unpromised capacity, spare battery power included", "spare_all", 0], ["Reported reserves run down to 3,000 MW (outer bound)", "reserve", 3000],
+    ].map(r => [r[0], gw(H(r[1], r[2], 2024, 0.005) || 0), gw(H(r[1], r[2], 2025, 0.005) || 0)]).concat([["Published seasonal-peak method, 2016 – 2024 pooled", gw(P.pooled["0.005"]), gw(P.pooled["0.005"])]]));
 
     /* ---- era heatmaps ---- */
     function drawEras() {
@@ -447,7 +532,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     responsive(drawCP);
 
     /* ---- battery curves ---- */
-    const battSeries = [{ y: 2019, c: "var(--mute)" }, { y: 2023, c: "var(--s2)" }, { y: 2025, c: "var(--s1)" }];
+    const battSeries = [{ y: 2024, c: "var(--s2)" }, { y: 2025, c: "var(--s1)" }];
     battSeries.forEach(sr => { const sp = html("span", {}, $("#legend-batt")); const i = html("i", { className: "sw-line" }, sp); i.style.background = sr.c; sp.appendChild(document.createTextNode(sr.y)); });
     function drawBatt() {
       const host = $("#chart-batt"), f = frame(host, 250, { l: 44, r: 14, t: 16, b: 34 });
@@ -456,7 +541,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
       yAxis(f, 0.005, 5, t => fmt(t * 100, 1) + "%");
       [0, 2, 4, 6, 8, 12].forEach(d => { const t = svg("text", { x: X(d), y: f.y0 + 18, "text-anchor": "middle" }, f.s); t.textContent = d; });
       const xl = svg("text", { x: (f.x0 + f.x1) / 2, y: f.H - 2, "text-anchor": "middle" }, f.s); xl.textContent = "hours of battery at the load";
-      const cur = battSeries.map(sr => ({ ...sr, v: R.battery.curves["3000|0.005|" + sr.y] })).filter(s => s.v);
+      const cur = battSeries.map(sr => ({ ...sr, v: R.battery.curves["6500|" + sr.y] })).filter(s => s.v);
       cur.forEach(sr => {
         svg("path", { d: sr.v.map((v, i) => (i ? "L" : "M") + X(D[i]) + "," + Y(v)).join(""), fill: "none", stroke: sr.c, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, f.s);
         sr.v.forEach((v, i) => svg("circle", { cx: X(D[i]), cy: Y(v), r: 3, fill: sr.c, stroke: "var(--surface)", "stroke-width": 1.5 }, f.s));
@@ -487,12 +572,20 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
       return cache[y];
     }
     const cs = { size: $("#c-size"), year: $("#c-year"), floor: $("#c-floor"), method: $("#c-method"), batt: $("#c-batt") };
-    YEARS.forEach(y => html("option", { value: y, textContent: y + (y === 2025 ? " (to Dec 4)" : ""), selected: y === 2025 }, cs.year));
-    R.meta.floors.forEach(fl => html("option", { value: fl, textContent: fmt(fl) + " MW" + (fl === 3000 ? " (Watch level)" : ""), selected: fl === 3000 }, cs.floor));
+    function yearOptions() {
+      const unit = cs.method.value.startsWith("spare"), keep = +cs.year.value || 2025;
+      const ys = YEARS.filter(y => !unit || (B.years[y] && R.headroom.spare_all["0"][y]));
+      cs.year.textContent = "";
+      const pick = ys.includes(keep) ? keep : ys[ys.length - 1];
+      ys.forEach(y => html("option", { value: y, textContent: y + (y === 2025 ? " (to Dec 4)" : unit && y === 2024 ? " (from Jan 24)" : ""), selected: y === pick }, cs.year));
+    }
+    yearOptions();
+    cs.method.addEventListener("change", yearOptions);
+    R.meta.floors.forEach(fl => html("option", { value: fl, textContent: fmt(fl) + " MW" + (fl === 3000 ? " (Watch level)" : ""), selected: fl === 6500 }, cs.floor));
     let sim = null;
     function calc() {
       const L = +cs.size.value, year = +cs.year.value, method = cs.method.value, floor = +cs.floor.value, bh = +cs.batt.value;
-      cs.floor.disabled = method === "peak";
+      cs.floor.disabled = method !== "reserve";
       $("#c-size-out").textContent = fmt(L) + " MW"; $("#c-batt-out").textContent = bh ? bh + " h" : "none";
       const d = yearData(year), m = HR.margin(d, method, floor), s = HR.simulate(m, L, year, d.price), b = bh ? HR.battery(m, L, bh) : null;
       const fit = HR.headroom(m, 0.005);

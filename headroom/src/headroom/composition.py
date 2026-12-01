@@ -1,0 +1,136 @@
+"""What ERCOT's on-line reserves are made of, from the 60-Day SCED Disclosure.
+
+The reserve workbooks give one total.  The unit-level disclosure (published 60
+days after each operating day, available from late January 2024) lets us split
+on-line headroom into batteries, thermal plants and curtailed wind and solar.
+
+Each day's archive is ~10-15 MB; this module downloads one, reduces it to a
+few numbers per dispatch run, caches that, and discards the archive.
+
+Run:  python -m headroom.composition            (resumable; ~7 GB of downloads in total)
+"""
+from __future__ import annotations
+
+import datetime as dt
+import io
+import json
+import sys
+import time
+import urllib.request
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+CACHE = ROOT / "data" / "processed" / "cache" / "composition"
+OUT = ROOT / "data" / "processed" / "composition.parquet"
+UA = {"User-Agent": "Mozilla/5.0 (research; headroom-model)"}
+REPORT_TYPE = 13052
+LAST_DAY = dt.date(2025, 12, 4)   # ORDC-era reserve data ends here
+
+# Statuses that count as on-line and dispatchable; matches RTOLHSL to within ~0.5 GW.
+ONLINE = {"ON", "ONREG", "ONOS", "ONOSREG", "ONFFRRRS", "ONEMR", "ONDSR", "ONDSRREG", "ONHOLD",
+          "ONOPTOUT", "ONECRS", "FRRSUP", "ONRR"}
+OFFLINE_AVAILABLE = {"OFF", "OFFNS", "OFFQS"}
+CLASS = {"PWRSTR": "storage", "NUC": "nuclear", "WIND": "irr", "PVGR": "irr"}  # everything else: thermal
+WANT = {"SCED Time Stamp", "Resource Type", "HSL", "LSL", "Base Point", "Telemetered Net Output",
+        "Telemetered Resource Status", "Ancillary Service REGUP", "Ancillary Service RRS",
+        "Ancillary Service RRSFFR", "Ancillary Service NSRS", "Ancillary Service ECRS"}
+
+
+def reduce_day(zip_bytes: bytes) -> pd.DataFrame:
+    """One row per SCED run: headroom, output and capability by resource class."""
+    zf = zipfile.ZipFile(io.BytesIO(zip_bytes))
+    name = next(n for n in zf.namelist() if "SCED_Gen_Resource_Data" in n)
+    cols = pd.read_csv(zf.open(name), nrows=0).columns
+    d = pd.read_csv(zf.open(name), usecols=[c for c in cols if c.strip() in WANT], low_memory=False)
+    d.columns = [c.strip() for c in d.columns]
+    d["ts"] = pd.to_datetime(d["SCED Time Stamp"], format="%m/%d/%Y %H:%M:%S")
+    d["cls"] = d["Resource Type"].map(CLASS).fillna("thermal")
+    status = d["Telemetered Resource Status"].astype(str).str.strip()
+    for c in ("HSL", "LSL", "Base Point", "Telemetered Net Output"):
+        d[c] = pd.to_numeric(d[c], errors="coerce").fillna(0.0)
+    as_cols = [c for c in d.columns if c.startswith("Ancillary Service") and "REGDN" not in c]
+    d["as_up"] = d[as_cols].apply(pd.to_numeric, errors="coerce").fillna(0.0).sum(axis=1)
+    d["head"] = (d["HSL"] - d["Base Point"]).clip(lower=0)
+    # headroom the unit has NOT promised to an ancillary service: genuinely spare
+    d["free"] = (d["HSL"] - d["Base Point"] - d["as_up"]).clip(lower=0)
+
+    on = d[status.isin(ONLINE)]
+    g = on.groupby(["ts", "cls"]).agg(hsl=("HSL", "sum"), bp=("Base Point", "sum"), head=("head", "sum"),
+                                      out=("Telemetered Net Output", "sum"), as_up=("as_up", "sum"), free=("free", "sum"),
+                                      n=("HSL", "size"))
+    wide = g.unstack("cls")
+    wide.columns = [f"{cls}_{k}" for k, cls in wide.columns]
+    # thermal plant that is not running: available (could be committed for a load
+    # that is known in advance) versus on outage
+    th = d[d["cls"] == "thermal"]
+    avail = th[status[th.index].isin(OFFLINE_AVAILABLE)].groupby("ts").agg(
+        thermal_off_hsl=("HSL", "sum"), thermal_off_free=("free", "sum"))
+    out = th[status[th.index].isin({"OUT"})].groupby("ts")["HSL"].sum().rename("thermal_outage_hsl")
+    return wide.join(avail, how="left").join(out, how="left").fillna(0.0).reset_index()
+
+
+def _doclist() -> dict[dt.date, str]:
+    """Map operating day -> document id (archives are published 60 days after the day)."""
+    url = f"https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId={REPORT_TYPE}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+        docs = json.load(r)["ListDocsByRptTypeRes"]["DocumentList"]
+    out = {}
+    for x in docs:
+        x = x["Document"]
+        out[dt.date.fromisoformat(x["PublishDate"][:10]) - dt.timedelta(days=60)] = x["DocID"]
+    return out
+
+
+def _fetch(doc_id: str, tries: int = 6) -> bytes:
+    url = f"https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId={doc_id}"
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r:
+                data = r.read()
+            if data[:2] == b"PK":
+                return data
+        except Exception as e:  # noqa: BLE001
+            print(f"  retry {doc_id}: {e}", file=sys.stderr)
+        time.sleep(5 + 10 * attempt)
+    raise RuntimeError(f"could not download {doc_id}")
+
+
+def _one(day: dt.date, doc_id: str) -> str:
+    path = CACHE / f"{day}.parquet"
+    if path.exists():
+        return "cached"
+    df = reduce_day(_fetch(doc_id))
+    # the archive's operating day is authoritative; keep only its rows
+    df = df[df["ts"].dt.date == day] if (df["ts"].dt.date == day).any() else df
+    df.to_parquet(path, index=False)
+    return f"{len(df)} runs"
+
+
+def build(workers: int = 3) -> None:
+    CACHE.mkdir(parents=True, exist_ok=True)
+    docs = {d: i for d, i in _doclist().items() if d <= LAST_DAY}
+    todo = sorted(d for d in docs if not (CACHE / f"{d}.parquet").exists())
+    print(f"{len(docs)} days available, {len(todo)} to fetch", flush=True)
+    with ThreadPoolExecutor(workers) as ex:
+        for k, (day, res) in enumerate(zip(todo, ex.map(lambda d: _safe(d, docs[d]), todo))):
+            if k % 25 == 0:
+                print(f"  {day} {res} ({k + 1}/{len(todo)})", flush=True)
+    frames = [pd.read_parquet(p) for p in sorted(CACHE.glob("*.parquet"))]
+    allc = pd.concat(frames, ignore_index=True).drop_duplicates("ts").sort_values("ts")
+    allc.round(1).to_parquet(OUT, index=False, compression="zstd")
+    print("composition", allc.shape, allc.ts.min(), allc.ts.max())
+
+
+def _safe(day: dt.date, doc_id: str) -> str:
+    try:
+        return _one(day, doc_id)
+    except Exception as e:  # noqa: BLE001 - one bad day should not stop the run
+        return f"FAILED {e}"
+
+
+if __name__ == "__main__":
+    build()

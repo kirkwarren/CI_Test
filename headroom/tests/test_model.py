@@ -141,3 +141,44 @@ def test_battery_round_trip_losses_raise_required_energy():
     lossy = M.battery_hours_needed(m, 1000.0, rte=0.81)
     assert lossless == pytest.approx(4.0, abs=1e-3)
     assert lossy == pytest.approx(4.0 / 0.9, abs=1e-2)
+
+
+def test_recommit_uses_the_minimum_of_the_sum_not_the_sum_of_minimums():
+    idx = hours(48)
+    h = pd.DataFrame({"load": 50_000.0, "gen_wind": 0.0, "gen_solar": 0.0,
+                      "rtolcap_min": 6000.0, "rtoffcap_min": 1000.0,
+                      "rtotcap_min": 8500.0}, index=idx)   # on and off bottomed at different moments
+    r = M.margin_recommit(h, 3000.0)
+    assert (r >= M.margin_as_operated(h, 3000.0)).all()
+
+
+def test_pooled_peak_margin_has_two_thresholds():
+    idx = pd.date_range("2016-01-01", "2017-12-31 23:00", freq="h")
+    load = pd.Series(40_000.0, index=idx)
+    load["2017-08-10 16:00"] = 70_000.0     # summer peak
+    load["2016-01-15 07:00"] = 60_000.0     # winter peak
+    h = pd.DataFrame({"load": load})
+    m = M.margin_pooled_peak(h, 2016, 2017)
+    assert m["2016-08-01 12:00"] == 30_000.0   # measured against the 2017 summer peak
+    assert m["2017-02-01 12:00"] == 20_000.0   # measured against the 2016 winter peak
+    assert m.min() == 0.0
+    # thresholds from the window are applied to hours outside it too
+    later = pd.DataFrame({"load": pd.Series(45_000.0, index=pd.date_range("2018-07-01", periods=3, freq="h"))})
+    both = pd.concat([h, later])
+    assert M.margin_pooled_peak(both, 2016, 2017)["2018-07-01 01:00"] == 25_000.0
+
+
+def test_events_survive_the_spring_forward_hole():
+    idx = pd.date_range("2024-03-10 00:00", periods=6, freq="h").delete(2)   # 02:00 does not exist
+    m = pd.Series(0.0, index=idx)
+    assert len(M.events(m, 100.0)) == 1
+
+
+def test_battery_ignores_hours_without_data():
+    m = np.full(100, 1000.0)       # no spare margin anywhere
+    m[10:12] = 0.0
+    m[20:22] = 0.0
+    m[12:20] = np.nan              # unknown hours must not count as a chance to recharge
+    r = M.battery_coverage(m, 1000.0, energy_h=2.0, rte=1.0)
+    assert r["energy_covered"] == pytest.approx(0.5)
+    assert r["residual_rate"] == pytest.approx(2000.0 / (1000.0 * 92))

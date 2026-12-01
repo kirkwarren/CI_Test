@@ -206,10 +206,19 @@ def clean_sced(sced: pd.DataFrame, window: int = 9, drop_mw: float = 4000.0) -> 
     (e.g. 2025-06-30 15:40, when online reserves read 1,719 MW between two
     readings above 16,000).  A value is treated as a glitch when it is not
     positive-and-plausible, or sits more than `drop_mw` below the rolling median
-    of its neighbours.  Sustained scarcity is never removed: a real event moves
-    the median with it.
+    of its neighbours, or when on-line capability in the same snapshot drops by
+    more than twice that.  Sustained scarcity is never removed: a real event
+    moves the median with it.
     """
     out = sced.copy()
+    if "rtolhsl" in out:
+        # a snapshot in which on-line capability itself collapses (2016-07-07 11:42:
+        # 43.8 GW between readings of 59 GW) is a bad snapshot, whatever PRC says
+        hsl = out["rtolhsl"]
+        bad_snap = hsl < hsl.rolling(window, center=True, min_periods=3).median() - 2 * drop_mw
+        for c in ("prc", "rtolcap", "rtoffcap"):
+            if c in out:
+                out.loc[bad_snap, c] = np.nan
     for c in ["prc", "rtolcap"]:
         if c not in out:
             continue

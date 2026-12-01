@@ -20,7 +20,7 @@
   /* Margin (MW) available to a new load each hour. Reserve-based methods subtract the floor. */
   function margin(yearData, method, floor) {
     const raw = yearData[method];
-    if (method === "peak") return raw;
+    if (method !== "reserve") return raw;   // only reported reserves take a floor
     const m = new Float64Array(raw.length);
     for (let i = 0; i < raw.length; i++) m[i] = raw[i] - floor;
     return m;
@@ -101,9 +101,11 @@
     powerFrac = powerFrac == null ? 1 : powerFrac;
     rte = rte == null ? 0.85 : rte;
     const cap = energyH * L, p = powerFrac * L, eta = Math.sqrt(rte);
-    let soc = cap, unserved = 0, unservedHours = 0, total = 0, hours = 0;
+    let soc = cap, unserved = 0, unservedHours = 0, total = 0, hours = 0, known = 0;
     for (let i = 0; i < m.length; i++) {
-      const x = m[i] === m[i] ? m[i] : 1e9;
+      if (m[i] !== m[i]) continue;   // no data: neither curtails nor recharges
+      known++;
+      const x = m[i];
       let need = L - x; need = need <= 0 ? 0 : need >= L ? L : need;
       if (need > 0) {
         total += need; hours++;
@@ -118,7 +120,7 @@
     return {
       energyCovered: total === 0 ? 1 : 1 - unserved / total,
       hoursCovered: hours === 0 ? 1 : 1 - unservedHours / hours,
-      residualRate: L > 0 ? unserved / (L * m.length) : 0,
+      residualRate: L > 0 && known ? unserved / (L * known) : 0,
       residualHours: unservedHours,
     };
   }

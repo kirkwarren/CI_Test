@@ -19,12 +19,13 @@ pytestmark = pytest.mark.skipif(
 )
 
 CASES = [  # (year, method, floor, load MW, battery hours)
-    (2025, "asop", 3000, 8000, 2.0),
-    (2025, "blind", 6500, 3000, 1.0),
-    (2023, "asop", 3000, 6000, 4.0),
-    (2021, "asop", 3000, 2500, 8.0),
-    (2019, "week", 3000, 3000, 3.0),
+    (2025, "reserve", 3000, 8000, 2.0),
+    (2025, "reserve", 6500, 4000, 1.0),
+    (2023, "reserve", 3000, 6000, 4.0),
+    (2021, "reserve", 3000, 2500, 8.0),
     (2024, "peak", 0, 5000, 2.0),
+    (2025, "spare_all", 0, 3000, 2.0),
+    (2024, "spare_thermal", 0, 1500, 3.0),
 ]
 
 JS = r"""
@@ -70,7 +71,7 @@ def test_js_matches_python(js_results, i):
     raw = _decode(y[method], b["scale_mw"])
     price = _decode(y["price"], 1)
     idx = pd.date_range(f"{year}-01-01", periods=len(raw), freq="h")
-    m = pd.Series(raw if method == "peak" else raw - floor, index=idx)
+    m = pd.Series(raw - floor if method == "reserve" else raw, index=idx)
     js = js_results[i]
 
     assert js["rate"] == pytest.approx(M.curtail_rate(m.values, L), rel=1e-9, abs=1e-12)

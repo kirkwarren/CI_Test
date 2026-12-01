@@ -43,20 +43,23 @@ def margin_as_operated(h: pd.DataFrame, floor: float, offline: bool = True) -> p
 
 
 def margin_recommit(h: pd.DataFrame, floor: float, window_h: int = 25, offline: bool = True) -> pd.Series:
-    """Margin if anything online within the window could have stayed online.
+    """Margin if anything on line within the window could have stayed on line.
 
-    Online capability in an hour is net load plus online reserves.  Offline
-    30-minute capacity is added as-is (it is not part of the rolling max:
-    a quick-start unit that is already running shows up in online capability).
+    On-line capability in an hour is net load plus on-line reserves; the margin
+    is the rolling maximum of that, minus net load.  It is never taken to be
+    less than the as-operated margin.
+
+    Use with care: the assumption is false exactly when it matters most.  When
+    plants trip together (Winter Storm Uri), capability seen earlier in the
+    window is gone, and this measure reports a large margin while load is being
+    shed.  It is kept as a sensitivity, not as an estimate.
     """
     net = net_load(h)
     cap_on = net + h["rtolcap_min"]
     env = cap_on.rolling(window_h, center=True, min_periods=1).max()
     m = env - net
     if offline:
-        # a unit cannot be counted twice: offline quick-start seen at t may be
-        # the same unit that is online at the envelope hour.
-        m = np.maximum(m, h["rtolcap_min"] + h["rtoffcap_min"])
+        m = np.maximum(m, h["rtotcap_min"])
     return m - floor
 
 
@@ -65,10 +68,10 @@ SEASONS = {12: "winter", 1: "winter", 2: "winter", 3: "spring", 4: "spring", 5: 
 
 
 def margin_seasonal(h: pd.DataFrame, net: bool = False, by: str = "season") -> pd.Series:
-    """Margin against the peak the system served in the same season (or month) of that year.
+    """Margin against the peak the system served in the same season, month or year.
 
-    With by="duke" the year has two thresholds, as in Norris et al. (2025):
-    the summer peak applies Apr-Oct... see `duke_threshold`.
+    Like any peak-based measure this knows nothing about outages: it reports
+    ample margin during a winter storm in which load is being shed.
     """
     x = net_load(h) if net else h["load"]
     idx = h.index
@@ -84,6 +87,24 @@ def margin_seasonal(h: pd.DataFrame, net: bool = False, by: str = "season") -> p
         raise ValueError(by)
     peak = x.groupby(key).transform("max")
     return peak - x
+
+
+def margin_pooled_peak(h: pd.DataFrame, first: int = 2016, last: int = 2024,
+                       summer_months=(4, 5, 6, 7, 8, 9, 10)) -> pd.Series:
+    """Margin against the highest summer and winter peaks of a multi-year window.
+
+    This is the seasonal-peak method of Norris et al., "Rethinking Load Growth"
+    (2025): two thresholds, the maximum summer and maximum non-summer hourly
+    load over the whole window, applied to every year in it.  On a growing
+    system the early years sit far below thresholds set by the late ones.
+    """
+    x = h.loc[(h.index.year >= first) & (h.index.year <= last), "load"].dropna()
+    summer = x.index.month.isin(summer_months)
+    hi_summer, hi_other = x[summer].max(), x[~summer].max()
+    # thresholds come from the window; the margin is returned for every hour given
+    allx = h["load"].dropna()
+    thr = np.where(allx.index.month.isin(summer_months), hi_summer, hi_other)
+    return pd.Series(thr - allx.values, index=allx.index)
 
 
 # ---------------------------------------------------------------- curtailment
@@ -159,7 +180,8 @@ def events(margin: pd.Series, L: float, merge_gap_h: int = 0) -> pd.DataFrame:
     if not on.any():
         return pd.DataFrame(columns=["start", "end", "hours", "mwh", "peak_mw", "depth"])
     # also break events where the timestamps are not consecutive hours
-    gap = np.r_[True, np.diff(m.index.values).astype("timedelta64[h]").astype(int) != 1]
+    # a one-hour hole (the skipped spring-forward hour) does not end an event
+    gap = np.r_[True, np.diff(m.index.values).astype("timedelta64[h]").astype(int) > 2]
     start = on & (np.r_[True, ~on[:-1]] | gap)
     eid = np.cumsum(start)[on]
     g = pd.DataFrame({"ts": m.index[on], "c": c.values[on], "eid": eid}).groupby("eid")
@@ -212,12 +234,14 @@ def battery_coverage(margin: np.ndarray, L: float, energy_h: float, power_frac: 
 
     Returns the share of curtailed energy and of curtailed hours it covers.
     """
-    m = np.nan_to_num(np.asarray(margin, dtype=float), nan=1e9)
+    m = np.asarray(margin, dtype=float)
+    known = ~np.isnan(m)
     cap = energy_h * L
     p = power_frac * L
     soc = cap
-    need = np.clip(L - m, 0.0, L)
-    spare = np.clip(m - L, 0.0, None)
+    # hours with no data: the load neither curtails nor recharges
+    need = np.where(known, np.clip(L - np.nan_to_num(m), 0.0, L), 0.0)
+    spare = np.where(known, np.clip(np.nan_to_num(m) - L, 0.0, None), 0.0)
     unserved = 0.0
     unserved_hours = 0
     eta = np.sqrt(rte)
@@ -237,7 +261,7 @@ def battery_coverage(margin: np.ndarray, L: float, energy_h: float, power_frac: 
     return {
         "energy_covered": 1.0 if total == 0 else 1 - unserved / total,
         "hours_covered": 1.0 if hours == 0 else 1 - unserved_hours / hours,
-        "residual_rate": unserved / (L * m.size),
+        "residual_rate": unserved / (L * max(int(known.sum()), 1)),
         "residual_hours": unserved_hours,
     }
 
