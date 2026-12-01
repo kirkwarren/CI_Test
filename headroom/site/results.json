@@ -10,7 +10,7 @@
   ],
   "unit_range": [
    "2024-01-24 00:00:00",
-   "2025-12-04 23:00:00"
+   "2026-10-02 23:00:00"
   ],
   "floors": [
    2000,
@@ -2743,6 +2743,317 @@
   "below_6500": 67,
   "below_3000": 36
  },
+ "y2026": {
+  "window": "January 24 to October 2",
+  "years": {
+   "2024": {
+    "hours": 6071,
+    "floors": {
+     "3000": {
+      "all_power": {
+       "0.0025": 5549,
+       "0.005": 6478,
+       "0.01": 7610
+      },
+      "non_battery": {
+       "0.0025": 532,
+       "0.005": 1773,
+       "0.01": 2839
+      },
+      "non_battery_with_cold": {
+       "0.0025": 1419,
+       "0.005": 3194,
+       "0.01": 4938
+      },
+      "with_cold_all_power": {
+       "0.0025": 6976,
+       "0.005": 8410,
+       "0.01": 10144
+      }
+     },
+     "6500": {
+      "all_power": {
+       "0.0025": 588,
+       "0.005": 1754,
+       "0.01": 2933
+      },
+      "non_battery": {
+       "0.0025": 0,
+       "0.005": 0,
+       "0.01": 0
+      },
+      "non_battery_with_cold": {
+       "0.0025": 0,
+       "0.005": 0,
+       "0.01": 0
+      },
+      "with_cold_all_power": {
+       "0.0025": 2029,
+       "0.005": 3693,
+       "0.01": 5434
+      }
+     }
+    },
+    "workbook_all_power": {
+     "3000": 6878,
+     "6500": 2089
+    },
+    "mean_load": 53826,
+    "peak_load": 85199,
+    "net_p999": 68145,
+    "battery_power_online": 4605,
+    "tight_total": 7736,
+    "tight_non_battery": 4420,
+    "tight_battery": 3316,
+    "tight_cold_available": 2211,
+    "tight_thermal_headroom": 1636,
+    "tight_thermal_off_available": 3458,
+    "tight_thermal_outage": 10103,
+    "hours_below_6500": 11,
+    "hours_below_3000": 0,
+    "total_p01": 8306,
+    "non_battery_p01": 4622
+   },
+   "2025": {
+    "hours": 6047,
+    "floors": {
+     "3000": {
+      "all_power": {
+       "0.0025": 7425,
+       "0.005": 8397,
+       "0.01": 9679
+      },
+      "non_battery": {
+       "0.0025": 502,
+       "0.005": 1225,
+       "0.01": 2140
+      },
+      "non_battery_with_cold": {
+       "0.0025": 1413,
+       "0.005": 2492,
+       "0.01": 3605
+      },
+      "with_cold_all_power": {
+       "0.0025": 8813,
+       "0.005": 10123,
+       "0.01": 11866
+      }
+     },
+     "6500": {
+      "all_power": {
+       "0.0025": 3095,
+       "0.005": 4006,
+       "0.01": 5182
+      },
+      "non_battery": {
+       "0.0025": 0,
+       "0.005": 0,
+       "0.01": 0
+      },
+      "non_battery_with_cold": {
+       "0.0025": 0,
+       "0.005": 0,
+       "0.01": 0
+      },
+      "with_cold_all_power": {
+       "0.0025": 4455,
+       "0.005": 5673,
+       "0.01": 7328
+      }
+     }
+    },
+    "workbook_all_power": {
+     "3000": 8510,
+     "6500": 4132
+    },
+    "mean_load": 57214,
+    "peak_load": 83679,
+    "net_p999": 67409,
+    "battery_power_online": 9056,
+    "tight_total": 9305,
+    "tight_non_battery": 4369,
+    "tight_battery": 4936,
+    "tight_cold_available": 1999,
+    "tight_thermal_headroom": 1353,
+    "tight_thermal_off_available": 3613,
+    "tight_thermal_outage": 11276,
+    "hours_below_6500": 0,
+    "hours_below_3000": 0,
+    "total_p01": 9656,
+    "non_battery_p01": 4234
+   },
+   "2026": {
+    "hours": 6047,
+    "floors": {
+     "3000": {
+      "all_power": {
+       "0.0025": 8581,
+       "0.005": 9564,
+       "0.01": 10769
+      },
+      "non_battery": {
+       "0.0025": 0,
+       "0.005": 0,
+       "0.01": 168
+      },
+      "non_battery_with_cold": {
+       "0.0025": 0,
+       "0.005": 775,
+       "0.01": 2443
+      },
+      "with_cold_all_power": {
+       "0.0025": 11122,
+       "0.005": 13129,
+       "0.01": 15600
+      },
+      "with_cold_energy_limited": {
+       "0.0025": 3175,
+       "0.005": 4399,
+       "0.01": 5703
+      },
+      "energy_limited_no_cold": {
+       "0.005": 1459
+      },
+      "energy_limited_sensitivity": {
+       "no_energy_held_for_floor": 4409,
+       "two_hours_held": 4389,
+       "lossless": 4399
+      }
+     },
+     "6500": {
+      "all_power": {
+       "0.0025": 4372,
+       "0.005": 5330,
+       "0.01": 6490
+      },
+      "non_battery": {
+       "0.0025": 0,
+       "0.005": 0,
+       "0.01": 0
+      },
+      "non_battery_with_cold": {
+       "0.0025": 0,
+       "0.005": 0,
+       "0.01": 0
+      },
+      "with_cold_all_power": {
+       "0.0025": 6707,
+       "0.005": 8560,
+       "0.01": 11091
+      },
+      "with_cold_energy_limited": {
+       "0.0025": 453,
+       "0.005": 977,
+       "0.01": 1746
+      },
+      "energy_limited_no_cold": {
+       "0.005": 61
+      },
+      "energy_limited_sensitivity": {
+       "no_energy_held_for_floor": 1194,
+       "two_hours_held": 641,
+       "lossless": 977
+      }
+     }
+    },
+    "mean_load": 61088,
+    "peak_load": 91134,
+    "net_p999": 72925,
+    "battery_power_online": 14681,
+    "tight_total": 10296,
+    "tight_non_battery": 3476,
+    "tight_battery": 6819,
+    "tight_cold_available": 4819,
+    "tight_thermal_headroom": 1248,
+    "tight_thermal_off_available": 5649,
+    "tight_thermal_outage": 9451,
+    "hours_below_6500": 0,
+    "hours_below_3000": 0,
+    "total_p01": 10693,
+    "non_battery_p01": 3099
+   }
+  },
+  "award_hours": 1.0
+ },
+ "battery_energy": {
+  "first": "2026-01-01 00:00:00",
+  "last": "2026-10-02 23:00:00",
+  "days": 275,
+  "fleet_energy_gwh": 27.5,
+  "fleet_power_gw": 14.3,
+  "days_below_10pct": 28,
+  "days_below_20pct": 141,
+  "median_daily_low": 0.196,
+  "usual_low_hour": 23,
+  "tight_battery_headroom": 6805,
+  "tight_battery_stored": 16533,
+  "tight_battery_output": 7810,
+  "tight_stored_share": 0.533,
+  "tight_hours_at_full_use": 1.13,
+  "profile": {
+   "stored_gwh": [
+    3.28,
+    3.56,
+    4.34,
+    5.58,
+    6.61,
+    7.03,
+    6.18,
+    5.23,
+    7.84,
+    15.35,
+    23.27,
+    26.7,
+    27.78,
+    27.98,
+    27.86,
+    27.72,
+    28.17,
+    30.08,
+    30.33,
+    28.12,
+    19.17,
+    9.12,
+    3.85,
+    2.71
+   ],
+   "output_gw": [
+    -0.16,
+    -0.6,
+    -1.29,
+    -1.45,
+    -1.01,
+    0.0,
+    1.26,
+    -0.42,
+    -5.99,
+    -9.36,
+    -7.28,
+    -2.4,
+    -1.25,
+    -0.44,
+    0.05,
+    -0.3,
+    -0.44,
+    -0.51,
+    0.23,
+    5.16,
+    10.51,
+    7.7,
+    2.13,
+    0.05
+   ],
+   "capacity_gwh": 32.2
+  },
+  "peak_day": {
+   "date": "2026-07-22",
+   "share_18": 0.915,
+   "share_22": 0.118,
+   "gwh_18": 30.3,
+   "gwh_22": 3.8,
+   "output_20": 10505
+  }
+ },
  "interval_counting": {
   "2019": {
    "3000": 2517,
@@ -2847,25 +3158,49 @@
    "hours": 8111,
    "first": "2025-01-01 00:00:00",
    "last": "2025-12-04 23:00:00"
+  },
+  "2026": {
+   "tightest_100": {
+    "thermal_spare": 539,
+    "thermal_promised": 698,
+    "battery_spare": 3426,
+    "battery_promised": 4494,
+    "curtailed_wind_solar": 99,
+    "interruptible_load": 1450,
+    "offline_quick_start": 845,
+    "reported_total": 11550,
+    "thermal_running": 43767,
+    "thermal_online_capability": 45233,
+    "thermal_off_available": 5768,
+    "thermal_on_outage": 9241,
+    "battery_power_online": 15859,
+    "battery_output": 7810,
+    "battery_share_of_reported": 0.6857,
+    "battery_and_load_share_of_reported": 0.8112
+   },
+   "hours": 6599,
+   "first": "2026-01-01 00:00:00",
+   "last": "2026-10-02 23:00:00",
+   "from_unit_files": true
   }
  },
  "outages": {
   "by_month": {
-   "1": 4342,
-   "2": 3984,
-   "3": 15691,
-   "4": 16878,
-   "5": 13071,
-   "6": 7912,
-   "7": 4935,
-   "8": 5220,
-   "9": 5454,
-   "10": 10403,
+   "1": 5504,
+   "2": 4720,
+   "3": 15284,
+   "4": 17592,
+   "5": 13139,
+   "6": 7797,
+   "7": 4843,
+   "8": 4931,
+   "9": 5503,
+   "10": 10393,
    "11": 14877,
-   "12": 9533
+   "12": 9844
   },
-  "mar_apr_nov_mean": 15814,
-  "jul_aug_mean": 5077
+  "mar_apr_nov_mean": 16039,
+  "jul_aug_mean": 4887
  },
  "heatmaps": {
   "2015-2019": [

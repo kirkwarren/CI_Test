@@ -120,9 +120,9 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
 
 <div class="page">
   <header>
-    <div class="kicker">ERCOT · measured reserves, 2015 – 2025</div>
+    <div class="kicker">ERCOT · measured reserves, 2015 – 2026</div>
     <h1>How much new load can the Texas grid take if the load can step back?</h1>
-    <p class="lede">As of mid-2026 ERCOT was tracking about 474 GW of large loads asking to connect to a grid whose all-time peak is 91 GW. The method behind a widely cited national estimate, applied to ERCOT, says about 10 GW of it could connect today if it gave up half a percent of its energy. ERCOT's own reserve record, read every five minutes for eleven years and unit by unit for the last two, supports a smaller number, and shows that the recent growth in it is battery power.</p>
+    <p class="lede">As of mid-2026 ERCOT was tracking about 474 GW of large loads asking to connect to a grid whose all-time peak is 91 GW. The method behind a widely cited national estimate, applied to ERCOT, says about 10 GW of it could connect today if it gave up half a percent of its energy. ERCOT's own reserve record, read every five minutes for eleven years and unit by unit for the last two, supports a smaller number, and shows that the recent growth in it is battery power. In 2026, the first year ERCOT published how full those batteries were, the fleet dropped below a fifth of its capacity on <span class="v" data-v="soc20">–</span> of <span class="v" data-v="socdays">–</span> days.</p>
     <div class="figures">
       <div class="figure"><div class="num"><span data-v="lo25">–</span> – <span data-v="hi25">–</span><small>GW</small></div><div class="cap">of new round-the-clock load fit in 2025, curtailing 0.5% of its energy, without touching capacity that carries a reserve award. The low end counts thermal plants, including ones that were off but available. The high end adds spare battery power.</div></div>
       <div class="figure"><div class="num"><span data-v="batshare25">–</span></div><div class="cap">of the reserves ERCOT reported in 2025's 100 tightest hours were batteries (<span class="v" data-v="batonly25">–</span>) or interruptible customers. Thermal plants on line had <span class="v" data-v="thspare25">–</span> GW free.</div></div>
@@ -162,12 +162,33 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
         <div class="legend" id="legend-comp"></div>
         <div id="chart-comp"></div>
       </div>
-      <figcaption>Average make-up of reported reserves in each year's 100 tightest hours, GW. "Promised" headroom is covered by an ancillary-service award (regulation, responsive reserve, contingency reserve or non-spin). A unit whose award has already been deployed shows no headroom, so those segments understate total obligations. Unit-level data starts on January 24, 2024.</figcaption>
+      <figcaption>Average make-up of reported reserves in each year's 100 tightest hours, GW. For 2026 the total is rebuilt from the unit files, as described in the next section. "Promised" headroom is covered by an ancillary-service award (regulation, responsive reserve, contingency reserve or non-spin). A unit whose award has already been deployed shows no headroom, so those segments understate total obligations. Unit-level data starts on January 24, 2024.</figcaption>
       <details class="table"><summary>Show as a table</summary><div class="scroll" id="table-comp"></div></details>
     </figure>
     <figure>
       <div class="scroll" id="table-ladder"></div>
       <figcaption>Largest flat load at a 0.5% curtailment budget, GW, counted six ways. The three rows without a reserve award come from unit-level data, which starts on January 24, 2024 and so misses that month's winter storm. They sample one dispatch run every 15 minutes, which flatters them by roughly 6 to 10%.</figcaption>
+    </figure>
+  </section>
+
+
+  <section id="y2026">
+    <h2>2026: more batteries, less of everything else</h2>
+    <div class="prose">
+      <p>ERCOT stopped publishing its reserve figures when it redesigned its market in December 2025. Its unit-level files continue, currently to October 2, 2026, so the reserve total can be rebuilt from them. Rebuilt that way, 2024 and 2025 land within 0.3 GW of the published figures. The table compares the same months of each year, with 6,500 MW held back.</p>
+    </div>
+    <figure>
+      <div class="scroll" id="table-2026"></div>
+      <figcaption>January 24 to October 2 of each year. Room is the largest flat load at a 0.5% curtailment budget with reserves kept above 6,500 MW, sampled once per quarter hour. In 2026 the interruptible-customer and quick-start parts of the total come from the unit files and are defined slightly differently, which could move that column by about half a gigawatt.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>Counted the way ERCOT's reserve figure counts, room grew again in 2026, to <span class="v" data-v="y26pow">–</span> GW, even though demand averaged <span class="v" data-v="y26load">–</span> GW more than in the same months of 2025. Batteries did that: <span class="v" data-v="y26batt">–</span> GW on line against <span class="v" data-v="y25batt">–</span>. Everything else went the other way. In the 100 tightest hours, reserves that are not batteries fell from <span class="v" data-v="y25nb">–</span> to <span class="v" data-v="y26nb">–</span> GW, and batteries rose from <span class="v" data-v="y25bs">–</span> to <span class="v" data-v="y26bs">–</span> of the total.</p>
+      <p>2026 is also the first year the files say how much energy the batteries held. The fleet stores about <span class="v" data-v="socgwh">–</span> GWh behind <span class="v" data-v="socgw">–</span> GW, a little under two hours. On July 22, the day of the all-time demand record, it was <span class="v" data-v="soc18">–</span> full at 6 pm and <span class="v" data-v="soc22">–</span> full at 10 pm. Its daily low point was typically <span class="v" data-v="soclow">–</span>, and under a tenth on <span class="v" data-v="soc10">–</span> days.</p>
+      <p>That changes the answer. If a new round-the-clock load may lean on the fleet's batteries only for energy they actually held, and may count on every available cold plant being started, about <span class="v" data-v="y26en">–</span> GW fit in 2026 with 6,500 MW held back (<span class="v" data-v="y26enlo">–</span> to <span class="v" data-v="y26enhi">–</span> GW across the model's assumptions). Counting battery power as if it never ran out gives <span class="v" data-v="y26cp">–</span> GW. With no batteries at all, nothing fits above that floor in any of the three years. Run reserves down to 3,000 MW and the energy-limited figure is <span class="v" data-v="y26en3">–</span> GW, against <span class="v" data-v="y26cp3">–</span> by power.</p>
+    </div>
+    <figure>
+      <div class="chart"><div id="chart-soc"></div></div>
+      <figcaption>Energy stored in ERCOT's batteries by hour on July 22, 2026, in GWh. The line across the top is the fleet's capacity. Output peaked near <span data-v="socout">–</span> GW around 8 pm.</figcaption>
     </figure>
   </section>
 
@@ -252,7 +273,8 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     <h2>What this does not show</h2>
     <ul class="limits">
       <li><b>It is a system-wide count.</b> Whether a specific site can connect depends on local transmission, which this ignores. West Texas load has more than tripled since 2015 and is the hardest place to add more.</li>
-      <li><b>It is the grid as it was, not as it will be.</b> Each figure describes one past year. Through October 2026 average demand was <span class="v" data-v="ld26">–</span> GW higher than in the same months of 2025 and peak demand net of wind and solar was <span class="v" data-v="np26">–</span> GW higher, while battery output peaked <span class="v" data-v="st26">–</span> GW higher. ERCOT's new market design reports reserves differently, so 2026 cannot be put on the chart; part of the 2025 room has certainly been used.</li>
+      <li><b>It is the grid as it was, not as it will be.</b> Each figure describes one past year. 2026 is covered only to October 2, on a reserve total rebuilt from unit files, and so misses the autumn maintenance season in which 2024 and 2025 had many of their tightest hours.</li>
+      <li><b>The energy-limited battery figure is a model.</b> It treats the fleet as one battery, leaves everything the batteries actually did unchanged, and assumes any cold plant that was available could be started in time. It says how much the stored energy allowed, not what operators would have done.</li>
       <li><b>Batteries run out, and this cannot see how full they were.</b> The disclosure gives each battery's power, not its state of charge. Counting spare battery power as usable gives an upper figure; ignoring it gives a lower one. A sustained evening event sits nearer the lower.</li>
       <li><b>Reported reserves include customers.</b> About <span class="v" data-v="lr25">–</span> GW of the 2025 figure is load that has agreed to be interrupted, not generation.</li>
       <li><b>Cold plants need notice.</b> The thermal figure that includes off-line units assumes every one of them could be started in time for every tight hour, which needs perfect foresight. The on-line figure assumes none could. Outside the tight hours far more plant is available than either shows.</li>
@@ -265,7 +287,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     <h2>The grid each year</h2>
     <div class="scroll" id="table-context"></div>
     <div class="prose">
-      <p class="sub">Sources, all public files on ercot.com: hourly native load by weather zone; 15-minute generation by fuel; the Historical Real-Time ORDC and Reliability Deployment Price Adders and Reserves workbooks (<span data-v="nsced">–</span> dispatch intervals with reserve readings); the 60-Day SCED Disclosure (unit-level, <span data-v="unitdays">–</span>); historical real-time settlement point prices. ERCOT's Watch and emergency thresholds are defined on PRC, a narrower measure than the total used here; the two have tracked each other differently over the years, which is why two floors are shown. An independent review of the method and code is summarised in the repository, with the changes it led to. Code, tests and the processed hourly data are in the <span class="v">headroom/</span> folder.</p>
+      <p class="sub">Sources, all public files on ercot.com: hourly native load by weather zone; 15-minute generation by fuel; the Historical Real-Time ORDC and Reliability Deployment Price Adders and Reserves workbooks (<span data-v="nsced">–</span> dispatch intervals with reserve readings); the 60-Day SCED Disclosure (unit-level, <span data-v="unitdays">–</span>, with battery state of charge from January 2026); historical real-time settlement point prices. ERCOT's Watch and emergency thresholds are defined on PRC, a narrower measure than the total used here; the two have tracked each other differently over the years, which is why two floors are shown. An independent review of the method and code is summarised in the repository, with the changes it led to. Code, tests and the processed hourly data are in the <span class="v">headroom/</span> folder.</p>
     </div>
   </section>
 
@@ -417,7 +439,23 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
         thrun25: gw(c25.thermal_running), thcap25: gw(c25.thermal_online_capability), thidle25: fmt(c25.thermal_off_available / 1000),
         bathsl24: comp(2024) ? fmt(comp(2024).battery_power_online / 1000) : "–",
         sp25th: gw(H("spare_thermal", 0, 2025, 0.005)), sp25all: gw(H("spare_all", 0, 2025, 0.005)),
-        unitdays: "January 24, 2024 to December 4, 2025",
+        unitdays: "January 24, 2024 to October 2, 2026",
+      });
+    }
+    const Y = R.y2026.years, BE = R.battery_energy, f65 = y => Y[y].floors["6500"], f30 = y => Y[y].floors["3000"];
+    if (Y[2026] && BE.days) {
+      const sens = Object.values(f65(2026).energy_limited_sensitivity).concat([f65(2026).with_cold_energy_limited["0.005"]]);
+      Object.assign(V, {
+        y26pow: gw(f65(2026).all_power["0.005"]), y26load: gw(Y[2026].mean_load - Y[2025].mean_load),
+        y26batt: gw(Y[2026].battery_power_online), y25batt: gw(Y[2025].battery_power_online),
+        y25nb: gw(Y[2025].tight_non_battery), y26nb: gw(Y[2026].tight_non_battery),
+        y25bs: pct(Y[2025].tight_battery / Y[2025].tight_total, 0), y26bs: pct(Y[2026].tight_battery / Y[2026].tight_total, 0),
+        socgwh: fmt(BE.fleet_energy_gwh), socgw: fmt(BE.fleet_power_gw), soc18: pct(BE.peak_day.share_18, 0), soc22: pct(BE.peak_day.share_22, 0),
+        soclow: pct(BE.median_daily_low, 0), soc10: fmt(BE.days_below_10pct), soc20: fmt(BE.days_below_20pct), socdays: fmt(BE.days),
+        socout: fmt(Math.max(...BE.profile.output_gw), 1),
+        y26en: gw(f65(2026).with_cold_energy_limited["0.005"]), y26enlo: gw(Math.min(...sens)), y26enhi: gw(Math.max(...sens)),
+        y26cp: gw(f65(2026).with_cold_all_power["0.005"]),
+        y26en3: gw(f30(2026).with_cold_energy_limited["0.005"]), y26cp3: gw(f30(2026).with_cold_all_power["0.005"]),
       });
     }
     document.querySelectorAll("[data-v]").forEach(el => { if (V[el.dataset.v] != null) el.textContent = V[el.dataset.v]; });
@@ -488,6 +526,47 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
       ["Reported reserves kept above 6,500 MW", "reserve", 6500], ["No reserve award: plus spare battery power", "spare_all", 0],
       ["Reported reserves run down to 3,000 MW (outer bound)", "reserve", 3000],
     ].map(r => [r[0], gw(H(r[1], r[2], 2024, 0.005) || 0), gw(H(r[1], r[2], 2025, 0.005) || 0)]).concat([["Published seasonal-peak method, 2016 – 2024 pooled", gw(P.pooled["0.005"]), gw(P.pooled["0.005"])]]));
+
+    /* ---- 2026 ---- */
+    if (Y[2026]) {
+      const ys = [2024, 2025, 2026], g05 = (y, k) => { const v = f65(y)[k]; return v ? gw(v["0.005"]) : "n/a"; };
+      table($("#table-2026"), ["Same months of each year", "2024", "2025", "2026"], [
+        ["Average demand, GW"].concat(ys.map(y => gw(Y[y].mean_load))),
+        ["Demand net of wind and solar, 99.9th percentile, GW"].concat(ys.map(y => gw(Y[y].net_p999))),
+        ["Battery power on line, GW"].concat(ys.map(y => gw(Y[y].battery_power_online))),
+        ["Reserves in the 100 tightest hours: not batteries, GW"].concat(ys.map(y => gw(Y[y].tight_non_battery))),
+        ["Reserves in the 100 tightest hours: batteries, GW"].concat(ys.map(y => gw(Y[y].tight_battery))),
+        ["Room, counting reserves by power as ERCOT does, GW"].concat(ys.map(y => g05(y, "all_power"))),
+        ["Room, adding plant that is off but available, GW"].concat(ys.map(y => g05(y, "with_cold_all_power"))),
+        ["Same, with batteries limited by the energy they held, GW"].concat(ys.map(y => g05(y, "with_cold_energy_limited"))),
+        ["Same, with no batteries, GW"].concat(ys.map(y => g05(y, "non_battery_with_cold"))),
+      ]);
+    }
+    function drawSoc() {
+      const host = $("#chart-soc"), pr = BE.profile;
+      if (!pr) { host.textContent = "State-of-charge data is not loaded."; return; }
+      const f = frame(host, 262, { l: 40, r: 16, t: 28, b: 30 }), max = Math.ceil(pr.capacity_gwh / 10) * 10;
+      const X = i => f.x0 + (f.x1 - f.x0) * i / 23, Yv = v => f.y0 - (v / max) * (f.y0 - f.y1);
+      f.s.setAttribute("aria-label", "Energy stored in the battery fleet by hour on July 22, 2026");
+      yAxis(f, max, max / 10, t => fmt(t));
+      svg("line", { x1: f.x0, x2: f.x1, y1: Yv(pr.capacity_gwh), y2: Yv(pr.capacity_gwh), stroke: "var(--mute)", "stroke-width": 1.5 }, f.s);
+      const cl = svg("text", { x: f.x1, y: Yv(pr.capacity_gwh) - 6, "text-anchor": "end" }, f.s); cl.textContent = "capacity " + fmt(pr.capacity_gwh, 1) + " GWh";
+      const path = pr.stored_gwh.map((v, i) => (i ? "L" : "M") + X(i) + "," + Yv(v)).join("");
+      svg("path", { d: path + `L${X(23)},${f.y0}L${X(0)},${f.y0}Z`, fill: "var(--s1)", "fill-opacity": 0.1 }, f.s);
+      svg("path", { d: path, fill: "none", stroke: "var(--s1)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, f.s);
+      [0, 6, 12, 18, 22].forEach(hr => { const t = svg("text", { x: X(hr), y: f.y0 + 18, "text-anchor": "middle" }, f.s); t.textContent = hourLabel(hr); });
+      [18, 22].forEach(hr => { svg("circle", { cx: X(hr), cy: Yv(pr.stored_gwh[hr]), r: 4.5, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2 }, f.s); const t = svg("text", { x: X(hr) + (hr === 18 ? -8 : -8), y: Yv(pr.stored_gwh[hr]) + (hr === 18 ? -10 : -8), "text-anchor": "end", class: "strong" }, f.s); t.textContent = fmt(pr.stored_gwh[hr], 1) + " GWh"; });
+      const u = svg("text", { x: f.x0 - 30, y: 12 }, f.s); u.textContent = "GWh";
+      const cross = svg("line", { y1: f.y1, y2: f.y0, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" }, f.s);
+      const hit = svg("rect", { x: f.x0, y: f.y1, width: f.x1 - f.x0, height: f.y0 - f.y1, fill: "transparent" }, f.s);
+      hit.addEventListener("pointermove", e => {
+        const b = hit.getBoundingClientRect(), i = Math.max(0, Math.min(23, Math.round((e.clientX - b.left) / b.width * 23)));
+        cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
+        showTip(e, el => { tipTitle(el, "July 22, 2026, " + hourLabel(i)); tipRow(el, "var(--s1)", "Stored", fmt(pr.stored_gwh[i], 1) + " GWh"); tipRow(el, null, "Share of capacity", pct(pr.stored_gwh[i] / pr.capacity_gwh, 0)); tipRow(el, null, "Output", fmt(pr.output_gw[i], 1) + " GW"); });
+      });
+      hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
+    }
+    responsive(drawSoc);
 
     /* ---- era heatmaps ---- */
     function drawEras() {

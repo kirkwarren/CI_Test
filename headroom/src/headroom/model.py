@@ -279,3 +279,63 @@ def battery_hours_needed(margin: np.ndarray, L: float, target_residual_rate: flo
         else:
             lo = mid
     return hi
+
+
+# ---------------------------------------------------------------- fleet batteries, limited by energy
+
+def fleet_battery_curtailment(thermal: np.ndarray, battery_power: np.ndarray, stored_mwh: np.ndarray,
+                              L: float, step_h: float = 1.0, rte: float = 0.85) -> np.ndarray:
+    """Curtailment of a flat load L when the grid's batteries may help, but only with energy they hold.
+
+    Each period the load first uses spare thermal capacity.  What is left may be
+    drawn from the fleet's spare battery power, up to the energy the fleet has
+    stored at that moment less whatever this load has already drawn and not yet
+    put back.  The debt is repaid, with round-trip losses, whenever thermal
+    capacity is spare after serving the load.  Everything else the batteries do
+    is left exactly as it happened.
+
+    thermal        spare thermal capacity each period, MW
+    battery_power  spare battery power each period, MW
+    stored_mwh     fleet energy available to this load each period, MWh
+    Returns curtailed MW per period.  Periods with missing data curtail nothing
+    and carry the debt forward unchanged.
+    """
+    th = np.asarray(thermal, dtype=float)
+    pb = np.asarray(battery_power, dtype=float)
+    st = np.asarray(stored_mwh, dtype=float)
+    out = np.zeros(th.size)
+    debt = 0.0
+    for i in range(th.size):
+        if np.isnan(th[i]) or np.isnan(pb[i]) or np.isnan(st[i]):
+            continue
+        need = min(L, max(0.0, L - th[i]))
+        if need > 0:
+            energy_left = max(0.0, st[i] - debt)
+            draw = min(need, max(pb[i], 0.0), energy_left / step_h)
+            debt += draw * step_h
+            out[i] = need - draw
+        elif debt > 0:
+            repay = min(th[i] - L, debt / (step_h * rte))
+            debt -= repay * step_h * rte
+    return out
+
+
+def headroom_energy_limited(thermal, battery_power, stored_mwh, rate: float, hi: float = 100_000.0, **kw) -> float:
+    """Largest flat load whose curtailed-energy share stays within `rate`, batteries limited by stored energy."""
+    th = np.asarray(thermal, dtype=float)
+    known = ~(np.isnan(th) | np.isnan(np.asarray(battery_power, dtype=float)) | np.isnan(np.asarray(stored_mwh, dtype=float)))
+    n = int(known.sum())
+    if n == 0:
+        return float("nan")
+
+    def share(L: float) -> float:
+        return fleet_battery_curtailment(thermal, battery_power, stored_mwh, L, **kw).sum() / (L * n)
+
+    lo = 0.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        if share(mid) <= rate:
+            lo = mid
+        else:
+            hi = mid
+    return lo

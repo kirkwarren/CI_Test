@@ -20,7 +20,10 @@ OUT = ROOT / "results"
 FLOORS = (2000, 2500, 3000, 4000, 5000, 6500)
 EDGE, WHOLE = 3000, 6500           # the two named reserve floors
 RESERVE_YEARS = range(2015, 2026)  # reserve data: Jan 2015 - Dec 4 2025
-UNIT_YEARS = (2024, 2025)          # unit-level disclosure: Jan 24 2024 - Dec 4 2025
+UNIT_YEARS = (2024, 2025)          # full(ish) years of unit-level disclosure
+RTC_START = "2025-12-05"           # market redesign: reserve workbooks stop, unit files change layout
+WINDOW = ((1, 24), (10, 2))        # months present in all of 2024, 2025 and 2026: Jan 24 - Oct 2
+AWARD_HOURS = 1.0                  # energy a battery is assumed to hold back per MW of reserve award
 URI = ("2021-02-15", "2021-02-18")
 
 
@@ -41,7 +44,32 @@ def hourly_composition() -> pd.DataFrame | None:
     path = PROC / "composition.parquet"
     if not path.exists():
         return None
-    c = pd.read_parquet(path)
+    c = pd.read_parquet(path).sort_values("ts")
+    # the 2026 layout reports every 5-minute run, the earlier one a run per quarter
+    # hour; keep one per quarter hour throughout so the years are sampled alike
+    c = c[~c["ts"].dt.floor("15min").duplicated()].copy()
+    for col in ("load_as_up", "thermal_offqs_hsl", "storage_stored_mwh", "storage_max_mwh"):
+        if col not in c:
+            c[col] = np.nan
+    c["battery_energy"] = (c["storage_stored_mwh"] - AWARD_HOURS * c["storage_as_up"]).clip(lower=0)
+    c["unit_total"] = (c["thermal_head"] + c["storage_head"] + c["irr_head"]
+                       + c["load_as_up"].fillna(0) + c["thermal_offqs_hsl"].fillna(0))
+    # A reserve total rebuilt the same way in every year.  Generation headroom comes
+    # from the unit files.  The two non-generation parts come from the reserve
+    # workbook while it exists (interruptible load, off-line quick-start) and from
+    # the unit files' own load awards and quick-start status afterwards.
+    wb = ingest.clean_sced(pd.read_parquet(PROC / "sced.parquet"))[["sced_ts", "rtoffcap", "rtnclrrrs", "rtclrcap"]]
+    wb = wb.rename(columns={"sced_ts": "ts"}).sort_values("ts")
+    c = pd.merge_asof(c, wb, on="ts", tolerance=pd.Timedelta("120s"), direction="nearest")
+    old = c["ts"] < RTC_START
+    non_gen = np.where(old, c["rtnclrrrs"] + c["rtclrcap"] + c["rtoffcap"],
+                       c["load_as_up"].fillna(0) + c["thermal_offqs_hsl"].fillna(0))
+    c["rebuilt_nonbatt"] = c["thermal_head"] + c["irr_head"] + non_gen
+    c["rebuilt_total"] = c["rebuilt_nonbatt"] + c["storage_head"]
+    # thermal plant that is off and available but not quick-start: usable only by a
+    # load known far enough ahead for it to be started
+    quick = np.where(old, c["rtoffcap"], c["thermal_offqs_hsl"].fillna(0))
+    c["cold_available"] = (c["thermal_off_hsl"] - quick).clip(lower=0)
     c["spare_online"] = c["thermal_free"] + c["irr_free"]
     c["spare_thermal"] = c["spare_online"] + c["thermal_off_free"]
     c["spare_all"] = c["spare_thermal"] + c["storage_free"]
@@ -49,13 +77,24 @@ def hourly_composition() -> pd.DataFrame | None:
     out = pd.DataFrame({
         "spare_online": g["spare_online"].min(),
         "spare_thermal": g["spare_thermal"].min(), "spare_all": g["spare_all"].min(),
+        "battery_power": g["storage_free"].min(), "battery_energy": g["battery_energy"].min(),
+        "unit_total_min": g["unit_total"].min(),
         "n_runs": g.size(),
     })
     means = ["thermal_head", "thermal_free", "thermal_as_up", "thermal_off_hsl", "thermal_off_free",
              "thermal_outage_hsl", "thermal_hsl", "thermal_out", "storage_head", "storage_free",
-             "storage_as_up", "storage_hsl", "storage_out", "irr_head", "nuclear_hsl"]
+             "storage_as_up", "storage_hsl", "storage_out", "irr_head", "nuclear_hsl",
+             "storage_stored_mwh", "storage_max_mwh", "load_as_up", "thermal_offqs_hsl", "unit_total"]
     for col in means:
         out["u_" + col] = g[col].mean()
+    # the tightest run of each hour, with the battery state that went with it
+    worst = c.loc[c.dropna(subset=["rebuilt_total"]).groupby(c["ts"].dt.floor("h"))["rebuilt_total"].idxmin()]
+    worst = worst.set_index(worst["ts"].dt.floor("h"))
+    out["q_total"] = worst["rebuilt_total"]
+    out["q_nonbatt"] = worst["rebuilt_nonbatt"]
+    out["q_batt"] = worst["storage_head"]
+    out["q_stored"] = worst["storage_stored_mwh"]
+    out["q_cold"] = worst["cold_available"]
     out.index.name = "ts"
     return out
 
@@ -73,7 +112,7 @@ def load_hourly() -> pd.DataFrame:
         # an hour needs most of its dispatch runs to count
         h.loc[h["n_runs"].fillna(0) < 3, ["spare_online", "spare_thermal", "spare_all"]] = np.nan
     else:
-        for c in ("spare_online", "spare_thermal", "spare_all"):
+        for c in ("spare_online", "spare_thermal", "spare_all", "battery_power", "battery_energy"):
             h[c] = np.nan
     return h
 
@@ -86,6 +125,10 @@ def raw_margins(h: pd.DataFrame) -> pd.DataFrame:
     m["spare_all"] = h["spare_all"]
     m["spare_thermal"] = h["spare_thermal"]
     m["spare_online"] = h["spare_online"]
+    # December 5-31, 2025 is kept out of "2025": the reserve rows end on the 4th and
+    # the unit files change layout on the 5th
+    late = (m.index >= RTC_START) & (m.index.year == 2025)
+    m.loc[late, ["spare_all", "spare_thermal", "spare_online"]] = np.nan
     m["peak_pooled"] = M.margin_pooled_peak(h, 2016, 2024).reindex(h.index)
     m["peak_year"] = M.margin_seasonal(h, net=False, by="year")
     return m
@@ -215,6 +258,128 @@ def system_exposure(m: pd.DataFrame) -> dict:
     return out
 
 
+def _in_window(idx: pd.DatetimeIndex) -> np.ndarray:
+    (m0, d0), (m1, d1) = WINDOW
+    md = idx.month * 100 + idx.day
+    return (md >= m0 * 100 + d0) & (md <= m1 * 100 + d1)
+
+
+def floor_split(g: pd.DataFrame, floor: float, cold: bool = True, award_hours: float = AWARD_HOURS):
+    """Split a rebuilt reserve total into what a new load may use above a floor.
+
+    The floor is met first from non-battery reserves (with `cold`, including
+    thermal plant that is off but available) and then from battery power, which
+    must also hold AWARD_HOURS of energy for it.  Returns spare non-battery MW,
+    spare battery MW and spare battery MWh.
+    """
+    nonbatt, batt, stored = g["q_nonbatt"] + (g["q_cold"] if cold else 0.0), g["q_batt"], g["q_stored"]
+    held = (floor - nonbatt).clip(lower=0)            # battery power the floor itself needs
+    th = (nonbatt - floor).clip(lower=0)
+    pb = (batt - held).clip(lower=0)
+    st = (stored - award_hours * held).clip(lower=0)
+    return th, pb, st
+
+
+def year_2026(h: pd.DataFrame, m: pd.DataFrame) -> dict:
+    """2026 against the same months of 2024 and 2025, on a reserve total rebuilt from unit files.
+
+    ERCOT's reserve workbooks stop in December 2025.  The unit-level disclosure
+    continues and, from 2026, reports each battery's state of charge.  For each
+    year and floor this gives the largest flat load at each curtailment budget
+    counting (a) non-battery reserves only, (b) all reserves by power, as in the
+    main chart, and for 2026 (c) batteries limited by the energy they held.
+    The "no reserve award" measures are not carried into 2026: under the new
+    market design far more headroom carries an award, so they are not comparable.
+    """
+    out: dict = {"window": "January 24 to October 2", "years": {}, "award_hours": AWARD_HOURS}
+    for year in (2024, 2025, 2026):
+        g = h[(h.index.year == year) & _in_window(h.index) & h["q_total"].notna()]
+        if len(g) < 24 * 200:
+            continue
+        row: dict = {"hours": int(len(g)), "floors": {}}
+        for floor in (EDGE, WHOLE):
+            th, pb, st = floor_split(g, floor)
+            rates = (0.0025, 0.005, 0.01)
+            firm = g["q_nonbatt"] + g["q_cold"]
+            f = {
+                # as in the main chart: everything ERCOT counts as reserve, by power
+                "all_power": {str(r): round(M.headroom((g["q_total"] - floor).values, r)) for r in rates},
+                # no batteries: reserves on line or quick-start, then adding cold plant
+                "non_battery": {str(r): round(M.headroom((g["q_nonbatt"] - floor).values, r)) for r in rates},
+                "non_battery_with_cold": {str(r): round(M.headroom((firm - floor).values, r)) for r in rates},
+                # cold plant and batteries by power: the most generous count
+                "with_cold_all_power": {str(r): round(M.headroom((firm + g["q_batt"] - floor).values, r)) for r in rates},
+            }
+            if st.notna().mean() > 0.95:
+                args = (th.values, pb.values, st.values)
+                f["with_cold_energy_limited"] = {str(r): round(M.headroom_energy_limited(*args, r)) for r in rates}
+                th0, pb0, st0 = floor_split(g, floor, cold=False)
+                f["energy_limited_no_cold"] = {"0.005": round(M.headroom_energy_limited(th0.values, pb0.values, st0.values, 0.005))}
+                # how much the answer moves with the two assumptions in the battery model
+                sens = {}
+                for label, hours, rte in (("no_energy_held_for_floor", 0.0, 0.85), ("two_hours_held", 2.0, 0.85), ("lossless", AWARD_HOURS, 1.0)):
+                    a, b2, c2 = floor_split(g, floor, award_hours=hours)
+                    sens[label] = round(M.headroom_energy_limited(a.values, b2.values, c2.values, 0.005, rte=rte))
+                f["energy_limited_sensitivity"] = sens
+            row["floors"][str(floor)] = f
+        wk = g["rtotcap_min"].dropna()
+        if len(wk) > 24 * 200:   # the published reserve figure on the same hours, where it exists
+            row["workbook_all_power"] = {str(fl): round(M.headroom((wk - fl).values, 0.005)) for fl in (EDGE, WHOLE)}
+        tight = g.nsmallest(100, "q_total")
+        row.update({
+            "mean_load": round(float(g["load"].mean())), "peak_load": round(float(g["load"].max())),
+            "net_p999": round(float(g["net"].quantile(0.999))),
+            "battery_power_online": round(float(g["u_storage_hsl"].mean())),
+            "tight_total": round(float(tight["q_total"].mean())), "tight_non_battery": round(float(tight["q_nonbatt"].mean())),
+            "tight_battery": round(float(tight["q_batt"].mean())),
+            "tight_cold_available": round(float(tight["q_cold"].mean())),
+            "tight_thermal_headroom": round(float(tight["u_thermal_head"].mean())),
+            "tight_thermal_off_available": round(float(tight["u_thermal_off_hsl"].mean())),
+            "tight_thermal_outage": round(float(tight["u_thermal_outage_hsl"].mean())),
+            "hours_below_6500": int((g["q_total"] < WHOLE).sum()), "hours_below_3000": int((g["q_total"] < EDGE).sum()),
+            "total_p01": round(float(g["q_total"].quantile(0.01))), "non_battery_p01": round(float(g["q_nonbatt"].quantile(0.01))),
+        })
+        out["years"][str(year)] = row
+    return out
+
+
+def battery_energy_2026(h: pd.DataFrame) -> dict:
+    """What state of charge shows about the fleet's batteries in 2026."""
+    g = h[(h.index.year == 2026) & h["u_storage_stored_mwh"].notna()]
+    if len(g) < 24 * 30:
+        return {}
+    frac = g["u_storage_stored_mwh"] / g["u_storage_max_mwh"]
+    daily_min = frac.resample("D").min().dropna()
+    low_hour = frac.groupby(frac.index.date).idxmin().map(lambda t: t.hour)
+    tight = g.nsmallest(100, "q_total")
+    peak = g.loc["2026-07-22"] if "2026-07-22" in g.index.strftime("%Y-%m-%d") else None
+    out = {
+        "first": str(g.index.min()), "last": str(g.index.max()), "days": int(len(daily_min)),
+        "fleet_energy_gwh": round(float(g["u_storage_max_mwh"].quantile(0.5)) / 1000, 1),
+        "fleet_power_gw": round(float(g["u_storage_hsl"].quantile(0.5)) / 1000, 1),
+        "days_below_10pct": int((daily_min < 0.10).sum()), "days_below_20pct": int((daily_min < 0.20).sum()),
+        "median_daily_low": round(float(daily_min.median()), 3),
+        "usual_low_hour": int(low_hour.mode().iloc[0]),
+        "tight_battery_headroom": round(float(tight["q_batt"].mean())),
+        "tight_battery_stored": round(float(tight["q_stored"].mean())),
+        "tight_battery_output": round(float(tight["u_storage_out"].mean())),
+        "tight_stored_share": round(float((tight["u_storage_stored_mwh"] / tight["u_storage_max_mwh"]).mean()), 3),
+    }
+    # how long stored energy would last if output continued and the headroom were used too
+    out["tight_hours_at_full_use"] = round(out["tight_battery_stored"] / max(out["tight_battery_output"] + out["tight_battery_headroom"], 1), 2)
+    out["profile"] = None
+    if peak is not None and len(peak) == 24:
+        s = peak["u_storage_stored_mwh"] / peak["u_storage_max_mwh"]
+        out["peak_day"] = {"date": "2026-07-22", "share_18": round(float(s.iloc[18]), 3), "share_22": round(float(s.iloc[22]), 3),
+                           "gwh_18": round(float(peak["u_storage_stored_mwh"].iloc[18]) / 1000, 1),
+                           "gwh_22": round(float(peak["u_storage_stored_mwh"].iloc[22]) / 1000, 1),
+                           "output_20": round(float(peak["u_storage_out"].iloc[20]))}
+        out["profile"] = {"stored_gwh": [round(float(v) / 1000, 2) for v in peak["u_storage_stored_mwh"]],
+                          "output_gw": [round(float(v) / 1000, 2) for v in peak["u_storage_out"]],
+                          "capacity_gwh": round(float(peak["u_storage_max_mwh"].mean()) / 1000, 1)}
+    return out
+
+
 def uri_hours(m: pd.DataFrame) -> dict:
     """Hours of the 72 from February 15 to 17, 2021 with reserves below each floor."""
     r = m.loc["2021-02-15":"2021-02-17", "reserve"].dropna()
@@ -268,6 +433,28 @@ def reserve_composition(h: pd.DataFrame) -> dict:
             }
         out[str(year)] = {"tightest_100": parts(tight), "all_hours": parts(g), "hours": int(len(g)),
                           "first": str(g.index.min()), "last": str(g.index.max())}
+    # 2026: no reported total, so tightness and the two non-generation parts come from the unit files
+    g = h[(h.index.year == 2026) & h["q_total"].notna()]
+    if len(g) > 24 * 200:
+        d = g.nsmallest(100, "q_total")
+        out["2026"] = {"tightest_100": {
+            "thermal_spare": round(float(d["u_thermal_free"].mean())),
+            "thermal_promised": round(float((d["u_thermal_head"] - d["u_thermal_free"]).mean())),
+            "battery_spare": round(float(d["u_storage_free"].mean())),
+            "battery_promised": round(float((d["u_storage_head"] - d["u_storage_free"]).mean())),
+            "curtailed_wind_solar": round(float(d["u_irr_head"].mean())),
+            "interruptible_load": round(float(d["u_load_as_up"].mean())),
+            "offline_quick_start": round(float(d["u_thermal_offqs_hsl"].mean())),
+            "reported_total": round(float(d["u_unit_total"].mean())),
+            "thermal_running": round(float(d["u_thermal_out"].mean())),
+            "thermal_online_capability": round(float(d["u_thermal_hsl"].mean())),
+            "thermal_off_available": round(float(d["u_thermal_off_hsl"].mean())),
+            "thermal_on_outage": round(float(d["u_thermal_outage_hsl"].mean())),
+            "battery_power_online": round(float(d["u_storage_hsl"].mean())),
+            "battery_output": round(float(d["u_storage_out"].mean())),
+            "battery_share_of_reported": round(float(d["u_storage_head"].mean() / d["u_unit_total"].mean()), 4),
+            "battery_and_load_share_of_reported": round(float((d["u_storage_head"] + d["u_load_as_up"]).mean() / d["u_unit_total"].mean()), 4),
+        }, "hours": int(len(g)), "first": str(g.index.min()), "last": str(g.index.max()), "from_unit_files": True}
     return out
 
 
@@ -476,6 +663,8 @@ def run() -> dict:
         "events": event_profiles(m, h),
         "exposure": system_exposure(m),
         "uri": uri_hours(m),
+        "y2026": year_2026(h, m),
+        "battery_energy": battery_energy_2026(h),
         "interval_counting": interval_counting(sced),
         "composition": reserve_composition(h),
         "outages": outages_by_month(h),

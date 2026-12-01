@@ -182,3 +182,53 @@ def test_battery_ignores_hours_without_data():
     r = M.battery_coverage(m, 1000.0, energy_h=2.0, rte=1.0)
     assert r["energy_covered"] == pytest.approx(0.5)
     assert r["residual_rate"] == pytest.approx(2000.0 / (1000.0 * 92))
+
+
+def test_fleet_battery_with_ample_energy_equals_power_only_margin():
+    rng = np.random.default_rng(5)
+    th = rng.uniform(0, 4000, 500)
+    pb = rng.uniform(0, 3000, 500)
+    L = 3000.0
+    c = M.fleet_battery_curtailment(th, pb, np.full(500, 1e12), L)
+    assert np.allclose(c, M.curtailment(th + pb, L))
+
+
+def test_fleet_battery_with_no_energy_equals_thermal_only():
+    rng = np.random.default_rng(6)
+    th = rng.uniform(0, 4000, 500)
+    pb = rng.uniform(0, 3000, 500)
+    c = M.fleet_battery_curtailment(th, pb, np.zeros(500), 3000.0)
+    assert np.allclose(c, M.curtailment(th, 3000.0))
+
+
+def test_fleet_battery_runs_out_of_energy_mid_event_and_refills():
+    th = np.array([5000.0, 0, 0, 0, 0, 5000, 5000, 0])     # four tight hours, a break, one more
+    pb = np.full(8, 1000.0)
+    st = np.full(8, 2500.0)                                  # 2.5 hours of a 1,000 MW load
+    c = M.fleet_battery_curtailment(th, pb, st, 1000.0, rte=1.0)
+    assert c.tolist() == [0, 0, 0, 500, 1000, 0, 0, 0]       # covers 2.5 h, then the debt is repaid
+    lossy = M.fleet_battery_curtailment(th, pb, st, 1000.0, rte=0.5)
+    # two spare hours at 4,000 MW put back more than the 2,500 MWh owed even at 50%
+    assert lossy[7] == 0
+    scarce = np.array([1000.0, 0, 0, 0, 0, 1200, 1200, 0])  # only 200 MW spare to refill for two hours
+    c2 = M.fleet_battery_curtailment(scarce, pb, st, 1000.0, rte=1.0)
+    assert c2[7] == pytest.approx(600.0)                     # 400 MWh repaid of 2,500 owed
+
+
+def test_fleet_battery_power_limit_binds_before_energy():
+    th = np.zeros(3)
+    c = M.fleet_battery_curtailment(th, np.full(3, 300.0), np.full(3, 1e9), 1000.0)
+    assert c.tolist() == [700.0, 700.0, 700.0]
+
+
+def test_energy_limited_headroom_sits_between_the_two_bounds():
+    rng = np.random.default_rng(7)
+    n = 8760
+    th = rng.gamma(2.0, 1500.0, n)
+    pb = rng.uniform(1000, 6000, n)
+    st = rng.uniform(500, 8000, n)
+    lo = M.headroom(th, 0.005)
+    hi = M.headroom(th + pb, 0.005)
+    mid = M.headroom_energy_limited(th, pb, st, 0.005)
+    assert lo - 1 <= mid <= hi + 1
+    assert lo < mid < hi
