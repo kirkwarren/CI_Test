@@ -196,10 +196,13 @@ def emergency_record(sced: pd.DataFrame) -> dict:
         }
     low = s[s["prc"] < 2500]
     # isolated single-interval dips are frequency events, not sustained shortage
+    low = low.assign(step=step[low.index], short=(2500 - low["prc"]) * step[low.index])
     day = low.groupby(low["sced_ts"].dt.date).agg(intervals=("prc", "size"), min_prc=("prc", "min"),
-                                                 first=("sced_ts", "min"), last=("sced_ts", "max"))
+                                                 first=("sced_ts", "min"), last=("sced_ts", "max"),
+                                                 hours=("step", "sum"), mwh=("short", "sum"))
     for d, r in day.iterrows():
         out["days"].append({"date": str(d), "intervals": int(r.intervals), "min_prc": round(r.min_prc),
+                            "minutes": round(r.hours * 60), "shortfall_mwh": round(r.mwh),
                             "first": r["first"].strftime("%H:%M"), "last": r["last"].strftime("%H:%M")})
     out["years_covered"] = f"{s.sced_ts.min().date()} to {s.sced_ts.max().date()}"
     return out
@@ -227,6 +230,78 @@ def coincident_peaks(h: pd.DataFrame) -> list[dict]:
                 "net_peak_tightness_rank": int((r < r[npk]).sum()) + 1,
                 "hours_in_month": int(r.notna().sum()),
             })
+        rows.append(row)
+    return rows
+
+
+def peak_alignment(h: pd.DataFrame) -> list[dict]:
+    """Do coincident-peak hours still coincide with the hours the grid is short?
+
+    Per year: where the 100 tightest hours fall on the clock and calendar, and
+    how tight the monthly gross-load peak hour (what 4CP/12CP bill on) is
+    compared with the monthly net-load peak hour.
+    """
+    rows = []
+    for year in RESERVE_YEARS:
+        g = h[h.index.year == year]
+        r = g["rtotcap_min"].dropna()
+        tight = r.nsmallest(100).index
+        row = {
+            "year": year,
+            "tight_in_4cp_window": float(((tight.month >= 6) & (tight.month <= 9) & (tight.hour >= 15) & (tight.hour <= 17)).mean()),
+            "tight_evening_18_21": float(((tight.hour >= 18) & (tight.hour <= 21)).mean()),
+            "tight_morning_5_8": float(((tight.hour >= 5) & (tight.hour <= 8)).mean()),
+            "tight_jun_sep": float(tight.month.isin([6, 7, 8, 9]).mean()),
+        }
+        ranks_cp, ranks_net, res_cp, res_net, res_min = [], [], [], [], []
+        for _, mg in g.groupby(g.index.month):
+            mr = mg["rtotcap_min"]
+            if mr.notna().sum() < 600:
+                continue
+            cp, npk = mg["load"].idxmax(), mg["net"].idxmax()
+            if pd.isna(mr[cp]) or pd.isna(mr[npk]):
+                continue
+            ranks_cp.append(int((mr < mr[cp]).sum()) + 1)
+            ranks_net.append(int((mr < mr[npk]).sum()) + 1)
+            res_cp.append(float(mr[cp])); res_net.append(float(mr[npk])); res_min.append(float(mr.min()))
+        row.update({
+            "months": len(ranks_cp),
+            "cp_rank_median": float(np.median(ranks_cp)), "net_peak_rank_median": float(np.median(ranks_net)),
+            "reserve_at_cp_median": round(float(np.median(res_cp))),
+            "reserve_at_net_peak_median": round(float(np.median(res_net))),
+            "reserve_month_min_median": round(float(np.median(res_min))),
+        })
+        rows.append(row)
+    return rows
+
+
+def stress_hours(h: pd.DataFrame) -> list[dict]:
+    """Price-based stress indicator that survives the December 2025 market redesign.
+
+    Counts hours (January-October only, so 2026 is comparable) in which the
+    system-wide energy price touched a threshold.
+    """
+    k = h[h.index.month <= 10]
+    rows = []
+    for year, g in k.groupby(k.index.year):
+        lam = g["lambda_max"]
+        rows.append({
+            "year": int(year), "hours": int(lam.notna().sum()),
+            "over_250": int((lam > 250).sum()), "over_1000": int((lam > 1000).sum()), "over_4000": int((lam > 4000).sum()),
+            "max": round(float(lam.max())),
+            "mean_load": round(float(g["load"].mean())), "net_p999": round(float(g["net"].quantile(0.999))),
+            "storage_max": round(float(g["gen_other"].max())),
+        })
+    return rows
+
+
+def zone_prices(h: pd.DataFrame) -> list[dict]:
+    rows = []
+    for year, g in h.groupby(h.index.year):
+        row = {"year": int(year)}
+        for z in ("west", "north", "south", "houston"):
+            p = g[f"price_lz_{z}"].dropna()
+            row[z] = {"mean": round(float(p.mean()), 2), "negative_share": round(float((p < 0).mean()), 4)}
         rows.append(row)
     return rows
 
@@ -305,11 +380,17 @@ def run() -> dict:
         "heatmaps": heatmaps(m),
         "emergency": emergency_record(sced),
         "coincident_peaks": coincident_peaks(h),
+        "peak_alignment": peak_alignment(h),
+        "stress_hours": stress_hours(h),
+        "zone_prices": zone_prices(h),
         "price_concentration": price_concentration(h),
         "battery": battery_curves(m),
     }
     (OUT / "results.json").write_text(json.dumps(res, indent=1))
     (OUT / "explorer.json").write_text(json.dumps(explorer_bundle(h, m)))
+    site = ROOT / "site"
+    for name in ("results.json", "explorer.json"):  # the page fetches these by relative URL
+        (site / name).write_bytes((OUT / name).read_bytes())
     return res
 
 

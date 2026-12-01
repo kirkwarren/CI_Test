@@ -1,0 +1,586 @@
+<title>Texas Grid Headroom</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column of findings; charts break out to the full 1060px measure;
+   the calculator is the single boxed object on the page. */
+:root {
+  --bg: #f3f5f7; --surface: #ffffff; --panel: #e9eef2;
+  --ink: #16202b; --ink-2: #566472; --rule: #d9e0e6; --axis: #b4bec8;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --mute: #8b98a5;
+  --display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1216; --surface: #151b21; --panel: #1c242c;
+    --ink: #e8edf1; --ink-2: #98a5b1; --rule: #27313a; --axis: #46535f;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --mute: #6d7a87;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1216; --surface: #151b21; --panel: #1c242c;
+  --ink: #e8edf1; --ink-2: #98a5b1; --rule: #27313a; --axis: #46535f;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --mute: #6d7a87;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--body); }
+.page { max-width: 1060px; margin: 0 auto; padding-block: 40px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 56px; }
+header { display: flex; flex-direction: column; gap: 18px; }
+.kicker { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+h1 { font: 600 clamp(2.2rem, 6vw, 3.4rem)/1.02 var(--display); margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font: 600 1.7rem/1.15 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 600 1rem/1.3 var(--body); margin: 0; }
+p { margin: 0; max-width: 68ch; }
+.lede { font-size: 1.14rem; line-height: 1.55; max-width: 62ch; }
+section { display: flex; flex-direction: column; gap: 18px; }
+.prose { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.v { font-family: var(--mono); font-weight: 500; font-size: .95em; white-space: nowrap; }
+a { color: inherit; text-decoration-color: var(--axis); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.figure { padding: 18px 20px 18px 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.figure + .figure { padding-left: 20px; border-left: 1px solid var(--rule); }
+.figure .num { font: 600 2.6rem/1 var(--body); letter-spacing: -.02em; }
+.figure .num small { font: 500 1rem/1 var(--body); color: var(--ink-2); margin-left: 4px; letter-spacing: 0; }
+.figure .cap { font-size: .9rem; line-height: 1.4; color: var(--ink-2); }
+@media (max-width: 700px) { .figure + .figure { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); } }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field > label, .field > .lab { font: 500 11px/1.2 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
+select, input[type="number"] { font: 400 15px/1.2 var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 4px; padding: 7px 10px; max-width: 100%; }
+input[type="range"] { accent-color: var(--s1); width: 100%; min-width: 150px; }
+.seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 4px; overflow: hidden; background: var(--surface); }
+.seg button { font: 500 14px/1 var(--body); color: var(--ink-2); background: transparent; border: 0; padding: 8px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.seg button:hover:not([aria-pressed="true"]) { background: var(--panel); color: var(--ink); }
+
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.chart { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 16px 10px; min-width: 0; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font: 400 12px var(--body); fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+svg text.strong { fill: var(--ink); font-weight: 600; }
+.calc svg { display: block; width: 100%; height: auto; overflow: visible; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .86rem; color: var(--ink-2); padding-bottom: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { display: inline-block; flex: none; }
+.sw-bar { width: 10px; height: 12px; border-radius: 2px 2px 0 0; background: var(--s1); }
+.sw-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--s2); }
+.sw-dia { width: 9px; height: 9px; transform: rotate(45deg); background: var(--s3); }
+.sw-line { width: 16px; height: 2px; border-radius: 1px; }
+figcaption { font-size: .88rem; line-height: 1.5; color: var(--ink-2); max-width: 78ch; }
+details.table { font-size: .86rem; color: var(--ink-2); }
+details.table summary { cursor: pointer; width: fit-content; padding: 4px 0; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 6px 12px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+th { font: 500 11px/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); border-bottom-color: var(--axis); vertical-align: bottom; white-space: normal; }
+td.note { text-align: left; white-space: normal; color: var(--ink-2); min-width: 16ch; }
+
+.calc { background: var(--surface); border: 1px solid var(--ink); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.calc .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px 22px; align-items: end; }
+.calc .readout { font: 500 15px/1 var(--mono); color: var(--ink); }
+.verdict { font-size: 1.05rem; line-height: 1.5; max-width: 74ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.tile { background: var(--surface); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tile .k { font: 500 11px/1.25 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.tile .n { font: 600 1.5rem/1.1 var(--body); }
+.tile .s { font-size: .8rem; line-height: 1.35; color: var(--ink-2); }
+.calc-charts { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 22px; }
+@media (max-width: 820px) { .calc-charts { grid-template-columns: minmax(0, 1fr); } }
+.calc-charts > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+canvas { display: block; width: 100%; touch-action: pan-y; }
+.sub { font-size: .84rem; line-height: 1.45; color: var(--ink-2); }
+
+.multiples { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.multiples > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; align-items: start; }
+.two > * { min-width: 0; }
+ul.limits { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 9px; max-width: 74ch; }
+ul.limits li::marker { color: var(--mute); }
+.tip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--surface); border-radius: 5px; padding: 8px 10px; font-size: 12.5px; line-height: 1.45; max-width: 260px; box-shadow: 0 4px 14px rgba(0,0,0,.22); }
+.tip b { font-weight: 600; font-family: var(--mono); }
+.tip .t { opacity: .75; }
+.tip .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.tip .row i { width: 12px; height: 2px; flex: none; }
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem; color: var(--ink-2); display: flex; flex-direction: column; gap: 8px; }
+.err { border: 1px solid var(--s2); border-radius: 6px; padding: 14px; background: var(--surface); }
+@media (prefers-reduced-motion: no-preference) { .seg button, .hit { transition: background-color .12s, opacity .12s; } }
+</style>
+
+<div class="page">
+  <header>
+    <div class="kicker">ERCOT · measured reserves, 2015 – 2025</div>
+    <h1>How much new load can the Texas grid take if the load can step back?</h1>
+    <p class="lede">As of mid-2026 ERCOT was tracking about 474 GW of large loads asking to connect to a grid whose all-time peak is 91 GW. Most of the year the grid has room. This page measures how much, using what ERCOT actually held in reserve every five minutes for eleven years, and what a new load would have had to do in the hours when that reserve ran thin.</p>
+    <div class="figures">
+      <div class="figure"><div class="num"><span data-v="h25">–</span><small>GW</small></div><div class="cap">of new round-the-clock load fit in 2025 if it gave up 0.5% of its energy. In 2019 the same test gives <span class="v" data-v="h19">–</span> GW.</div></div>
+      <div class="figure"><div class="num"><span data-v="med25">–</span><small>hours</small></div><div class="cap">median length of a curtailment in 2025 at that size. The longest was <span class="v" data-v="max25">–</span> hours.</div></div>
+      <div class="figure"><div class="num"><span data-v="in4cp25">–</span><small>of 100</small></div><div class="cap">of 2025's tightest hours fell in the summer-afternoon window that 4CP transmission charges reward loads for avoiding. In 2019 it was <span class="v" data-v="in4cp19">–</span>.</div></div>
+    </div>
+  </header>
+
+  <section id="fits">
+    <h2>How much fits</h2>
+    <div class="prose">
+      <p>The test is simple. Add a flat load of a given size to every hour of a past year. In any hour where that would have pushed ERCOT's operating reserves below a floor, the load curtails by the shortfall. The chart shows the largest load that keeps its curtailed energy within the budget you pick.</p>
+      <p>Measured this way, room for flexible load roughly quadrupled between 2019 and 2025. Batteries and solar are most of the reason, so the answer depends on how much you trust idle batteries to carry a new load: counting them gives <span class="v" data-v="h25">–</span> GW for 2025, ignoring them gives <span class="v" data-v="b25">–</span> GW. The method most published estimates use, which compares load with the year's peak and never looks at reserves, gives <span class="v" data-v="p25">–</span> GW and shows no trend at all.</p>
+    </div>
+    <div class="controls">
+      <div class="field"><span class="lab" id="rate-lab">Curtailment budget</span><div class="seg" id="rate-seg" role="group" aria-labelledby="rate-lab"></div></div>
+      <div class="field"><span class="lab" id="floor-lab">Reserve floor</span><div class="seg" id="floor-seg" role="group" aria-labelledby="floor-lab"></div></div>
+    </div>
+    <figure>
+      <div class="chart">
+        <div class="legend"><span><i class="sw-bar"></i>Measured reserves</span><span><i class="sw-dot"></i>Idle batteries not counted</span><span><i class="sw-dia"></i>Peak-load method</span></div>
+        <div id="chart-fits"></div>
+      </div>
+      <figcaption>Largest flat load, in GW, by year. Reserve data ends on December 4, 2025, when ERCOT changed its market design and stopped publishing these fields, so 2025 is missing its last 27 days. In 2021 Winter Storm Uri alone used up most of any curtailment budget.</figcaption>
+      <details class="table"><summary>Show as a table</summary><div class="scroll" id="table-fits"></div></details>
+    </figure>
+  </section>
+
+  <section id="try">
+    <h2>Try a load</h2>
+    <p>Pick a size and a year. Everything below is computed in your browser from the hourly record.</p>
+    <div class="calc">
+      <div class="controls">
+        <div class="field"><label for="c-size">Load size <span class="readout" id="c-size-out"></span></label><input type="range" id="c-size" min="100" max="20000" step="100" value="8000"></div>
+        <div class="field"><label for="c-year">Year</label><select id="c-year"></select></div>
+        <div class="field"><label for="c-floor">Reserve floor</label><select id="c-floor"></select></div>
+        <div class="field"><label for="c-method">Measure</label><select id="c-method">
+          <option value="asop">Measured reserves</option>
+          <option value="blind">Idle batteries not counted</option>
+          <option value="week">Units online that week stay on</option>
+          <option value="peak">Peak-load method</option></select></div>
+        <div class="field"><label for="c-batt">On-site battery <span class="readout" id="c-batt-out"></span></label><input type="range" id="c-batt" min="0" max="12" step="0.5" value="2"></div>
+      </div>
+      <p class="verdict" id="c-verdict"></p>
+      <div class="tiles" id="c-tiles"></div>
+      <div class="calc-charts">
+        <div><h3>When it curtails</h3><canvas id="c-raster" height="198" role="img" aria-label="Hours of the year in which the load curtails, by day and hour of day"></canvas><div class="sub">Each column is a day, each row an hour of the day (midnight at top). Darker means a larger share of the load is off. Hatched days have no reserve data.</div></div>
+        <div><h3>How long each event lasts</h3><div id="c-hist"></div><div class="sub">Count of events by length in hours.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="when">
+    <h2>The tight hours moved, and the price signal did not follow</h2>
+    <div class="prose">
+      <p>Through 2019 the grid was shortest on summer afternoons, when demand peaked. Solar now covers those hours. Since 2023 the short hours are the ones just after sunset, and since 2024 most of them are not in summer at all: they fall on spring and autumn evenings, when plants are out for maintenance.</p>
+    </div>
+    <figure>
+      <div class="chart"><div class="multiples" id="heat-eras"></div></div>
+      <figcaption>Where each year's 100 tightest hours fall, by month (rows) and hour of day (columns), pooled over each period. Tightness is the lowest reserve reading in the hour.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>Large customers in ERCOT pay for transmission according to their demand during four summer peaks (4CP), so they have a strong reason to switch off on hot afternoons between 3 and 6 pm. In 2019, <span class="v" data-v="in4cp19">–</span> of the year's 100 tightest hours fell in that window. In 2024 and 2025, none did. In 2025 the hour of the monthly demand peak was typically only the <span class="v" data-v="cprank25">–</span>th tightest hour of its month, with <span class="v" data-v="rescp25">–</span> GW in reserve; the hour of peak demand net of wind and solar was typically the <span class="v" data-v="netrank25">–</span>. A proposal before the PUC would move from four peaks to twelve. If the twelve are still peaks of total demand, the signal stays pointed at the wrong hours.</p>
+    </div>
+    <figure>
+      <div class="chart">
+        <div class="legend"><span><i class="sw-line" style="background:var(--s2)"></i>In the 4CP window (Jun – Sep, 3 – 6 pm)</span><span><i class="sw-line" style="background:var(--s1)"></i>In the evening (6 – 10 pm, any month)</span></div>
+        <div id="chart-4cp"></div>
+      </div>
+      <figcaption>Share of each year's 100 tightest hours.</figcaption>
+      <details class="table"><summary>Show as a table</summary><div class="scroll" id="table-4cp"></div></details>
+    </figure>
+  </section>
+
+  <section id="long">
+    <h2>Curtailments are short, except in a winter storm</h2>
+    <div class="two">
+      <div class="prose">
+        <p>For a load sized to give up 0.5% of its energy, the typical event in every year except 2021 lasts two to four hours, and the longest lasts between <span class="v" data-v="maxlo">–</span> and <span class="v" data-v="maxhi">–</span> hours. A battery at the load that can carry it for a few hours removes most of the curtailment: in 2025, <span class="v" data-v="bat25">–</span> hours of storage covered all of it; in 2023, a harder summer, <span class="v" data-v="bat23">–</span> hours.</p>
+        <p>Winter Storm Uri is the exception that sizing has to respect. In February 2021 reserves stayed below the floor for most of three days. No battery covers that. A load that wants to run through an event like it needs fuel on site, or has to accept being off.</p>
+        <p>The hours a load gives up are also the expensive ones. Curtailing 0.5% of energy would have avoided <span class="v" data-v="av23">–</span> of a flat load's 2023 energy bill at real-time prices, and <span class="v" data-v="av25">–</span> in 2025, a calm year.</p>
+      </div>
+      <figure>
+        <div class="chart">
+          <div class="legend" id="legend-batt"></div>
+          <div id="chart-batt"></div>
+        </div>
+        <figcaption>Curtailment left over, as a share of the load's energy, for a load sized to a 0.5% budget, against hours of on-site battery. Round-trip efficiency 85%; the battery recharges only from reserves the grid has to spare.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="emergency">
+    <h2>What the emergency record says about a curtailment service</h2>
+    <div class="prose">
+      <p>The PUC has proposed a Large Load Demand Management Service (Project 58482) that ERCOT would deploy during an energy emergency caused by extreme weather. The proposal caps spending at $54 million a year and offers at $5,000 per MWh; at that cap the budget buys 10,800 MWh, or 1,000 MW for about eleven hours. The filings we read (the proposed rule and the comments from ERCOT, the market monitor and several of the largest parties) give no data on how often or how long such a service would have run. The reserve record does.</p>
+      <p>From 2015 to December 2025, ERCOT's responsive reserve (PRC) was below the 2,500 MW level that now defines a Level 1 emergency for <span class="v" data-v="eea1ex">–</span> hours in total outside Winter Storm Uri, and the combined shortfall below that line was <span class="v" data-v="eea1mwh">–</span> MWh. During Uri it was below 2,500 MW for <span class="v" data-v="eea1uri">–</span> hours while ERCOT, by its own account, shed up to 20,000 MW of firm load. The service as budgeted is far larger than every summer emergency on record and far smaller than the winter one.</p>
+    </div>
+    <figure>
+      <div class="scroll" id="table-eea"></div>
+      <figcaption>Every day with at least ten minutes of PRC below 2,500 MW. Shortfall is the area between PRC and 2,500 MW. During load shed PRC is held up by the shedding itself, so the Uri shortfall understates the gap.</figcaption>
+    </figure>
+  </section>
+
+  <section id="limits">
+    <h2>What this does not show</h2>
+    <ul class="limits">
+      <li><b>It is a system-wide count.</b> Whether a specific site can connect depends on local transmission, which this ignores. West Texas load has more than tripled since 2015 and is the hardest place to add more.</li>
+      <li><b>Reserves are not a promise.</b> Some of what ERCOT holds is deliberately bought as insurance. The 3,000 MW floor lets a new load use everything above the level at which ERCOT issues a Watch; the 6,500 MW floor is a stricter test that leaves a buffer above it. The two differ by about half.</li>
+      <li><b>Batteries run out.</b> Reserve figures count battery power that may have little energy behind it. The "idle batteries not counted" measure assumes that power is worth nothing to a new load, which is too harsh; the measured figure assumes it is worth everything, which is too kind.</li>
+      <li><b>Generators respond.</b> A load that is known in advance changes which plants are committed. Letting anything online that week stay online raises the 2025 figure from <span class="v" data-v="h25">–</span> to <span class="v" data-v="w25">–</span> GW, but that assumption fails exactly when plants trip together, as in 2021.</li>
+      <li><b>Eleven years is a short weather record</b>, and 2024 and 2025 had mild summers. Part of the recent gain is weather.</li>
+      <li><b>2026 is not in the reserve figures.</b> ERCOT's new market design reports reserves differently. What can be compared: through October 2026 average demand was <span class="v" data-v="ld26">–</span> GW higher than in the same months of 2025 and peak demand net of wind and solar was <span class="v" data-v="np26">–</span> GW higher, while battery output peaked <span class="v" data-v="st26">–</span> GW higher and the system price exceeded $1,000 in only <span class="v" data-v="lam26">–</span> hours. Some of the 2025 headroom has been used.</li>
+    </ul>
+  </section>
+
+  <section id="method">
+    <h2>The grid each year</h2>
+    <div class="scroll" id="table-context"></div>
+    <div class="prose">
+      <p class="sub">Sources, all public files on ercot.com: hourly native load by weather zone; 15-minute generation by fuel; the Historical Real-Time ORDC and Reliability Deployment Price Adders and Reserves workbooks (<span data-v="nsced">–</span> SCED intervals); historical real-time settlement point prices. Reserves here mean on-line reserve capacity plus off-line capacity that can start within 30 minutes (RTOLCAP + RTOFFCAP), taking the lowest reading in each hour. In 2023 – 2025, when that total was between 3,000 and 3,500 MW, PRC had a median of about 3,150 MW, so a 3,000 MW floor sits close to ERCOT's Watch level. Code, tests and the processed hourly data are in the <span class="v">headroom/</span> folder of the repository.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div>Built from public ERCOT data. This is an analysis of the historical record, not a reliability study or an interconnection study, and nothing here is advice about a specific project.</div>
+  </footer>
+</div>
+<div id="tip" class="tip" hidden></div>
+
+<script src="model.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (s, el) => (el || document).querySelector(s);
+  const SVG = "http://www.w3.org/2000/svg";
+  const svg = (tag, attrs, parent) => { const e = document.createElementNS(SVG, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const html = (tag, props, parent) => { const e = document.createElement(tag); Object.assign(e, props || {}); if (parent) parent.appendChild(e); return e; };
+  const fmt = (x, d) => x.toLocaleString("en-US", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  const gw = mw => fmt(mw / 1000, 1);
+  const pct = (x, d) => fmt(x * 100, d == null ? 1 : d) + "%";
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const hourLabel = h => (h % 12 === 0 ? 12 : h % 12) + (h < 12 ? " am" : " pm");
+
+  /* ---------- tooltip ---------- */
+  const tip = $("#tip");
+  function showTip(evt, build) {
+    tip.textContent = ""; build(tip); tip.hidden = false;
+    const r = tip.getBoundingClientRect(), pad = 12;
+    let x = evt.clientX + 14, y = evt.clientY + 14;
+    if (x + r.width + pad > innerWidth) x = evt.clientX - r.width - 14;
+    if (y + r.height + pad > innerHeight) y = evt.clientY - r.height - 14;
+    tip.style.left = Math.max(pad, x) + "px"; tip.style.top = Math.max(pad, y) + "px";
+  }
+  const hideTip = () => { tip.hidden = true; };
+  const tipTitle = (el, t) => html("div", { className: "t", textContent: t }, el);
+  function tipRow(el, color, label, value) {
+    const row = html("div", { className: "row" }, el);
+    const left = html("span", {}, row); left.style.display = "inline-flex"; left.style.gap = "6px"; left.style.alignItems = "center";
+    if (color) { const i = html("i", {}, left); i.style.background = color; }
+    html("span", { textContent: label }, left);
+    html("b", { textContent: value }, row);
+  }
+  function hover(el, build) {
+    el.addEventListener("pointermove", e => showTip(e, build));
+    el.addEventListener("pointerleave", hideTip);
+    el.setAttribute("tabindex", "0");
+    el.addEventListener("focus", () => { const r = el.getBoundingClientRect(); showTip({ clientX: r.left + r.width / 2, clientY: r.top }, build); });
+    el.addEventListener("blur", hideTip);
+  }
+
+  /* ---------- small chart kit ---------- */
+  function niceMax(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+  function ticks(max, n) { const out = []; for (let i = 0; i <= n; i++) out.push(max * i / n); return out; }
+  /* axis whose ticks are round numbers: returns the top of the scale and the tick count */
+  function niceAxis(v) {
+    const raw = (v <= 0 ? 1 : v) / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+    const step = (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p, n = Math.max(2, Math.ceil(v / step - 1e-9));
+    return { max: step * n, n, decimals: step < 1 ? (step * 10 % 1 ? 2 : 1) : (step % 1 ? 1 : 0) };
+  }
+  function frame(host, height, m) {
+    host.textContent = "";
+    const W = Math.max(280, host.clientWidth), H = height;
+    const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img" }, host);
+    return { s, W, H, x0: m.l, x1: W - m.r, y0: H - m.b, y1: m.t };
+  }
+  function yAxis(f, max, n, label) {
+    for (const t of ticks(max, n)) {
+      const y = f.y0 - (t / max) * (f.y0 - f.y1);
+      svg("line", { x1: f.x0, x2: f.x1, y1: y, y2: y, stroke: t === 0 ? "var(--axis)" : "var(--rule)", "stroke-width": 1 }, f.s);
+      const tx = svg("text", { x: f.x0 - 8, y: y + 4, "text-anchor": "end" }, f.s); tx.textContent = label(t);
+    }
+  }
+  function table(host, head, rows) {
+    host.textContent = "";
+    const t = html("table", {}, host), hr = html("tr", {}, html("thead", {}, t));
+    head.forEach(h => html("th", { textContent: h }, hr));
+    const tb = html("tbody", {}, t);
+    rows.forEach(r => { const tr = html("tr", {}, tb); r.forEach((c, i) => { const td = html("td", { textContent: c == null ? "–" : c }, tr); if (typeof c === "string" && i > 0 && c.length > 14) td.className = "note"; }); });
+  }
+  function seg(host, options, value, onChange) {
+    host.textContent = "";
+    options.forEach(o => {
+      const b = html("button", { type: "button", textContent: o.label }, host);
+      b.setAttribute("aria-pressed", String(o.value === value));
+      b.addEventListener("click", () => { [...host.children].forEach(c => c.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); onChange(o.value); });
+    });
+  }
+  const redraws = [];
+  function responsive(fn) { redraws.push(fn); fn(); }
+  let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => redraws.forEach(f => f()), 80); }).observe(document.body);
+  const themeWatch = matchMedia("(prefers-color-scheme: dark)");
+  themeWatch.addEventListener("change", () => redraws.forEach(f => f()));
+  new MutationObserver(() => redraws.forEach(f => f())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  /* ---------- load data ---------- */
+  Promise.all([fetch("results.json").then(r => r.json()), fetch("explorer.json").then(r => r.json())])
+    .then(([R, B]) => init(R, B))
+    .catch(err => { const d = html("div", { className: "err", textContent: "The data files did not load, so the charts cannot be drawn. (" + err.message + ")" }); $(".page").insertBefore(d, $("#fits")); });
+
+  function init(R, B) {
+    const YEARS = Object.keys(R.headroom.asop["3000"]).map(Number);
+    const H = (method, floor, year, rate) => { const f = method.startsWith("peak") ? "0" : String(floor); const y = R.headroom[method][f][year]; return y ? y[String(rate)] : null; };
+    const ev = (key, year) => (R.events[key] || {})[year];
+    const pa = Object.fromEntries(R.peak_alignment.map(r => [r.year, r]));
+    const ctx = Object.fromEntries(R.context.map(r => [r.year, r]));
+    const stress = Object.fromEntries(R.stress_hours.map(r => [r.year, r]));
+    const e05 = y => ev("asop|3000|0.005", y);
+
+    /* ---- prose values ---- */
+    const maxes = YEARS.filter(y => y !== 2021 && e05(y)).map(y => e05(y).event_h_max);
+    const ord = n => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+    const V = {
+      h25: gw(H("asop", 3000, 2025, 0.005)), h19: gw(H("asop", 3000, 2019, 0.005)),
+      b25: gw(H("blind", 3000, 2025, 0.005)), p25: gw(H("peak_gross", 0, 2025, 0.005)), w25: gw(H("week", 3000, 2025, 0.005)),
+      med25: fmt(e05(2025).event_h_median), max25: fmt(e05(2025).event_h_max),
+      in4cp25: fmt(pa[2025].tight_in_4cp_window * 100), in4cp19: fmt(pa[2019].tight_in_4cp_window * 100),
+      cprank25: fmt(pa[2025].cp_rank_median), netrank25: ord(Math.round(pa[2025].net_peak_rank_median)), rescp25: gw(pa[2025].reserve_at_cp_median),
+      maxlo: fmt(Math.min(...maxes)), maxhi: fmt(Math.max(...maxes)),
+      bat25: fmt(ev("asop|3000|0.005", 2025).battery_h_all, 1), bat23: fmt(ev("asop|3000|0.005", 2023).battery_h_all, 1),
+      av23: pct(e05(2023).energy_cost_avoided_share, 0), av25: pct(e05(2025).energy_cost_avoided_share, 0),
+      eea1ex: fmt(R.emergency.thresholds.eea1_2500.total_hours_ex_uri, 1), eea1mwh: fmt(R.emergency.thresholds.eea1_2500.mwh_ex_uri),
+      eea1uri: fmt(R.emergency.thresholds.eea1_2500.uri_hours),
+      ld26: gw(stress[2026].mean_load - stress[2025].mean_load), np26: gw(stress[2026].net_p999 - stress[2025].net_p999),
+      st26: gw(stress[2026].storage_max - stress[2025].storage_max), lam26: fmt(stress[2026].over_1000),
+      nsced: fmt(R.meta.sced_intervals),
+    };
+    document.querySelectorAll("[data-v]").forEach(el => { if (V[el.dataset.v] != null) el.textContent = V[el.dataset.v]; });
+
+    /* ---- chart: how much fits ---- */
+    const state = { rate: 0.005, floor: 3000 };
+    seg($("#rate-seg"), [0.0025, 0.005, 0.01, 0.02].map(r => ({ value: r, label: pct(r, r < 0.005 ? 2 : 1) })), state.rate, v => { state.rate = v; drawFits(); });
+    seg($("#floor-seg"), [{ value: 3000, label: "3,000 MW (Watch level)" }, { value: 6500, label: "6,500 MW (stricter)" }], state.floor, v => { state.floor = v; drawFits(); });
+    function drawFits() {
+      const host = $("#chart-fits"), f = frame(host, 300, { l: 40, r: 12, t: 22, b: 30 });
+      const rows = YEARS.map(y => ({ y, a: H("asop", state.floor, y, state.rate), b: H("blind", state.floor, y, state.rate), p: H("peak_gross", 0, y, state.rate) }));
+      const ax = niceAxis(Math.max(...rows.map(r => Math.max(r.a, r.b, r.p))) / 1000 * 1.06), max = ax.max;
+      f.s.setAttribute("aria-label", "Largest flat load by year");
+      yAxis(f, max, ax.n, t => fmt(t, ax.decimals));
+      const band = (f.x1 - f.x0) / rows.length, bw = Math.min(24, band * 0.5), Y = v => f.y0 - (v / 1000 / max) * (f.y0 - f.y1);
+      rows.forEach((r, i) => {
+        const cx = f.x0 + band * (i + 0.5), top = Y(r.a), h = f.y0 - top;
+        if (h > 0.5) { const rr = Math.min(4, h); svg("path", { d: `M${cx - bw / 2},${f.y0}V${top + rr}q0,${-rr} ${rr},${-rr}H${cx + bw / 2 - rr}q${rr},0 ${rr},${rr}V${f.y0}Z`, fill: "var(--s1)" }, f.s); }
+        svg("circle", { cx: cx - bw * 0.22, cy: Y(r.b), r: 4.5, fill: "var(--s2)", stroke: "var(--surface)", "stroke-width": 2 }, f.s);
+        const py = Y(r.p), px = cx + bw * 0.22;
+        svg("path", { d: `M${px},${py - 5.5}L${px + 5.5},${py}L${px},${py + 5.5}L${px - 5.5},${py}Z`, fill: "var(--s3)", stroke: "var(--surface)", "stroke-width": 2 }, f.s);
+        const lab = svg("text", { x: cx, y: f.y0 + 18, "text-anchor": "middle" }, f.s); lab.textContent = band < 44 ? "'" + String(r.y).slice(2) : r.y;
+        if (r.y === 2025) { const t = svg("text", { x: cx, y: Math.min(top, Y(r.b), Y(r.p)) - 9, "text-anchor": "middle", class: "strong" }, f.s); t.textContent = gw(Math.max(r.a, r.b, r.p)); }
+        const hit = svg("rect", { x: cx - band / 2, y: f.y1, width: band, height: f.y0 - f.y1, fill: "transparent", class: "hit" }, f.s);
+        hover(hit, el => { tipTitle(el, r.y + (r.y === 2025 ? " (to Dec 4)" : "")); tipRow(el, "var(--s1)", "Measured reserves", gw(r.a) + " GW"); tipRow(el, "var(--s2)", "Idle batteries not counted", gw(r.b) + " GW"); tipRow(el, "var(--s3)", "Peak-load method", gw(r.p) + " GW"); });
+      });
+      const u = svg("text", { x: f.x0 - 30, y: 12 }, f.s); u.textContent = "GW";
+      table($("#table-fits"), ["Year", "Measured reserves", "Idle batteries not counted", "Peak-load method"], rows.map(r => [r.y, gw(r.a), gw(r.b), gw(r.p)]));
+    }
+    responsive(drawFits);
+
+    /* ---- era heatmaps ---- */
+    function drawEras() {
+      const host = $("#heat-eras"); host.textContent = "";
+      const eras = Object.keys(R.heatmaps), gmax = Math.max(...eras.flatMap(e => R.heatmaps[e].flat()));
+      const holders = eras.map(era => { const box = html("div", {}, host); html("h3", { textContent: era.replace("-", " – ") }, box); return html("div", {}, box); });
+      eras.forEach((era, k) => {
+        const holder = holders[k], W = Math.max(240, holder.clientWidth || 300), ml = 30, mb = 20;
+        const cw = (W - ml) / 24, ch = Math.max(11, Math.min(16, cw)), Hh = ch * 12 + mb;
+        const s = svg("svg", { viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh, role: "img", "aria-label": "Tightest hours by month and hour, " + era }, holder);
+        R.heatmaps[era].forEach((row, m) => {
+          const t = svg("text", { x: ml - 6, y: m * ch + ch * 0.75, "text-anchor": "end" }, s); t.textContent = MONTHS[m][0];
+          row.forEach((v, hr) => {
+            const c = svg("rect", { x: ml + hr * cw + 0.5, y: m * ch + 0.5, width: cw - 1, height: ch - 1, rx: 1.5, fill: v > 0 ? "var(--s1)" : "var(--panel)", "fill-opacity": v > 0 ? 0.14 + 0.86 * Math.pow(v / gmax, 0.6) : 1 }, s);
+            hover(c, el => { tipTitle(el, MONTHS[m] + ", " + hourLabel(hr) + " – " + hourLabel((hr + 1) % 24)); tipRow(el, null, "Share of tightest hours", pct(v, 1)); });
+          });
+        });
+        [0, 6, 12, 18].forEach(hr => { const t = svg("text", { x: ml + hr * cw + 1, y: 12 * ch + 14 }, s); t.textContent = hourLabel(hr); });
+      });
+    }
+    responsive(drawEras);
+
+    /* ---- 4CP alignment lines ---- */
+    function drawCP() {
+      const host = $("#chart-4cp"), f = frame(host, 250, { l: 40, r: 44, t: 16, b: 28 });
+      const rows = R.peak_alignment, X = i => f.x0 + (f.x1 - f.x0) * i / (rows.length - 1), Y = v => f.y0 - v * (f.y0 - f.y1);
+      f.s.setAttribute("aria-label", "Share of tightest hours inside the 4CP window and in the evening, by year");
+      yAxis(f, 1, 4, t => fmt(t * 100) + "%");
+      const series = [{ k: "tight_in_4cp_window", c: "var(--s2)", n: "In the 4CP window" }, { k: "tight_evening_18_21", c: "var(--s1)", n: "In the evening" }];
+      series.forEach(sr => {
+        svg("path", { d: rows.map((r, i) => (i ? "L" : "M") + X(i) + "," + Y(r[sr.k])).join(""), fill: "none", stroke: sr.c, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, f.s);
+        const last = rows[rows.length - 1];
+        svg("circle", { cx: X(rows.length - 1), cy: Y(last[sr.k]), r: 4.5, fill: sr.c, stroke: "var(--surface)", "stroke-width": 2 }, f.s);
+        const t = svg("text", { x: X(rows.length - 1) + 9, y: Y(last[sr.k]) + 4, class: "strong" }, f.s); t.textContent = fmt(last[sr.k] * 100) + "%";
+      });
+      rows.forEach((r, i) => { if (i % 2 === 0 || f.W > 640) { const t = svg("text", { x: X(i), y: f.y0 + 18, "text-anchor": "middle" }, f.s); t.textContent = f.W > 640 ? r.year : "'" + String(r.year).slice(2); } });
+      const cross = svg("line", { y1: f.y1, y2: f.y0, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" }, f.s);
+      const hit = svg("rect", { x: f.x0, y: f.y1, width: f.x1 - f.x0, height: f.y0 - f.y1, fill: "transparent" }, f.s);
+      hit.addEventListener("pointermove", e => {
+        const b = hit.getBoundingClientRect(), i = Math.max(0, Math.min(rows.length - 1, Math.round((e.clientX - b.left) / b.width * (rows.length - 1)))), r = rows[i];
+        cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
+        showTip(e, el => { tipTitle(el, String(r.year)); series.forEach(sr => tipRow(el, sr.c, sr.n, fmt(r[sr.k] * 100) + "%")); tipRow(el, null, "Reserves at monthly demand peak", gw(r.reserve_at_cp_median) + " GW"); tipRow(el, null, "Lowest reserves in month", gw(r.reserve_month_min_median) + " GW"); });
+      });
+      hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
+      table($("#table-4cp"), ["Year", "Tightest 100 in 4CP window", "Tightest 100 in evening", "Demand-peak hour: tightness rank in month", "Net-peak hour: rank", "Reserves at demand peak, GW", "Lowest reserves in month, GW"],
+        rows.map(r => [r.year, fmt(r.tight_in_4cp_window * 100) + "%", fmt(r.tight_evening_18_21 * 100) + "%", fmt(r.cp_rank_median), fmt(r.net_peak_rank_median), gw(r.reserve_at_cp_median), gw(r.reserve_month_min_median)]));
+    }
+    responsive(drawCP);
+
+    /* ---- battery curves ---- */
+    const battSeries = [{ y: 2019, c: "var(--mute)" }, { y: 2023, c: "var(--s2)" }, { y: 2025, c: "var(--s1)" }];
+    battSeries.forEach(sr => { const sp = html("span", {}, $("#legend-batt")); const i = html("i", { className: "sw-line" }, sp); i.style.background = sr.c; sp.appendChild(document.createTextNode(sr.y)); });
+    function drawBatt() {
+      const host = $("#chart-batt"), f = frame(host, 250, { l: 44, r: 14, t: 16, b: 34 });
+      const D = R.battery.durations, X = d => f.x0 + (f.x1 - f.x0) * d / D[D.length - 1], Y = v => f.y0 - (v / 0.005) * (f.y0 - f.y1);
+      f.s.setAttribute("aria-label", "Curtailment remaining against battery hours");
+      yAxis(f, 0.005, 5, t => fmt(t * 100, 1) + "%");
+      [0, 2, 4, 6, 8, 12].forEach(d => { const t = svg("text", { x: X(d), y: f.y0 + 18, "text-anchor": "middle" }, f.s); t.textContent = d; });
+      const xl = svg("text", { x: (f.x0 + f.x1) / 2, y: f.H - 2, "text-anchor": "middle" }, f.s); xl.textContent = "hours of battery at the load";
+      const cur = battSeries.map(sr => ({ ...sr, v: R.battery.curves["3000|0.005|" + sr.y] })).filter(s => s.v);
+      cur.forEach(sr => {
+        svg("path", { d: sr.v.map((v, i) => (i ? "L" : "M") + X(D[i]) + "," + Y(v)).join(""), fill: "none", stroke: sr.c, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, f.s);
+        sr.v.forEach((v, i) => svg("circle", { cx: X(D[i]), cy: Y(v), r: 3, fill: sr.c, stroke: "var(--surface)", "stroke-width": 1.5 }, f.s));
+      });
+      const cross = svg("line", { y1: f.y1, y2: f.y0, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" }, f.s);
+      const hit = svg("rect", { x: f.x0, y: f.y1, width: f.x1 - f.x0, height: f.y0 - f.y1, fill: "transparent" }, f.s);
+      hit.addEventListener("pointermove", e => {
+        const b = hit.getBoundingClientRect(), d = (e.clientX - b.left) / b.width * D[D.length - 1];
+        let i = 0; D.forEach((x, k) => { if (Math.abs(x - d) < Math.abs(D[i] - d)) i = k; });
+        cross.setAttribute("x1", X(D[i])); cross.setAttribute("x2", X(D[i])); cross.setAttribute("visibility", "visible");
+        showTip(e, el => { tipTitle(el, D[i] + " hours of battery"); cur.forEach(sr => tipRow(el, sr.c, String(sr.y), fmt(sr.v[i] * 100, 2) + "% left")); });
+      });
+      hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
+    }
+    responsive(drawBatt);
+
+    /* ---- tables ---- */
+    const known = { "2019-08-13": "Level 1 emergency declared", "2019-08-15": "Level 1 emergency declared", "2021-02-15": "Winter Storm Uri, firm load shed", "2021-02-16": "Winter Storm Uri, firm load shed", "2021-02-17": "Winter Storm Uri, firm load shed", "2021-02-18": "Winter Storm Uri, recovery", "2023-09-06": "Level 2 emergency declared" };
+    table($("#table-eea"), ["Date", "From", "To", "Minutes below 2,500 MW", "Lowest PRC, MW", "Shortfall, MWh", "Event"],
+      R.emergency.days.filter(d => d.minutes >= 10).map(d => [d.date, d.first, d.last, fmt(d.minutes), fmt(d.min_prc), fmt(d.shortfall_mwh), known[d.date] || ""]));
+    table($("#table-context"), ["Year", "Peak demand, GW", "Peak net of wind and solar, GW", "Average solar, GW", "Peak battery output, GW", "Reserves in tightest 1% of hours, GW", "Median reserves, GW", "West Texas average load, GW"],
+      R.context.map(c => [c.year + (c.year === 2026 ? " (to Oct)" : ""), gw(c.peak_load), gw(c.peak_net), gw(c.solar_mean), gw(c.storage_max), c.reserve_p01 == null ? null : gw(c.reserve_p01), c.reserve_p50 == null ? null : gw(c.reserve_p50), gw(c.load_fwest_mean)]));
+
+    /* ---- calculator ---- */
+    const cache = {};
+    function yearData(y) {
+      if (!cache[y]) { const src = B.years[y], d = {}; for (const k in src) d[k] = HR.decode(src[k], k === "price" ? 1 : B.scale_mw); cache[y] = d; }
+      return cache[y];
+    }
+    const cs = { size: $("#c-size"), year: $("#c-year"), floor: $("#c-floor"), method: $("#c-method"), batt: $("#c-batt") };
+    YEARS.forEach(y => html("option", { value: y, textContent: y + (y === 2025 ? " (to Dec 4)" : ""), selected: y === 2025 }, cs.year));
+    R.meta.floors.forEach(fl => html("option", { value: fl, textContent: fmt(fl) + " MW" + (fl === 3000 ? " (Watch level)" : ""), selected: fl === 3000 }, cs.floor));
+    let sim = null;
+    function calc() {
+      const L = +cs.size.value, year = +cs.year.value, method = cs.method.value, floor = +cs.floor.value, bh = +cs.batt.value;
+      cs.floor.disabled = method === "peak";
+      $("#c-size-out").textContent = fmt(L) + " MW"; $("#c-batt-out").textContent = bh ? bh + " h" : "none";
+      const d = yearData(year), m = HR.margin(d, method, floor), s = HR.simulate(m, L, year, d.price), b = bh ? HR.battery(m, L, bh) : null;
+      const fit = HR.headroom(m, 0.005);
+      sim = { L, year, m, s, d };
+      const v = $("#c-verdict"); v.textContent = "";
+      const say = t => v.appendChild(document.createTextNode(t)), strong = t => html("b", { textContent: t }, v);
+      if (s.curtailedHours === 0) { say("A " + fmt(L) + " MW load would not have curtailed at all in " + year + ". The largest load that stays within a 0.5% budget on these settings is "); strong(gw(fit) + " GW"); say("."); }
+      else {
+        say("A " + fmt(L) + " MW load in " + year + " would have curtailed in "); strong(fmt(s.curtailedHours) + " hours");
+        say(", giving up "); strong(pct(s.rate, s.rate < 0.01 ? 2 : 1)); say(" of its energy across " + fmt(s.events.length) + " events. ");
+        if (b) { say("A " + bh + "-hour battery covers "); strong(pct(b.energyCovered, 0)); say(" of that. "); }
+        say("The largest load within a 0.5% budget is " + gw(fit) + " GW.");
+      }
+      const tiles = [
+        ["Energy curtailed", pct(s.rate, 2), fmt(s.curtailedMWh / 1000, 0) + " GWh of " + fmt(L * s.hoursWithData / 1000, 0)],
+        ["Hours with any curtailment", fmt(s.curtailedHours), "of " + fmt(s.hoursWithData) + " hours with data"],
+        ["Events", fmt(s.events.length), s.events.length ? "median " + fmt(s.medianH, 1) + " h, 90th pct " + fmt(s.p90H, 1) + " h" : "none"],
+        ["Longest event", s.maxH ? fmt(s.maxH) + " h" : "–", s.events.length ? "largest equals " + fmt(s.biggestEventFullLoadHours, 1) + " h at full load" : ""],
+        ["After the battery", b ? pct(b.residualRate, 2) : "–", b ? fmt(b.residualHours) + " hours still short" : "no battery selected"],
+        ["Energy bill avoided", s.curtailedHours ? pct(s.costAvoidedShare, 1) : "–", s.curtailedHours ? "real-time price averaged $" + fmt(s.priceWhenCurtailed) + "/MWh when curtailed" : ""],
+      ];
+      const host = $("#c-tiles"); host.textContent = "";
+      tiles.forEach(t => { const el = html("div", { className: "tile" }, host); html("div", { className: "k", textContent: t[0] }, el); html("div", { className: "n", textContent: t[1] }, el); html("div", { className: "s", textContent: t[2] }, el); });
+      drawRaster(); drawHist();
+    }
+    const cv = $("#c-raster"), RH = 198, RL = 40, RB = 20, RT = 8;
+    function drawRaster() {
+      if (!sim) return;
+      const css = getComputedStyle(document.documentElement), col = n => css.getPropertyValue(n).trim();
+      const W = Math.max(280, cv.clientWidth), dpr = window.devicePixelRatio || 1;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(RH * dpr); cv.style.height = RH + "px";
+      const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, RH);
+      const days = sim.m.length / 24, cw = (W - RL - 4) / days, ch = (RH - RB - RT) / 24;
+      g.translate(0, RT);
+      g.fillStyle = col("--panel"); g.fillRect(RL, 0, cw * days, ch * 24);
+      for (let dday = 0; dday < days; dday++) {
+        let missing = 0;
+        for (let hr = 0; hr < 24; hr++) {
+          const i = dday * 24 + hr, x = sim.m[i];
+          if (x !== x) { missing++; continue; }
+          const c = sim.s.curt[i];
+          if (c > 0) { g.globalAlpha = 0.45 + 0.55 * (c / sim.L); g.fillStyle = col("--s1"); g.fillRect(RL + dday * cw - 0.4, hr * ch, Math.max(cw + 0.8, 2), ch + 0.3); g.globalAlpha = 1; }
+        }
+        if (missing > 12) { g.strokeStyle = col("--axis"); g.lineWidth = 1; g.beginPath(); g.moveTo(RL + dday * cw, ch * 24); g.lineTo(RL + (dday + 1) * cw, 0); g.stroke(); }
+      }
+      g.fillStyle = col("--ink-2"); g.font = "12px " + (css.getPropertyValue("--body") || "sans-serif"); g.textBaseline = "middle"; g.textAlign = "right";
+      [0, 6, 12, 18].forEach(hr => g.fillText(hourLabel(hr), RL - 6, hr * ch + ch / 2));
+      g.textAlign = "left"; g.textBaseline = "alphabetic";
+      const start = Date.UTC(sim.year, 0, 1);
+      for (let mo = 0; mo < 12; mo++) {
+        const dday = (Date.UTC(sim.year, mo, 1) - start) / 864e5, x = RL + dday * cw;
+        g.fillStyle = col("--rule"); g.fillRect(x, 0, 1, ch * 24);
+        if (W > 520 || mo % 2 === 0) { g.fillStyle = col("--ink-2"); g.fillText(MONTHS[mo], x + 3, RH - RT - 5); }
+      }
+    }
+    cv.addEventListener("pointermove", e => {
+      if (!sim) return;
+      const r = cv.getBoundingClientRect(), days = sim.m.length / 24, cw = (r.width - RL - 4) / days, ch = (RH - RB - RT) / 24;
+      const dday = Math.floor((e.clientX - r.left - RL) / cw), hr = Math.floor((e.clientY - r.top - RT) / ch);
+      if (dday < 0 || dday >= days || hr < 0 || hr > 23) { hideTip(); return; }
+      const i = dday * 24 + hr, dt = new Date(Date.UTC(sim.year, 0, 1) + i * 3600e3), x = sim.m[i];
+      showTip(e, el => {
+        tipTitle(el, MONTHS[dt.getUTCMonth()] + " " + dt.getUTCDate() + ", " + hourLabel(hr));
+        if (x !== x) { tipRow(el, null, "No reserve data", ""); return; }
+        tipRow(el, null, "Curtailed", fmt(sim.s.curt[i]) + " MW"); tipRow(el, null, "Room above the floor", fmt(Math.max(0, x)) + " MW");
+        if (sim.d.price[i] === sim.d.price[i]) tipRow(el, null, "Real-time price", "$" + fmt(sim.d.price[i]) + "/MWh");
+      });
+    });
+    cv.addEventListener("pointerleave", hideTip);
+    function drawHist() {
+      if (!sim) return;
+      const host = $("#c-hist"), f = frame(host, 190, { l: 30, r: 6, t: 14, b: 26 });
+      const bins = new Array(13).fill(0); sim.s.events.forEach(e => bins[Math.min(13, e.hours) - 1]++);
+      const ax = niceAxis(Math.max(4, ...bins)), max = ax.max;
+      f.s.setAttribute("aria-label", "Events by duration");
+      yAxis(f, max, ax.n, t => fmt(t));
+      const band = (f.x1 - f.x0) / 13, bw = Math.min(24, band - 2);
+      bins.forEach((n, i) => {
+        const cx = f.x0 + band * (i + 0.5), top = f.y0 - (n / max) * (f.y0 - f.y1), h = f.y0 - top, rr = Math.min(3, h);
+        if (h > 0.5) svg("path", { d: `M${cx - bw / 2},${f.y0}V${top + rr}q0,${-rr} ${rr},${-rr}H${cx + bw / 2 - rr}q${rr},0 ${rr},${rr}V${f.y0}Z`, fill: "var(--s1)" }, f.s);
+        if (i % 2 === 0 || i === 12) { const t = svg("text", { x: cx, y: f.y0 + 16, "text-anchor": "middle" }, f.s); t.textContent = i === 12 ? "13+" : i + 1; }
+        const hit = svg("rect", { x: cx - band / 2, y: f.y1, width: band, height: f.y0 - f.y1, fill: "transparent" }, f.s);
+        hover(hit, el => { tipTitle(el, (i === 12 ? "13 hours or longer" : (i + 1) + (i ? " hours" : " hour"))); tipRow(el, "var(--s1)", "Events", fmt(n)); });
+      });
+    }
+    Object.values(cs).forEach(el => el.addEventListener("input", calc));
+    calc();
+    redraws.push(() => { drawRaster(); drawHist(); });
+  }
+})();
+</script>
