@@ -5,7 +5,8 @@ How much new load can the Texas grid take if the load can step back when the gri
 This folder answers that from ERCOT's own public record: hourly demand, 15-minute
 generation by fuel, real-time prices, the operating reserves ERCOT reported at every
 five-minute dispatch run from January 2015 to December 4, 2025 (1.16 million readings),
-and unit-by-unit dispatch for every day from January 24, 2024 to December 4, 2025.
+and unit-by-unit dispatch for every day from January 24, 2024 to October 2, 2026,
+including each battery's state of charge from December 2025.
 
 Open `site/index.html` through a local web server to explore the results:
 
@@ -57,20 +58,33 @@ than 0.5% of its energy.
    with a combined shortfall of about 730 MWh. The proposed Large Load Demand Management
    Service (PUC Project 58482) is budgeted for 10,800 MWh a year.
 
+7. **In 2026 the added room is battery power, and the batteries run down.** ERCOT stopped
+   publishing reserve figures in December 2025, so 2026 uses a total rebuilt from the
+   unit-level files (it runs about 1 GW below ERCOT's own basis). Comparing January 24 to
+   October 2 of each year with 6,500 MW held back: room counted by power went 1.3, 3.0,
+   6.2 GW in 2024, 2025, 2026, while demand averaged 3.9 GW more in 2026 than in 2025.
+   Battery power on line went 4.6, 9.1, 14.7 GW. Reserves that are not batteries, in the
+   100 tightest hours, went 4.1, 3.8, 3.8 GW. The 2026 files give state of charge for the
+   first time: about 29 GWh behind 15 GW; 92% full at 6 pm and 12% at 10 pm on the record
+   demand day (July 22); below a fifth of capacity on 137 of 252 days. Counting that
+   energy, 4.5 GW fit in 2026 if batteries hold the reserve wherever an hour of energy
+   stands behind them and every available cold plant is started (8.5 GW without the
+   energy check, 2.8 GW without the cold plant), and at most 1.2 GW if the reserve has
+   to sit on power plants.
+
 `BRIEF.md` puts findings 4 to 6 in the form of comments on the two open PUC rulemakings.
-`REVIEW.md` records two independent reviews and what changed because of them.
+`REVIEW.md` records three independent reviews and what changed because of them.
 
 ## What it does not show
 
 - **Location.** This is a system-wide count. Local transmission decides whether a given
   site can connect.
-- **The future.** Each figure describes one past year. ERCOT's December 2025 market
-  redesign stopped publishing these reserve fields, so 2026 is not included. Through
-  October 2026 demand net of wind and solar peaked about 5 GW higher than in the same
-  months of 2025 and battery output 4.6 GW higher; part of the 2025 room has been used.
-- **How full the batteries were.** The disclosure gives power, not state of charge. The
-  "thermal only" and "batteries included" rows bracket the answer; a sustained evening
-  event sits nearer the lower one.
+- **The future.** Each figure describes one past year. 2026 is covered to October 2 on
+  a rebuilt reserve total, and so misses the autumn maintenance season, in which about a
+  quarter of each earlier year's tightest hours fell.
+- **How full the batteries were, before 2026.** For 2024 and 2025 the "thermal" and
+  "batteries" rows bracket the answer. The 2026 battery figures are a model that treats
+  the fleet as one battery, which is generous, and holds its actual behaviour fixed.
 - **Whether cold plants could start in time.** The thermal row that includes off-line
   units assumes perfect foresight; the on-line row assumes none. Outside the tight hours
   far more plant is available than either shows.
@@ -98,15 +112,16 @@ energy over `L x hours`. Headroom at a given rate is the largest L that stays wi
 | `spare_thermal` | the same plus thermal plant that is off but available | 2024-2025 |
 | `spare_all` | the same plus batteries | 2024-2025 |
 | `peak_pooled` | highest summer / winter hourly demand of 2016-2024 minus demand | 2015-2025 |
+| rebuilt total | unit-file generation headroom + off-line plant with a reserve award + interruptible load, minus a floor; see `analysis.year_2026` | 2024-2026 |
 
 ## Reproduce
 
 ```
 pip install -r requirements.txt
-python -m pytest                              # 33 tests, including Python/JavaScript parity
+python -m pytest                              # 40 tests, including Python/JavaScript parity
 PYTHONPATH=src python -m headroom.fetch       # ~410 MB of ERCOT files into data/raw/
 PYTHONPATH=src python -m headroom.ingest      # -> data/processed/*.parquet  (about 5 minutes)
-PYTHONPATH=src python -m headroom.composition # unit-level disclosure, ~7 GB streamed, ~45 minutes
+PYTHONPATH=src python -m headroom.composition # unit-level disclosure, ~24 GB streamed, ~2 hours
 PYTHONPATH=src python -m headroom.analysis    # -> results/*.json and site/*.json
 ```
 

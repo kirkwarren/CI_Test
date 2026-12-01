@@ -284,15 +284,17 @@ def battery_hours_needed(margin: np.ndarray, L: float, target_residual_rate: flo
 # ---------------------------------------------------------------- fleet batteries, limited by energy
 
 def fleet_battery_curtailment(thermal: np.ndarray, battery_power: np.ndarray, stored_mwh: np.ndarray,
-                              L: float, step_h: float = 1.0, rte: float = 0.85) -> np.ndarray:
+                              L: float, step_h: float = 1.0, rte: float = 0.85, lookahead: int = 24) -> np.ndarray:
     """Curtailment of a flat load L when the grid's batteries may help, but only with energy they hold.
 
     Each period the load first uses spare thermal capacity.  What is left may be
-    drawn from the fleet's spare battery power, up to the energy the fleet has
-    stored at that moment less whatever this load has already drawn and not yet
-    put back.  The debt is repaid, with round-trip losses, whenever thermal
-    capacity is spare after serving the load.  Everything else the batteries do
-    is left exactly as it happened.
+    drawn from the fleet's spare battery power, as long as the energy is really
+    there.  Everything the batteries actually did is held fixed, so energy this
+    load takes now must not be energy the fleet went on to use: the draw is
+    limited by the lowest stored energy over the next `lookahead` periods, less
+    whatever this load has already drawn and not yet put back.  The debt is
+    repaid, with round-trip losses, whenever thermal capacity is spare after
+    serving the load.
 
     thermal        spare thermal capacity each period, MW
     battery_power  spare battery power each period, MW
@@ -303,6 +305,8 @@ def fleet_battery_curtailment(thermal: np.ndarray, battery_power: np.ndarray, st
     th = np.asarray(thermal, dtype=float)
     pb = np.asarray(battery_power, dtype=float)
     st = np.asarray(stored_mwh, dtype=float)
+    # lowest stored energy from each period to `lookahead` periods ahead
+    floor_ahead = pd.Series(np.nan_to_num(st, nan=np.inf)[::-1]).rolling(lookahead + 1, min_periods=1).min().values[::-1]
     out = np.zeros(th.size)
     debt = 0.0
     for i in range(th.size):
@@ -310,7 +314,7 @@ def fleet_battery_curtailment(thermal: np.ndarray, battery_power: np.ndarray, st
             continue
         need = min(L, max(0.0, L - th[i]))
         if need > 0:
-            energy_left = max(0.0, st[i] - debt)
+            energy_left = max(0.0, floor_ahead[i] - debt)
             draw = min(need, max(pb[i], 0.0), energy_left / step_h)
             debt += draw * step_h
             out[i] = need - draw

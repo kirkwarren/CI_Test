@@ -96,12 +96,35 @@ unit's high sustained limit, less its dispatch, less its ancillary-service award
   fuel are what address that case, and they are a separate requirement from everyday
   flexibility.
 
+### 2026
+
+ERCOT's reserve figures stop in December 2025. Rebuilding a total from the unit-level
+files and comparing January 24 to October 2 of each year, with 6,500 MW held back:
+
+| | 2024 | 2025 | 2026 |
+|---|---|---|---|
+| Average demand | 53.8 GW | 57.2 GW | 61.1 GW |
+| Battery power on line | 4.6 GW | 9.1 GW | 14.7 GW |
+| Reserves in the 100 tightest hours that are not batteries | 4.1 GW | 3.8 GW | 3.8 GW |
+| Room for flat load, reserves counted by power | 1.3 GW | 3.0 GW | 6.2 GW |
+
+The rebuilt total runs about 1 GW below ERCOT's own basis. On it, room doubled again in
+2026 and all of the increase is battery power. The 2026 files report battery state of
+charge for the first time. The fleet held about two hours of energy, was 92% full at 6 pm
+and 12% full at 10 pm on the day of the demand record, and fell below a fifth of its
+capacity on 137 of 252 days. Counting that energy, 4.5 GW fit in 2026 if batteries hold
+the reserve wherever an hour of energy stands behind them and every available cold plant
+is started, and at most 1.2 GW if the reserve must sit on power plants. A reserve figure
+that counts battery megawatts without their energy overstates what a round-the-clock load
+can lean on.
+
 ## Limits
 
 System-wide figures only; local transmission is not modelled. Each figure describes one
-past year, not a forecast. The unit-level data gives battery power, not state of charge,
-which is why the table gives a figure with and without batteries. Eleven years is a short
-weather record and the last two summers were mild. ERCOT stopped publishing these reserve
-fields with its December 2025 market redesign, so 2026 is not included; demand net of wind
-and solar peaked about 5 GW higher in 2026 than in 2025. The method and code were reviewed
-independently; see REVIEW.md.
+past year, not a forecast. For 2024 and 2025 the unit-level data gives battery power, not
+state of charge, which is why the table gives a figure with and without batteries. Eleven
+years is a short weather record and the last two summers were mild. ERCOT stopped
+publishing its reserve fields with its December 2025 market redesign; 2026 is covered to
+October 2 on a total rebuilt from unit files, and its battery figures come from a model
+that treats the fleet as a single battery. The method and code were reviewed independently
+three times; see REVIEW.md.

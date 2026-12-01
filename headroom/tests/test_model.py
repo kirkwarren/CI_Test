@@ -232,3 +232,34 @@ def test_energy_limited_headroom_sits_between_the_two_bounds():
     mid = M.headroom_energy_limited(th, pb, st, 0.005)
     assert lo - 1 <= mid <= hi + 1
     assert lo < mid < hi
+
+
+def test_fleet_battery_never_takes_energy_the_fleet_used_later():
+    # The fleet holds 3,000 MWh now but only 500 MWh three hours on, because it
+    # discharged in between.  A load may not spend more than those 500 MWh now.
+    th = np.zeros(6)
+    pb = np.full(6, 2000.0)
+    st = np.array([3000.0, 3000, 2000, 500, 500, 500])
+    c = M.fleet_battery_curtailment(th, pb, st, 1000.0, rte=1.0)
+    assert c.tolist() == [500.0, 1000, 1000, 1000, 1000, 1000]
+    # with no later dip the same load is carried for three hours
+    c2 = M.fleet_battery_curtailment(th, pb, np.full(6, 3000.0), 1000.0, rte=1.0)
+    assert c2.tolist() == [0, 0, 0, 1000, 1000, 1000]
+
+
+def test_fleet_battery_debt_stays_within_what_was_stored():
+    rng = np.random.default_rng(11)
+    n, L = 2000, 1500.0
+    th = rng.gamma(2.0, 900.0, n)
+    pb = rng.uniform(0, 4000, n)
+    st = np.abs(np.cumsum(rng.normal(0, 800, n))) % 9000
+    c = M.fleet_battery_curtailment(th, pb, st, L, rte=1.0)
+    debt, worst = 0.0, 0.0
+    for i in range(n):                     # replay the debt and compare with stored energy every hour
+        need = min(L, max(0.0, L - th[i]))
+        if need > 0:
+            debt += need - c[i]
+        elif debt > 0:
+            debt -= min(th[i] - L, debt)
+        worst = max(worst, debt - st[i])
+    assert worst <= 1e-6

@@ -72,6 +72,27 @@ rate and deliverability. Understating: emergency-rated hydro, units in start-up 
 committed for reliability are excluded; DC ties and behind-the-fence surplus are not in the
 file; planned outages could be rescheduled around a load known in advance.
 
+## Third review: the 2026 extension
+
+Confirmed: the reducer for the 2026 file layout matches the raw files exactly at five
+dispatch runs, all 36 fields; state of charge is in MWh, always within its limits, and
+changes in line with battery output; unit statuses are bucketed consistently with the
+earlier layout; thermal and battery conventions do not step at the December 2025 change;
+every figure in the 2026 section reproduced with the reviewer's own code.
+
+| Finding | Response |
+|---|---|
+| The rebuilt 2026 total was biased low by about 1 GW: the status that marked off-line reserves (OFFNS) disappears at the change and those units report as plain OFF with awards, which the first version dropped. Most of the apparent fall in non-battery reserves (4.4 to 3.5 GW) was that artefact. | Accepted. The off-line part is now taken from awards in all three years and the load part from one definition. On that basis non-battery reserves in the tight hours are flat from 2025 to 2026 (3.8 GW). The section title and text were rewritten. |
+| The energy-limited battery model let the load spend energy the fleet went on to use: the debt exceeded what was stored in 33 hours. | Fixed. The draw is now limited by the lowest stored energy over the next 24 hours, with two tests, one of which replays the debt against stored energy hour by hour. |
+| The quoted range for the energy-limited figure left out the assumptions that matter: whether cold plant counts, and whether batteries or plant hold the reserve. | Accepted. The text now gives the result under both ways of holding the reserve, with and without cold plant, and with one and two hours of energy required. |
+| "Within 0.3 GW of the published figures" was generous once sampling is equalised. | The claim is dropped. The caption states that the rebuilt total runs about 1 GW below ERCOT's own basis and gives both. |
+| Stale text: a limit said state of charge could not be seen; the README said 2026 was not included; state of charge starts December 6, 2025, not January 2026. | Corrected. |
+| The 2026 bar in the composition chart used a different basis from the 2026 table. | The bar was removed; the table carries 2026. |
+| Pooling the fleet as one battery is generous: on the evening of July 22, two thirds of remaining battery headroom sat on units with under fifteen minutes of energy. | Stated in the limits. Not fixed; it would need per-unit energy in the reducer. |
+
+The revised 2026 figures (the consistent rebuilt total and the two reserve-holding cases)
+were computed after this review and have not been checked by a second reader.
+
 ## Not reviewed
 
 The price parser was not checked against raw files, and the 2015 – 2016 fuel-mix layout was

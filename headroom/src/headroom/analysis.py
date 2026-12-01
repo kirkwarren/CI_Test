@@ -54,22 +54,26 @@ def hourly_composition() -> pd.DataFrame | None:
     c["battery_energy"] = (c["storage_stored_mwh"] - AWARD_HOURS * c["storage_as_up"]).clip(lower=0)
     c["unit_total"] = (c["thermal_head"] + c["storage_head"] + c["irr_head"]
                        + c["load_as_up"].fillna(0) + c["thermal_offqs_hsl"].fillna(0))
-    # A reserve total rebuilt the same way in every year.  Generation headroom comes
-    # from the unit files.  The two non-generation parts come from the reserve
-    # workbook while it exists (interruptible load, off-line quick-start) and from
-    # the unit files' own load awards and quick-start status afterwards.
-    wb = ingest.clean_sced(pd.read_parquet(PROC / "sced.parquet"))[["sced_ts", "rtoffcap", "rtnclrrrs", "rtclrcap"]]
+    # A reserve total rebuilt the same way in every year, from the unit files:
+    #   generation headroom on line (thermal, wind and solar, batteries)
+    # + off-line thermal plant carrying a reserve award (non-spin and quick-start)
+    # + interruptible load providing reserves.
+    # The statuses that marked off-line reserves changed in December 2025 (OFFNS
+    # disappeared), so the off-line part is taken from awards, not statuses.  The
+    # load part is the workbook's non-controllable load reserve before the change
+    # and awards on load resources after.  This total runs about 0.5 GW below the
+    # workbook's, which also counts some unawarded off-line plant and controllable load.
+    wb = ingest.clean_sced(pd.read_parquet(PROC / "sced.parquet"))[["sced_ts", "rtnclrrrs"]]
     wb = wb.rename(columns={"sced_ts": "ts"}).sort_values("ts")
     c = pd.merge_asof(c, wb, on="ts", tolerance=pd.Timedelta("120s"), direction="nearest")
     old = c["ts"] < RTC_START
-    non_gen = np.where(old, c["rtnclrrrs"] + c["rtclrcap"] + c["rtoffcap"],
-                       c["load_as_up"].fillna(0) + c["thermal_offqs_hsl"].fillna(0))
-    c["rebuilt_nonbatt"] = c["thermal_head"] + c["irr_head"] + non_gen
+    load_part = np.where(old, c["rtnclrrrs"], c["load_as_up"].fillna(0))
+    c["offline_awarded"] = (c["thermal_off_hsl"] - c["thermal_off_free"]).clip(lower=0)
+    c["rebuilt_nonbatt"] = c["thermal_head"] + c["irr_head"] + load_part + c["offline_awarded"]
     c["rebuilt_total"] = c["rebuilt_nonbatt"] + c["storage_head"]
-    # thermal plant that is off and available but not quick-start: usable only by a
+    # thermal plant that is off, available and carries no award: usable only by a
     # load known far enough ahead for it to be started
-    quick = np.where(old, c["rtoffcap"], c["thermal_offqs_hsl"].fillna(0))
-    c["cold_available"] = (c["thermal_off_hsl"] - quick).clip(lower=0)
+    c["cold_available"] = c["thermal_off_free"]
     c["spare_online"] = c["thermal_free"] + c["irr_free"]
     c["spare_thermal"] = c["spare_online"] + c["thermal_off_free"]
     c["spare_all"] = c["spare_thermal"] + c["storage_free"]
@@ -264,17 +268,34 @@ def _in_window(idx: pd.DatetimeIndex) -> np.ndarray:
     return (md >= m0 * 100 + d0) & (md <= m1 * 100 + d1)
 
 
-def floor_split(g: pd.DataFrame, floor: float, cold: bool = True, award_hours: float = AWARD_HOURS):
+def floor_split(g: pd.DataFrame, floor: float, who: str = "batteries", cold: bool = True,
+                award_hours: float = AWARD_HOURS):
     """Split a rebuilt reserve total into what a new load may use above a floor.
 
-    The floor is met first from non-battery reserves (with `cold`, including
-    thermal plant that is off but available) and then from battery power, which
-    must also hold AWARD_HOURS of energy for it.  Returns spare non-battery MW,
-    spare battery MW and spare battery MWh.
+    Someone has to hold the floor, and the answer depends on who:
+
+      who="batteries"  batteries hold as much of the floor as they can back with
+                       `award_hours` of stored energy; plant covers the rest and
+                       serves the load.  This is how ERCOT's reserves are in fact
+                       held in tight hours.
+      who="plant"      non-battery reserves hold the floor first and batteries
+                       make up any shortfall; only cold plant and whatever
+                       battery is left serve the load.
+
+    With `cold`, thermal plant that is off but available counts as able to serve
+    the load.  Returns spare non-battery MW, spare battery MW and spare battery MWh.
     """
-    nonbatt, batt, stored = g["q_nonbatt"] + (g["q_cold"] if cold else 0.0), g["q_batt"], g["q_stored"]
-    held = (floor - nonbatt).clip(lower=0)            # battery power the floor itself needs
-    th = (nonbatt - floor).clip(lower=0)
+    nonbatt, batt, stored = g["q_nonbatt"], g["q_batt"], g["q_stored"]
+    extra = g["q_cold"] if cold else 0.0
+    if who == "batteries":
+        backed = np.minimum(batt, stored / award_hours) if award_hours > 0 else batt
+        held = np.minimum(backed, floor)
+        th = (nonbatt + extra - (floor - held)).clip(lower=0)
+    elif who == "plant":
+        held = (floor - nonbatt).clip(lower=0)
+        th = (nonbatt - floor).clip(lower=0) + extra
+    else:
+        raise ValueError(who)
     pb = (batt - held).clip(lower=0)
     st = (stored - award_hours * held).clip(lower=0)
     return th, pb, st
@@ -298,29 +319,24 @@ def year_2026(h: pd.DataFrame, m: pd.DataFrame) -> dict:
             continue
         row: dict = {"hours": int(len(g)), "floors": {}}
         for floor in (EDGE, WHOLE):
-            th, pb, st = floor_split(g, floor)
             rates = (0.0025, 0.005, 0.01)
             firm = g["q_nonbatt"] + g["q_cold"]
             f = {
-                # as in the main chart: everything ERCOT counts as reserve, by power
+                # as in the main chart: everything counted as reserve, by power
                 "all_power": {str(r): round(M.headroom((g["q_total"] - floor).values, r)) for r in rates},
-                # no batteries: reserves on line or quick-start, then adding cold plant
-                "non_battery": {str(r): round(M.headroom((g["q_nonbatt"] - floor).values, r)) for r in rates},
-                "non_battery_with_cold": {str(r): round(M.headroom((firm - floor).values, r)) for r in rates},
-                # cold plant and batteries by power: the most generous count
+                # the same, also counting thermal plant that is off but available
                 "with_cold_all_power": {str(r): round(M.headroom((firm + g["q_batt"] - floor).values, r)) for r in rates},
             }
-            if st.notna().mean() > 0.95:
-                args = (th.values, pb.values, st.values)
-                f["with_cold_energy_limited"] = {str(r): round(M.headroom_energy_limited(*args, r)) for r in rates}
-                th0, pb0, st0 = floor_split(g, floor, cold=False)
-                f["energy_limited_no_cold"] = {"0.005": round(M.headroom_energy_limited(th0.values, pb0.values, st0.values, 0.005))}
-                # how much the answer moves with the two assumptions in the battery model
-                sens = {}
-                for label, hours, rte in (("no_energy_held_for_floor", 0.0, 0.85), ("two_hours_held", 2.0, 0.85), ("lossless", AWARD_HOURS, 1.0)):
-                    a, b2, c2 = floor_split(g, floor, award_hours=hours)
-                    sens[label] = round(M.headroom_energy_limited(a.values, b2.values, c2.values, 0.005, rte=rte))
-                f["energy_limited_sensitivity"] = sens
+            if g["q_stored"].notna().mean() > 0.95:
+                def run(**kw):
+                    a_, b_, c_ = floor_split(g, floor, **kw)
+                    return round(M.headroom_energy_limited(a_.values, b_.values, c_.values, 0.005))
+                f["energy"] = {
+                    "batteries_hold_reserve": {"cold_1h": run(who="batteries"), "cold_2h": run(who="batteries", award_hours=2.0),
+                                               "no_cold_1h": run(who="batteries", cold=False)},
+                    "plant_holds_reserve": {"cold_1h": run(who="plant"), "cold_2h": run(who="plant", award_hours=2.0),
+                                            "no_cold_1h": run(who="plant", cold=False)},
+                }
             row["floors"][str(floor)] = f
         wk = g["rtotcap_min"].dropna()
         if len(wk) > 24 * 200:   # the published reserve figure on the same hours, where it exists
@@ -337,6 +353,9 @@ def year_2026(h: pd.DataFrame, m: pd.DataFrame) -> dict:
             "tight_thermal_off_available": round(float(tight["u_thermal_off_hsl"].mean())),
             "tight_thermal_outage": round(float(tight["u_thermal_outage_hsl"].mean())),
             "hours_below_6500": int((g["q_total"] < WHOLE).sum()), "hours_below_3000": int((g["q_total"] < EDGE).sum()),
+            "firm_hours_below_6500": int(((g["q_nonbatt"] + g["q_cold"]) < WHOLE).sum()),
+            "firm_lowest_100": round(float((g["q_nonbatt"] + g["q_cold"]).nsmallest(100).mean())),
+            "tight_thermal_online_headroom": round(float(tight["u_thermal_head"].mean())),
             "total_p01": round(float(g["q_total"].quantile(0.01))), "non_battery_p01": round(float(g["q_nonbatt"].quantile(0.01))),
         })
         out["years"][str(year)] = row
@@ -345,7 +364,7 @@ def year_2026(h: pd.DataFrame, m: pd.DataFrame) -> dict:
 
 def battery_energy_2026(h: pd.DataFrame) -> dict:
     """What state of charge shows about the fleet's batteries in 2026."""
-    g = h[(h.index.year == 2026) & h["u_storage_stored_mwh"].notna()]
+    g = h[(h.index.year == 2026) & _in_window(h.index) & h["u_storage_stored_mwh"].notna()]
     if len(g) < 24 * 30:
         return {}
     frac = g["u_storage_stored_mwh"] / g["u_storage_max_mwh"]
@@ -355,8 +374,11 @@ def battery_energy_2026(h: pd.DataFrame) -> dict:
     peak = g.loc["2026-07-22"] if "2026-07-22" in g.index.strftime("%Y-%m-%d") else None
     out = {
         "first": str(g.index.min()), "last": str(g.index.max()), "days": int(len(daily_min)),
-        "fleet_energy_gwh": round(float(g["u_storage_max_mwh"].quantile(0.5)) / 1000, 1),
-        "fleet_power_gw": round(float(g["u_storage_hsl"].quantile(0.5)) / 1000, 1),
+        "fleet_energy_gwh": round(float(g["u_storage_max_mwh"].mean()) / 1000, 1),
+        "fleet_power_gw": round(float(g["u_storage_hsl"].mean()) / 1000, 1),
+        "fleet_energy_gwh_september": round(float(g.loc[g.index.month == 9, "u_storage_max_mwh"].mean()) / 1000, 1),
+        "fleet_power_gw_september": round(float(g.loc[g.index.month == 9, "u_storage_hsl"].mean()) / 1000, 1),
+        "lows_in_morning": int(((low_hour >= 6) & (low_hour <= 10)).sum()),
         "days_below_10pct": int((daily_min < 0.10).sum()), "days_below_20pct": int((daily_min < 0.20).sum()),
         "median_daily_low": round(float(daily_min.median()), 3),
         "usual_low_hour": int(low_hour.mode().iloc[0]),
