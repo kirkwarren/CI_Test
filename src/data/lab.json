@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T05:40:57.847Z",
+ "generatedAt": "2026-12-10T05:41:36.433Z",
  "variants": [
   "trend",
   "trend+vt",
@@ -10,126 +10,126 @@
  ],
  "aggregates": {
   "trend": {
-   "beatsHold": 15,
-   "medianReturn": -0.007867818518148495,
+   "beatsHold": 14,
+   "medianReturn": -0.006925642782064645,
    "medianMaxDrawdown": 0.11409309318586863,
-   "medianCurveVol": 0.004076912358462172,
-   "medianWfOos": -0.0008824696824963479,
-   "medianLuckPercentile": 0.455,
+   "medianCurveVol": 0.00407420739884037,
+   "medianWfOos": -0.0032225429367629677,
+   "medianLuckPercentile": 0.475,
    "medianTrades": 20
   },
   "trend+vt": {
-   "beatsHold": 15,
-   "medianReturn": -0.007415001863693649,
-   "medianMaxDrawdown": 0.06857363386695689,
-   "medianCurveVol": 0.002355324279158304,
-   "medianWfOos": 0.0006874219287873601,
-   "medianLuckPercentile": 0.455,
+   "beatsHold": 13,
+   "medianReturn": -0.006439361012127998,
+   "medianMaxDrawdown": 0.06857363442053399,
+   "medianCurveVol": 0.0023537695498360408,
+   "medianWfOos": 0.00007269288872895074,
+   "medianLuckPercentile": 0.475,
    "medianTrades": 20
   },
   "meanrev": {
-   "beatsHold": 15,
-   "medianReturn": -0.04087905383118068,
-   "medianMaxDrawdown": 0.10692211114098778,
-   "medianCurveVol": 0.004126742179827437,
+   "beatsHold": 13,
+   "medianReturn": -0.031039523333733887,
+   "medianMaxDrawdown": 0.10691692770511034,
+   "medianCurveVol": 0.0041239910978623,
    "medianWfOos": 0,
-   "medianLuckPercentile": 0.41,
+   "medianLuckPercentile": 0.40125,
    "medianTrades": 17.5
   },
   "breakout": {
    "beatsHold": 14,
    "medianReturn": -0.02868620216430462,
    "medianMaxDrawdown": 0.09936144542203754,
-   "medianCurveVol": 0.003962194853295026,
+   "medianCurveVol": 0.003959556844771938,
    "medianWfOos": -0.0048523422333588365,
-   "medianLuckPercentile": 0.3575,
+   "medianLuckPercentile": 0.36,
    "medianTrades": 17.5
   },
   "ensemble": {
-   "beatsHold": 15,
-   "medianReturn": -0.0009104033925342314,
-   "medianMaxDrawdown": 0.07333333631705713,
-   "medianCurveVol": 0.0025390868307632085,
+   "beatsHold": 13,
+   "medianReturn": 0,
+   "medianMaxDrawdown": 0.07333113451074458,
+   "medianCurveVol": 0.002537401249494694,
    "medianWfOos": 0,
-   "medianLuckPercentile": 0.4225,
+   "medianLuckPercentile": 0.4375,
    "medianTrades": 9
   },
   "ensemble+vt": {
-   "beatsHold": 15,
-   "medianReturn": -0.0009810270807950605,
+   "beatsHold": 13,
+   "medianReturn": 0,
    "medianMaxDrawdown": 0.03375825656707512,
-   "medianCurveVol": 0.0014411123387350019,
+   "medianCurveVol": 0.0014401552295348122,
    "medianWfOos": 0,
-   "medianLuckPercentile": 0.4225,
+   "medianLuckPercentile": 0.4375,
    "medianTrades": 9
   }
  },
- "medianBuyHold": 0.238004432936208,
+ "medianBuyHold": 0.2863250426137953,
  "dsrSurvivors": [],
  "bestVariantCounts": {
-  "ensemble+vt": 7,
+  "ensemble+vt": 6,
+  "breakout": 8,
+  "meanrev": 9,
   "trend+vt": 8,
-  "meanrev": 10,
-  "breakout": 7,
-  "ensemble": 3,
+  "ensemble": 4,
   "trend": 3
  },
  "perAsset": {
   "AAPL": {
    "symbol": "AAPL",
    "assetClass": "stock",
-   "buyHold": 0.832746661145046,
+   "buyHold": 0.8235324567760636,
    "variants": {
     "trend": {
      "totalReturn": -0.08284207410632682,
      "maxDrawdown": 0.195945828404009,
      "trades": 20,
-     "curveVol": 0.004209245646845226,
-     "perPeriodSharpe": -0.025250324851924744,
+     "curveVol": 0.004206444071711384,
+     "perPeriodSharpe": -0.025233542145835928,
      "beatsHold": false,
      "wfOos": -0.015290419086809448,
      "wfGap": 0.05239805404815043,
-     "luckPercentile": 0.43
+     "luckPercentile": 0.4125
     },
     "trend+vt": {
      "totalReturn": -0.05230551086346802,
      "maxDrawdown": 0.13098771258373712,
      "trades": 20,
-     "curveVol": 0.002646037611021006,
-     "perPeriodSharpe": -0.025710576871826474,
+     "curveVol": 0.002644276511767987,
+     "perPeriodSharpe": -0.02569348785659341,
      "beatsHold": false,
      "wfOos": -0.007614365668860035,
      "wfGap": 0.0398593742179921,
-     "luckPercentile": 0.43
+     "luckPercentile": 0.4125
     },
     "meanrev": {
      "totalReturn": -0.0015247444202899363,
      "maxDrawdown": 0.13120219037800498,
      "trades": 21,
-     "curveVol": 0.004346398928125464,
-     "perPeriodSharpe": 0.0017007799278102975,
+     "curveVol": 0.004343504231588601,
+     "perPeriodSharpe": 0.0016996502174055608,
      "beatsHold": false,
      "wfOos": 0.03280047637176997,
      "wfGap": 0.018973423437814607,
-     "luckPercentile": 0.45
+     "luckPercentile": 0.465
     },
     "breakout": {
      "totalReturn": 0.0022521088124121125,
      "maxDrawdown": 0.09191040593895419,
      "trades": 20,
-     "curveVol": 0.004511395947971899,
-     "perPeriodSharpe": 0.0029173044624591113,
+     "curveVol": 0.004508391380478271,
+     "perPeriodSharpe": 0.0029153666880902514,
      "beatsHold": false,
      "wfOos": 0.005857060904883249,
      "wfGap": 0.03245740245182734,
-     "luckPercentile": 0.6575
+     "luckPercentile": 0.67
     },
     "ensemble": {
      "totalReturn": 0.07209536418742135,
      "maxDrawdown": 0.07312127260681353,
      "trades": 11,
-     "curveVol": 0.0036457817213946973,
-     "perPeriodSharpe": 0.02725214057006698,
+     "curveVol": 0.003643355429566797,
+     "perPeriodSharpe": 0.027234025445340256,
      "beatsHold": false,
      "wfOos": 0,
      "wfGap": 0.03662373519532358,
@@ -139,8 +139,8 @@
      "totalReturn": 0.062038176265234224,
      "maxDrawdown": 0.047172645438877406,
      "trades": 11,
-     "curveVol": 0.0021987297959351875,
-     "perPeriodSharpe": 0.037550727580182894,
+     "curveVol": 0.0021972675030298818,
+     "perPeriodSharpe": 0.03752575007408457,
      "beatsHold": false,
      "wfOos": 0,
      "wfGap": 0.024642437959079277,
@@ -148,52 +148,52 @@
     }
    },
    "bestVariant": "ensemble+vt",
-   "deflatedSharpe": 0.5392160758198645
+   "deflatedSharpe": 0.5392160974592077
   },
   "AAVE-USD": {
    "symbol": "AAVE-USD",
    "assetClass": "crypto",
-   "buyHold": -0.09507761437908502,
+   "buyHold": 0.011569526304300304,
    "variants": {
     "trend": {
-     "totalReturn": 0.05925447691292529,
-     "maxDrawdown": 0.020412039964564255,
-     "trades": 3,
-     "curveVol": 0.0014966850243180402,
-     "perPeriodSharpe": 0.03586086880583185,
-     "beatsHold": true,
-     "wfOos": null,
-     "wfGap": null,
-     "luckPercentile": 0.99
-    },
-    "trend+vt": {
-     "totalReturn": 0.02028244506984489,
-     "maxDrawdown": 0.0070088248159519105,
-     "trades": 3,
-     "curveVol": 0.0004875273199244688,
-     "perPeriodSharpe": 0.03785588748537918,
-     "beatsHold": true,
-     "wfOos": null,
-     "wfGap": null,
-     "luckPercentile": 0.99
-    },
-    "meanrev": {
-     "totalReturn": -0.020238157420423675,
-     "maxDrawdown": 0.020238157420423702,
-     "trades": 1,
-     "curveVol": 0.00045836767011947954,
-     "perPeriodSharpe": -0.04050444584990968,
+     "totalReturn": 0.018672263558438873,
+     "maxDrawdown": 0.020410263735157655,
+     "trades": 2,
+     "curveVol": 0.001331736349053665,
+     "perPeriodSharpe": 0.013339094022955997,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
      "luckPercentile": null
     },
-    "breakout": {
-     "totalReturn": 0.03974140582798391,
-     "maxDrawdown": 0.03795717900946284,
+    "trend+vt": {
+     "totalReturn": 0.00478391590021876,
+     "maxDrawdown": 0.007008211401284884,
+     "trades": 2,
+     "curveVol": 0.00040808745715056633,
+     "perPeriodSharpe": 0.010883011734831388,
+     "beatsHold": false,
+     "wfOos": null,
+     "wfGap": null,
+     "luckPercentile": null
+    },
+    "meanrev": {
+     "totalReturn": -0.020237728845837633,
+     "maxDrawdown": 0.02023772884583759,
      "trades": 1,
-     "curveVol": 0.0015938448072980822,
-     "perPeriodSharpe": 0.023122157318983424,
+     "curveVol": 0.0004585349026828788,
+     "perPeriodSharpe": -0.04048863166673645,
+     "beatsHold": false,
+     "wfOos": null,
+     "wfGap": null,
+     "luckPercentile": null
+    },
+    "breakout": {
+     "totalReturn": 0.039741835260577174,
+     "maxDrawdown": 0.03788500663487347,
+     "trades": 1,
+     "curveVol": 0.0015915157212358735,
+     "perPeriodSharpe": 0.02315393121940562,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
@@ -205,7 +205,7 @@
      "trades": 0,
      "curveVol": 0,
      "perPeriodSharpe": 0,
-     "beatsHold": true,
+     "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
      "luckPercentile": null
@@ -216,81 +216,81 @@
      "trades": 0,
      "curveVol": 0,
      "perPeriodSharpe": 0,
-     "beatsHold": true,
+     "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
      "luckPercentile": null
     }
    },
-   "bestVariant": "trend+vt",
-   "deflatedSharpe": 0.4902810559051989
+   "bestVariant": "breakout",
+   "deflatedSharpe": 0.4205608606540425
   },
   "ADA-USD": {
    "symbol": "ADA-USD",
    "assetClass": "crypto",
-   "buyHold": -0.7855245460659045,
+   "buyHold": -0.7626453488372094,
    "variants": {
     "trend": {
-     "totalReturn": -0.02632492711428258,
-     "maxDrawdown": 0.13732640164271329,
-     "trades": 11,
-     "curveVol": 0.002384414484371856,
-     "perPeriodSharpe": -0.00902922590129535,
+     "totalReturn": -0.006230847477821211,
+     "maxDrawdown": 0.13746831020056866,
+     "trades": 10,
+     "curveVol": 0.002292124060371338,
+     "perPeriodSharpe": -0.0013482470782232262,
      "beatsHold": true,
-     "wfOos": -0.020289908950111957,
-     "wfGap": 0.12064013219478109,
-     "luckPercentile": 0.385
+     "wfOos": -0.020289905736612157,
+     "wfGap": 0.12064012862936724,
+     "luckPercentile": 0.5325
     },
     "trend+vt": {
-     "totalReturn": -0.012240507528306854,
-     "maxDrawdown": 0.04658396644772817,
-     "trades": 11,
-     "curveVol": 0.0007549376241168933,
-     "perPeriodSharpe": -0.014521574557451742,
+     "totalReturn": -0.006167982010041095,
+     "maxDrawdown": 0.046593015023560815,
+     "trades": 10,
+     "curveVol": 0.000727481173145237,
+     "perPeriodSharpe": -0.007403686520671525,
      "beatsHold": true,
-     "wfOos": -0.007189210543908531,
-     "wfGap": 0.03662752540558578,
-     "luckPercentile": 0.385
+     "wfOos": -0.007189209405287,
+     "wfGap": 0.0366275241745182,
+     "luckPercentile": 0.5325
     },
     "meanrev": {
-     "totalReturn": -0.03999561692112563,
-     "maxDrawdown": 0.05460199922542788,
-     "trades": 2,
-     "curveVol": 0.0008691872926055122,
-     "perPeriodSharpe": -0.04244725797166779,
+     "totalReturn": -0.020223220095228145,
+     "maxDrawdown": 0.03514647621028103,
+     "trades": 1,
+     "curveVol": 0.0007492585804677847,
+     "perPeriodSharpe": -0.024523729273051846,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
      "luckPercentile": null
     },
     "breakout": {
-     "totalReturn": 0.018803388903610996,
-     "maxDrawdown": 0.021198855830117283,
+     "totalReturn": 0.01880906310350472,
+     "maxDrawdown": 0.021362100401813768,
      "trades": 2,
-     "curveVol": 0.0008213296982263226,
-     "perPeriodSharpe": 0.021122065830297482,
+     "curveVol": 0.0008113539947750447,
+     "perPeriodSharpe": 0.021378215444186287,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
      "luckPercentile": null
     },
     "ensemble": {
-     "totalReturn": 0.018803388903610996,
-     "maxDrawdown": 0.021198855830117283,
+     "totalReturn": 0.01880906310350472,
+     "maxDrawdown": 0.021362100401813768,
      "trades": 2,
-     "curveVol": 0.0008213296982263226,
-     "perPeriodSharpe": 0.021122065830297482,
+     "curveVol": 0.0008113539947750447,
+     "perPeriodSharpe": 0.021378215444186287,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
      "luckPercentile": null
     },
     "ensemble+vt": {
-     "totalReturn": 0.01072149316081994,
-     "maxDrawdown": 0.006263001234727198,
+     "totalReturn": 0.010571949423790805,
+     "maxDrawdown": 0.006327793450664103,
      "trades": 2,
-     "curveVol": 0.000318923788648193,
-     "perPeriodSharpe": 0.030696682780477023,
+     "curveVol": 0.0003120093874238667,
+     "perPeriodSharpe": 0.03093691536713196,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
@@ -298,19 +298,19 @@
     }
    },
    "bestVariant": "ensemble+vt",
-   "deflatedSharpe": 0.4068397039356064
+   "deflatedSharpe": 0.5537910030405498
   },
   "AMZN": {
    "symbol": "AMZN",
    "assetClass": "stock",
-   "buyHold": 0.7782575913359382,
+   "buyHold": 0.7653711700596342,
    "variants": {
     "trend": {
      "totalReturn": -0.008115198949988911,
      "maxDrawdown": 0.0867752351239461,
      "trades": 20,
-     "curveVol": 0.005018743324693967,
-     "perPeriodSharpe": 0.00033189029216444574,
+     "curveVol": 0.005015400838294199,
+     "perPeriodSharpe": 0.00033166984102603905,
      "beatsHold": false,
      "wfOos": -0.03236596411944462,
      "wfGap": 0.0329510351550307,
@@ -320,8 +320,8 @@
      "totalReturn": 0.009151844238392215,
      "maxDrawdown": 0.04836997432070394,
      "trades": 20,
-     "curveVol": 0.0027906355747862673,
-     "perPeriodSharpe": 0.005736086496278293,
+     "curveVol": 0.002788777070519531,
+     "perPeriodSharpe": 0.005732276296449489,
      "beatsHold": false,
      "wfOos": -0.01732569947921983,
      "wfGap": 0.01820758828934166,
@@ -331,173 +331,173 @@
      "totalReturn": 0.1338974290959316,
      "maxDrawdown": 0.10133251496953667,
      "trades": 17,
-     "curveVol": 0.004247908082644043,
-     "perPeriodSharpe": 0.04151395973415515,
+     "curveVol": 0.004245083843567227,
+     "perPeriodSharpe": 0.041486337361678116,
      "beatsHold": false,
      "wfOos": 0.04246710037261817,
      "wfGap": -0.0009933250028240775,
-     "luckPercentile": 0.9325
+     "luckPercentile": 0.9275
     },
     "breakout": {
      "totalReturn": -0.029398849365195767,
      "maxDrawdown": 0.0917645298282443,
      "trades": 13,
-     "curveVol": 0.004436751064912709,
-     "perPeriodSharpe": -0.006735329431494152,
+     "curveVol": 0.004433796319334262,
+     "perPeriodSharpe": -0.0067308554279382335,
      "beatsHold": false,
      "wfOos": -0.011523995353129202,
      "wfGap": 0.03642132740693023,
-     "luckPercentile": 0.53
+     "luckPercentile": 0.5075
     },
     "ensemble": {
      "totalReturn": -0.006973792780702426,
      "maxDrawdown": 0.05997115139921366,
      "trades": 9,
-     "curveVol": 0.0038462031466153677,
-     "perPeriodSharpe": -0.0004977277041181487,
+     "curveVol": 0.0038436415731079453,
+     "perPeriodSharpe": -0.0004973970989250976,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.5875
+     "luckPercentile": 0.5775
     },
     "ensemble+vt": {
      "totalReturn": -0.002539497750667752,
      "maxDrawdown": 0.030830822490634402,
      "trades": 9,
-     "curveVol": 0.001896389434612043,
-     "perPeriodSharpe": -0.0008370368421034564,
+     "curveVol": 0.0018951264387295022,
+     "perPeriodSharpe": -0.0008364808576765822,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.5875
+     "luckPercentile": 0.5775
     }
    },
    "bestVariant": "meanrev",
-   "deflatedSharpe": 0.6952538979940788
+   "deflatedSharpe": 0.6952545563615495
   },
   "ATOM-USD": {
    "symbol": "ATOM-USD",
    "assetClass": "crypto",
-   "buyHold": -0.9054625385838556,
+   "buyHold": -0.8970582268208562,
    "variants": {
     "trend": {
-     "totalReturn": 0.07808031070675314,
-     "maxDrawdown": 0.07973841465074176,
-     "trades": 17,
-     "curveVol": 0.002919901953915855,
-     "perPeriodSharpe": 0.024967429117504998,
+     "totalReturn": 0.1003717574422145,
+     "maxDrawdown": 0.07973841465074472,
+     "trades": 16,
+     "curveVol": 0.0028968356050612706,
+     "perPeriodSharpe": 0.031595943704080816,
      "beatsHold": true,
-     "wfOos": -0.020115082853288113,
-     "wfGap": 0.05698118885297854,
-     "luckPercentile": 0.6525
+     "wfOos": -0.020112943874967537,
+     "wfGap": 0.05724245290544461,
+     "luckPercentile": 0.7325
     },
     "trend+vt": {
-     "totalReturn": 0.03195745155247587,
-     "maxDrawdown": 0.019839225114207156,
-     "trades": 17,
-     "curveVol": 0.0009076013584798851,
-     "perPeriodSharpe": 0.03210595113140326,
+     "totalReturn": 0.04239279791213879,
+     "maxDrawdown": 0.01983922511420812,
+     "trades": 16,
+     "curveVol": 0.0009175264521086064,
+     "perPeriodSharpe": 0.04178331558054633,
      "beatsHold": true,
-     "wfOos": -0.006702986744100525,
-     "wfGap": 0.01722894849195128,
-     "luckPercentile": 0.6525
+     "wfOos": -0.00670456716471074,
+     "wfGap": 0.017323294122490285,
+     "luckPercentile": 0.7325
     },
     "meanrev": {
-     "totalReturn": 0.07707914963239126,
-     "maxDrawdown": 0.09169630491213551,
+     "totalReturn": 0.07713090391661437,
+     "maxDrawdown": 0.09187068975051184,
      "trades": 8,
-     "curveVol": 0.002304372634623852,
-     "perPeriodSharpe": 0.030578915728001997,
+     "curveVol": 0.00229585853799063,
+     "perPeriodSharpe": 0.030702938784492786,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.825
+     "luckPercentile": 0.835
     },
     "breakout": {
-     "totalReturn": -0.041786618377812945,
-     "maxDrawdown": 0.04391581329809334,
+     "totalReturn": -0.0417495978170529,
+     "maxDrawdown": 0.04355566189970736,
      "trades": 5,
-     "curveVol": 0.0011663962186772943,
-     "perPeriodSharpe": -0.032835578249523614,
+     "curveVol": 0.0011504930570451913,
+     "perPeriodSharpe": -0.03327443523417874,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.135
+     "luckPercentile": 0.1175
     },
     "ensemble": {
-     "totalReturn": 0.018746090386084324,
-     "maxDrawdown": 0.023874386064947246,
+     "totalReturn": 0.018772701483311893,
+     "maxDrawdown": 0.02350668517652266,
      "trades": 2,
-     "curveVol": 0.0008254838765230882,
-     "perPeriodSharpe": 0.02095807623310208,
+     "curveVol": 0.0008009717953711325,
+     "perPeriodSharpe": 0.02160484387737983,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
      "luckPercentile": null
     },
     "ensemble+vt": {
-     "totalReturn": 0.015205890704403924,
-     "maxDrawdown": 0.008614812288518441,
+     "totalReturn": 0.015820238230367822,
+     "maxDrawdown": 0.008459810316868606,
      "trades": 2,
-     "curveVol": 0.00040241512133109766,
-     "perPeriodSharpe": 0.034449053150893444,
+     "curveVol": 0.0003958824325288815,
+     "perPeriodSharpe": 0.036406622192173506,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
      "luckPercentile": null
     }
    },
-   "bestVariant": "ensemble+vt",
-   "deflatedSharpe": 0.5203045261649442
+   "bestVariant": "trend+vt",
+   "deflatedSharpe": 0.5805016902164677
   },
   "AVAX-USD": {
    "symbol": "AVAX-USD",
    "assetClass": "crypto",
-   "buyHold": -0.8471601615074025,
+   "buyHold": -0.8480536559705418,
    "variants": {
     "trend": {
-     "totalReturn": -0.004952710701673135,
-     "maxDrawdown": 0.0543151713833384,
+     "totalReturn": -0.0052317090259094146,
+     "maxDrawdown": 0.053706695920857084,
      "trades": 7,
-     "curveVol": 0.001888358889333892,
-     "perPeriodSharpe": -0.0014572712885329024,
+     "curveVol": 0.0018910355640588653,
+     "perPeriodSharpe": -0.0015878744632322498,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.695
+     "luckPercentile": 0.675
     },
     "trend+vt": {
-     "totalReturn": 0.0007955979199822938,
-     "maxDrawdown": 0.01581858274946948,
+     "totalReturn": 0.0006818805095416547,
+     "maxDrawdown": 0.015233871807285724,
      "trades": 7,
-     "curveVol": 0.0006025255655982932,
-     "perPeriodSharpe": 0.0015062972251415278,
+     "curveVol": 0.0005943538379760249,
+     "perPeriodSharpe": 0.001344199450865819,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.695
+     "luckPercentile": 0.675
     },
     "meanrev": {
-     "totalReturn": -0.05943740942974696,
-     "maxDrawdown": 0.059437409429746915,
-     "trades": 3,
-     "curveVol": 0.0008908005198727,
-     "perPeriodSharpe": -0.06236897993511078,
+     "totalReturn": -0.04006231968819152,
+     "maxDrawdown": 0.040062319688191565,
+     "trades": 2,
+     "curveVol": 0.0008077255043636692,
+     "perPeriodSharpe": -0.04581866798708653,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.02
+     "luckPercentile": null
     },
     "breakout": {
-     "totalReturn": 0.05932875551864836,
-     "maxDrawdown": 0.04943316826596371,
-     "trades": 3,
-     "curveVol": 0.0022077536829033743,
-     "perPeriodSharpe": 0.024941475219119248,
+     "totalReturn": 0.018745300312783097,
+     "maxDrawdown": 0.04942519576969122,
+     "trades": 2,
+     "curveVol": 0.0020545240356305114,
+     "perPeriodSharpe": 0.00928051591823159,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.905
+     "luckPercentile": null
     },
     "ensemble": {
      "totalReturn": 0,
@@ -523,224 +523,224 @@
     }
    },
    "bestVariant": "breakout",
-   "deflatedSharpe": 0.329096471638548
+   "deflatedSharpe": 0.2921214764628763
   },
   "BCH-USD": {
    "symbol": "BCH-USD",
    "assetClass": "crypto",
-   "buyHold": -0.2546771753841254,
+   "buyHold": -0.18688709537446857,
    "variants": {
     "trend": {
-     "totalReturn": 0.015971024477722917,
-     "maxDrawdown": 0.11528962740762261,
+     "totalReturn": 0.015977930271834584,
+     "maxDrawdown": 0.11528962740762293,
      "trades": 17,
-     "curveVol": 0.003069866862194195,
-     "perPeriodSharpe": 0.006244155625124522,
+     "curveVol": 0.003013830678697848,
+     "perPeriodSharpe": 0.00630503511935886,
      "beatsHold": true,
-     "wfOos": -0.019167898276554778,
-     "wfGap": 0.067209839345803,
-     "luckPercentile": 0.3575
+     "wfOos": -0.025884238138323596,
+     "wfGap": 0.07445497122343547,
+     "luckPercentile": 0.28
     },
     "trend+vt": {
-     "totalReturn": 0.010055396312040665,
-     "maxDrawdown": 0.0326847359380991,
+     "totalReturn": 0.008236149281522831,
+     "maxDrawdown": 0.03268473593809899,
      "trades": 17,
-     "curveVol": 0.0008635608540844236,
-     "perPeriodSharpe": 0.011011814100592026,
+     "curveVol": 0.0008594024310319602,
+     "perPeriodSharpe": 0.009145158346498128,
      "beatsHold": true,
-     "wfOos": -0.0058335029201060555,
-     "wfGap": 0.02307395450089178,
-     "luckPercentile": 0.3575
+     "wfOos": -0.007479554493357539,
+     "wfGap": 0.024939448185067326,
+     "luckPercentile": 0.28
     },
     "meanrev": {
-     "totalReturn": -0.041762490741235725,
-     "maxDrawdown": 0.09218713740257817,
+     "totalReturn": -0.041749669670809286,
+     "maxDrawdown": 0.09224244903162994,
      "trades": 5,
-     "curveVol": 0.001965417594501669,
-     "perPeriodSharpe": -0.01883754344800152,
+     "curveVol": 0.0019569112187048376,
+     "perPeriodSharpe": -0.0189217731616967,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.425
+     "luckPercentile": 0.41
     },
     "breakout": {
-     "totalReturn": -0.043520615376794414,
+     "totalReturn": -0.043500480597391644,
      "maxDrawdown": 0.09705080235562363,
      "trades": 8,
-     "curveVol": 0.0017567545208684815,
-     "perPeriodSharpe": -0.022256279064046834,
+     "curveVol": 0.001725179888717235,
+     "perPeriodSharpe": -0.02268463124056792,
      "beatsHold": true,
-     "wfOos": -0.040049376249139956,
-     "wfGap": -0.01933015509487601,
-     "luckPercentile": 0.3375
+     "wfOos": -0.04004936649752655,
+     "wfGap": -0.019330164122359217,
+     "luckPercentile": 0.3125
     },
     "ensemble": {
-     "totalReturn": -0.04183947948832667,
+     "totalReturn": -0.041826928699950305,
      "maxDrawdown": 0.07845377539660695,
      "trades": 5,
-     "curveVol": 0.0014133459394052045,
-     "perPeriodSharpe": -0.02691528540103978,
+     "curveVol": 0.0013748889558004142,
+     "perPeriodSharpe": -0.02769877210813424,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.1975
+     "luckPercentile": 0.195
     },
     "ensemble+vt": {
-     "totalReturn": -0.008232253479252383,
+     "totalReturn": -0.008300089618791917,
      "maxDrawdown": 0.024251987471145913,
      "trades": 5,
-     "curveVol": 0.0005189241559798444,
-     "perPeriodSharpe": -0.014289608295294052,
+     "curveVol": 0.0005072424005902618,
+     "perPeriodSharpe": -0.014753700332318815,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.1975
+     "luckPercentile": 0.195
     }
    },
    "bestVariant": "trend+vt",
-   "deflatedSharpe": 0.3767652092803803
+   "deflatedSharpe": 0.3572741541924025
   },
   "BTC-USD": {
    "symbol": "BTC-USD",
    "assetClass": "crypto",
-   "buyHold": 0.07969049415349438,
+   "buyHold": 0.2233681085026027,
    "variants": {
     "trend": {
-     "totalReturn": 0.01629639948483952,
-     "maxDrawdown": 0.10670951435322813,
+     "totalReturn": 0.01629639186812115,
+     "maxDrawdown": 0.10670968443806718,
      "trades": 26,
-     "curveVol": 0.004014592915230527,
-     "perPeriodSharpe": 0.005680297852453707,
+     "curveVol": 0.0040145958032060695,
+     "perPeriodSharpe": 0.005680294952668955,
      "beatsHold": false,
-     "wfOos": 0.057223640471576936,
-     "wfGap": -0.014977690643372732,
-     "luckPercentile": 0.5325
+     "wfOos": 0.04345922041385683,
+     "wfGap": -0.0016270800113301065,
+     "luckPercentile": 0.5425
     },
     "trend+vt": {
-     "totalReturn": 0.01490834724795742,
-     "maxDrawdown": 0.045877625014783624,
+     "totalReturn": 0.014908346612591439,
+     "maxDrawdown": 0.04587762104113274,
      "trades": 26,
-     "curveVol": 0.001511447689492201,
-     "perPeriodSharpe": 0.009695821149866885,
+     "curveVol": 0.0015114479780390447,
+     "perPeriodSharpe": 0.009695819209080301,
      "beatsHold": false,
-     "wfOos": 0.025509751381608575,
-     "wfGap": -0.0032632750492893603,
-     "luckPercentile": 0.5325
+     "wfOos": 0.02254945655758328,
+     "wfGap": -0.00032228714511214895,
+     "luckPercentile": 0.5425
     },
     "meanrev": {
-     "totalReturn": -0.25296164576195734,
-     "maxDrawdown": 0.25296164576195734,
+     "totalReturn": -0.25289418447041856,
+     "maxDrawdown": 0.2528941844704185,
      "trades": 20,
-     "curveVol": 0.003520665794211661,
-     "perPeriodSharpe": -0.07387494314872713,
+     "curveVol": 0.0035607204476649393,
+     "perPeriodSharpe": -0.07298023168341536,
      "beatsHold": false,
-     "wfOos": -0.07220981814202695,
-     "wfGap": 0.03205938141838227,
+     "wfOos": -0.05644693870190165,
+     "wfGap": 0.016553970991813466,
      "luckPercentile": 0.045
     },
     "breakout": {
-     "totalReturn": 0.49067830726429085,
-     "maxDrawdown": 0.07646670761138222,
+     "totalReturn": 0.4906615230734752,
+     "maxDrawdown": 0.07646670761138215,
      "trades": 24,
-     "curveVol": 0.004534027189979041,
-     "perPeriodSharpe": 0.08267846146123986,
+     "curveVol": 0.00451200319913423,
+     "perPeriodSharpe": 0.08305837726296543,
      "beatsHold": true,
-     "wfOos": 0.047271109195712396,
-     "wfGap": 0.03128602848781134,
+     "wfOos": 0.04346577047465364,
+     "wfGap": 0.0367998881449105,
      "luckPercentile": 1
     },
     "ensemble": {
-     "totalReturn": 0.03533641320855874,
-     "maxDrawdown": 0.05136276186714744,
+     "totalReturn": 0.03533666077837028,
+     "maxDrawdown": 0.05136276186714723,
      "trades": 7,
-     "curveVol": 0.0020651870542688147,
-     "perPeriodSharpe": 0.016384260437857814,
+     "curveVol": 0.002065132578561853,
+     "perPeriodSharpe": 0.0163847428428961,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.7025
+     "luckPercentile": 0.7225
     },
     "ensemble+vt": {
-     "totalReturn": 0.012979890339011035,
-     "maxDrawdown": 0.022918231676370235,
+     "totalReturn": 0.012980777119910192,
+     "maxDrawdown": 0.022918231676370283,
      "trades": 7,
-     "curveVol": 0.0008523768413194847,
-     "perPeriodSharpe": 0.01424301688545658,
+     "curveVol": 0.0008523423707509851,
+     "perPeriodSharpe": 0.014244496248099774,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.7025
+     "luckPercentile": 0.7225
     }
    },
    "bestVariant": "breakout",
-   "deflatedSharpe": 0.7386028551709873
+   "deflatedSharpe": 0.7451558097921944
   },
   "DOGE-USD": {
    "symbol": "DOGE-USD",
    "assetClass": "crypto",
-   "buyHold": -0.523804849317758,
+   "buyHold": -0.475355852984916,
    "variants": {
     "trend": {
-     "totalReturn": 0.035974199274441565,
-     "maxDrawdown": 0.05637117914761329,
+     "totalReturn": 0.03598095186227557,
+     "maxDrawdown": 0.05637117915032853,
      "trades": 7,
-     "curveVol": 0.0019614552876815895,
-     "perPeriodSharpe": 0.01743580835289892,
+     "curveVol": 0.001963481600935551,
+     "perPeriodSharpe": 0.01742290002835283,
      "beatsHold": true,
-     "wfOos": 0.018544969123328592,
-     "wfGap": 0.012552173633572083,
-     "luckPercentile": 0.66
+     "wfOos": 0.01854647893963235,
+     "wfGap": 0.01809969662874611,
+     "luckPercentile": 0.6575
     },
     "trend+vt": {
-     "totalReturn": 0.014710805575237185,
-     "maxDrawdown": 0.018016735807525566,
+     "totalReturn": 0.014623775046098464,
+     "maxDrawdown": 0.018354937655857374,
      "trades": 7,
-     "curveVol": 0.0006755842947783376,
-     "perPeriodSharpe": 0.02007858175339276,
+     "curveVol": 0.0006790211594047511,
+     "perPeriodSharpe": 0.01986502693392644,
      "beatsHold": true,
-     "wfOos": 0.003971598938360188,
-     "wfGap": 0.009544230951727739,
-     "luckPercentile": 0.66
+     "wfOos": 0.0039722233387280426,
+     "wfGap": 0.011501007060225499,
+     "luckPercentile": 0.6575
     },
     "meanrev": {
-     "totalReturn": -0.0989062094817289,
-     "maxDrawdown": 0.10787668784402098,
+     "totalReturn": -0.09889602651906992,
+     "maxDrawdown": 0.1078663209722661,
      "trades": 8,
-     "curveVol": 0.0017899108868845166,
-     "perPeriodSharpe": -0.052236175648505065,
+     "curveVol": 0.0017918354312350048,
+     "perPeriodSharpe": -0.052172383719940145,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.0875
+     "luckPercentile": 0.065
     },
     "breakout": {
-     "totalReturn": -0.003890708067733839,
-     "maxDrawdown": 0.06626518751763515,
+     "totalReturn": -0.0038840117577816358,
+     "maxDrawdown": 0.06625940433859433,
      "trades": 6,
-     "curveVol": 0.002107157942153966,
-     "perPeriodSharpe": -0.000651803918150619,
+     "curveVol": 0.0021042015178937726,
+     "perPeriodSharpe": -0.0006527560893763567,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.575
+     "luckPercentile": 0.5975
     },
     "ensemble": {
-     "totalReturn": -0.020270042288632273,
-     "maxDrawdown": 0.020521153790783748,
+     "totalReturn": -0.02026659919659468,
+     "maxDrawdown": 0.020514254627996983,
      "trades": 1,
-     "curveVol": 0.0008234777087506529,
-     "perPeriodSharpe": -0.02229756072930339,
+     "curveVol": 0.0008171174483777713,
+     "perPeriodSharpe": -0.022473547373949743,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
      "luckPercentile": null
     },
     "ensemble+vt": {
-     "totalReturn": -0.008699713639753415,
-     "maxDrawdown": 0.00880877710581225,
+     "totalReturn": -0.0087003957147892,
+     "maxDrawdown": 0.00880798416687871,
      "trades": 1,
-     "curveVol": 0.00035221138486856026,
-     "perPeriodSharpe": -0.022479714532728172,
+     "curveVol": 0.0003495998198586613,
+     "perPeriodSharpe": -0.02265205325176304,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
@@ -748,191 +748,191 @@
     }
    },
    "bestVariant": "trend+vt",
-   "deflatedSharpe": 0.2997529713145068
+   "deflatedSharpe": 0.2979456166051681
   },
   "DOT-USD": {
    "symbol": "DOT-USD",
    "assetClass": "crypto",
-   "buyHold": -0.9285947490137396,
+   "buyHold": -0.9196330001491869,
    "variants": {
     "trend": {
-     "totalReturn": -0.16283491098765823,
-     "maxDrawdown": 0.19490897679217326,
+     "totalReturn": -0.16283142100491754,
+     "maxDrawdown": 0.19490562044587748,
      "trades": 12,
-     "curveVol": 0.002539457104103452,
-     "perPeriodSharpe": -0.06264173015508186,
+     "curveVol": 0.002537445177372555,
+     "perPeriodSharpe": -0.06269171842265076,
      "beatsHold": true,
-     "wfOos": 0.02098448079591797,
-     "wfGap": 0.033223075696272586,
-     "luckPercentile": 0.1075
+     "wfOos": 0.01651500148037449,
+     "wfGap": 0.03769255408998978,
+     "luckPercentile": 0.11
     },
     "trend+vt": {
-     "totalReturn": -0.046628258048256765,
-     "maxDrawdown": 0.05552312028505225,
+     "totalReturn": -0.04739703165840414,
+     "maxDrawdown": 0.05628472129372399,
      "trades": 12,
-     "curveVol": 0.0006469599157146864,
-     "perPeriodSharpe": -0.06707912205771732,
+     "curveVol": 0.0006671859004658143,
+     "perPeriodSharpe": -0.06612978960834175,
      "beatsHold": true,
-     "wfOos": 0.005136542957454804,
-     "wfGap": 0.007837563466076447,
-     "luckPercentile": 0.1075
+     "wfOos": 0.004166733575078518,
+     "wfGap": 0.00880737258819092,
+     "luckPercentile": 0.11
     },
     "meanrev": {
-     "totalReturn": -0.02201752207327967,
-     "maxDrawdown": 0.04003350675154761,
+     "totalReturn": -0.022016726979276258,
+     "maxDrawdown": 0.04003350675154834,
      "trades": 4,
-     "curveVol": 0.0013436229301625902,
-     "perPeriodSharpe": -0.014456313176603546,
+     "curveVol": 0.001343611961661195,
+     "perPeriodSharpe": -0.014455889800597043,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.585
+     "luckPercentile": 0.5725
     },
     "breakout": {
-     "totalReturn": -0.07838940510374959,
-     "maxDrawdown": 0.09464445485107258,
-     "trades": 4,
-     "curveVol": 0.001503988650662611,
-     "perPeriodSharpe": -0.04881510892161427,
+     "totalReturn": -0.05936896563528116,
+     "maxDrawdown": 0.07595949133258913,
+     "trades": 3,
+     "curveVol": 0.0014671990842951854,
+     "perPeriodSharpe": -0.037362000513249394,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.0625
+     "luckPercentile": 0.09
     },
     "ensemble": {
-     "totalReturn": -0.020220137375727032,
-     "maxDrawdown": 0.020282459014260505,
-     "trades": 1,
-     "curveVol": 0.0003338025646685643,
-     "perPeriodSharpe": -0.05571884850001061,
+     "totalReturn": 0,
+     "maxDrawdown": 0,
+     "trades": 0,
+     "curveVol": 0,
+     "perPeriodSharpe": 0,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
      "luckPercentile": null
     },
     "ensemble+vt": {
-     "totalReturn": -0.005752097922953947,
-     "maxDrawdown": 0.0057700894063622355,
-     "trades": 1,
-     "curveVol": 0.00009451156474952798,
-     "perPeriodSharpe": -0.05569417109748835,
+     "totalReturn": 0,
+     "maxDrawdown": 0,
+     "trades": 0,
+     "curveVol": 0,
+     "perPeriodSharpe": 0,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
      "luckPercentile": null
     }
    },
-   "bestVariant": "meanrev",
-   "deflatedSharpe": 0.08732440407287034
+   "bestVariant": "ensemble",
+   "deflatedSharpe": null
   },
   "EEM": {
    "symbol": "EEM",
    "assetClass": "etf",
-   "buyHold": 0.48878695208970435,
+   "buyHold": 0.5035677879714575,
    "variants": {
     "trend": {
      "totalReturn": -0.22956475736416893,
      "maxDrawdown": 0.24918581522767924,
      "trades": 20,
-     "curveVol": 0.004060057477156693,
-     "perPeriodSharpe": -0.08348636242404939,
+     "curveVol": 0.004057372303854001,
+     "perPeriodSharpe": -0.08343052121590153,
      "beatsHold": false,
      "wfOos": 0.006754364142136093,
      "wfGap": 0.020289957733787445,
-     "luckPercentile": 0.0225
+     "luckPercentile": 0.0175
     },
     "trend+vt": {
      "totalReturn": -0.19337015004781122,
      "maxDrawdown": 0.21111343344811337,
      "trades": 20,
-     "curveVol": 0.003635511534486987,
-     "perPeriodSharpe": -0.07687713681789506,
+     "curveVol": 0.003633104576655534,
+     "perPeriodSharpe": -0.0768257705088533,
      "beatsHold": false,
      "wfOos": 0.008641734721189342,
      "wfGap": 0.016052991659433247,
-     "luckPercentile": 0.0225
+     "luckPercentile": 0.0175
     },
     "meanrev": {
      "totalReturn": 0.13958296957248062,
      "maxDrawdown": 0.09750150046227432,
      "trades": 22,
-     "curveVol": 0.004738984292858072,
-     "perPeriodSharpe": 0.039074624651506525,
+     "curveVol": 0.004735832939924689,
+     "perPeriodSharpe": 0.039048630463577226,
      "beatsHold": false,
      "wfOos": -0.04024534477274059,
      "wfGap": 0.0824890198492082,
-     "luckPercentile": 0.945
+     "luckPercentile": 0.935
     },
     "breakout": {
      "totalReturn": -0.005836240999023579,
      "maxDrawdown": 0.12059237484342923,
      "trades": 21,
-     "curveVol": 0.005156838544103724,
-     "perPeriodSharpe": 0.0010644626560509837,
+     "curveVol": 0.0051534040897055515,
+     "perPeriodSharpe": 0.0010637556084201662,
      "beatsHold": false,
      "wfOos": 0.0009106528395183278,
      "wfGap": 0.04438041033542739,
-     "luckPercentile": 0.2325
+     "luckPercentile": 0.225
     },
     "ensemble": {
      "totalReturn": 0.04031131901348828,
      "maxDrawdown": 0.10500079436508618,
      "trades": 18,
-     "curveVol": 0.0047549320286344714,
-     "perPeriodSharpe": 0.013438683463921257,
+     "curveVol": 0.004751765811731416,
+     "perPeriodSharpe": 0.013429755487598791,
      "beatsHold": false,
      "wfOos": 0.01772004265084437,
      "wfGap": 0.03731120500315699,
-     "luckPercentile": 0.265
+     "luckPercentile": 0.25
     },
     "ensemble+vt": {
      "totalReturn": 0.1052392492715255,
      "maxDrawdown": 0.08989169741308903,
      "trades": 18,
-     "curveVol": 0.004004276045144465,
-     "perPeriodSharpe": 0.03526971809697847,
+     "curveVol": 0.004001612508463944,
+     "perPeriodSharpe": 0.035246261741029246,
      "beatsHold": false,
      "wfOos": 0.022418169089103657,
      "wfGap": 0.0326130785648977,
-     "luckPercentile": 0.265
+     "luckPercentile": 0.25
     }
    },
    "bestVariant": "meanrev",
-   "deflatedSharpe": 0.18519377936785247
+   "deflatedSharpe": 0.18519417974557661
   },
   "EFA": {
    "symbol": "EFA",
    "assetClass": "etf",
-   "buyHold": 0.38502454991816704,
+   "buyHold": 0.38843426077468646,
    "variants": {
     "trend": {
      "totalReturn": -0.15807169235849305,
      "maxDrawdown": 0.1948189735651814,
      "trades": 20,
-     "curveVol": 0.004264247756368667,
-     "perPeriodSharpe": -0.05158876452437739,
+     "curveVol": 0.004261415315022433,
+     "perPeriodSharpe": -0.05155440642798807,
      "beatsHold": false,
      "wfOos": -0.010271065504835142,
      "wfGap": 0.00952849860698618,
-     "luckPercentile": 0.145
+     "luckPercentile": 0.155
     },
     "trend+vt": {
      "totalReturn": -0.1548427213995276,
      "maxDrawdown": 0.17746596702195813,
      "trades": 20,
-     "curveVol": 0.003917720809742552,
-     "perPeriodSharpe": -0.05521308484611478,
+     "curveVol": 0.003915119550967749,
+     "perPeriodSharpe": -0.05517629873425919,
      "beatsHold": false,
      "wfOos": -0.00792504068076555,
      "wfGap": 0.008535951295823685,
-     "luckPercentile": 0.145
+     "luckPercentile": 0.155
     },
     "meanrev": {
-     "totalReturn": 0.22145093464220889,
+     "totalReturn": 0.22348371054038751,
      "maxDrawdown": 0.06993874244308541,
      "trades": 12,
-     "curveVol": 0.004147620839080047,
-     "perPeriodSharpe": 0.06628713542612001,
+     "curveVol": 0.004144849719669641,
+     "perPeriodSharpe": 0.066776861644236,
      "beatsHold": false,
      "wfOos": 0.02448312072859656,
      "wfGap": 0.029470618834608626,
@@ -942,180 +942,180 @@
      "totalReturn": -0.16973026602970387,
      "maxDrawdown": 0.2610009983983752,
      "trades": 20,
-     "curveVol": 0.004654349091514515,
-     "perPeriodSharpe": -0.05087559230849857,
+     "curveVol": 0.004651257306862165,
+     "perPeriodSharpe": -0.050841711658045616,
      "beatsHold": false,
      "wfOos": -0.004700113053120153,
      "wfGap": 0.019795293216232912,
-     "luckPercentile": 0.1125
+     "luckPercentile": 0.13
     },
     "ensemble": {
      "totalReturn": -0.13371946881149865,
      "maxDrawdown": 0.19107961809237797,
      "trades": 18,
-     "curveVol": 0.004044381393291237,
-     "perPeriodSharpe": -0.045231728477387226,
+     "curveVol": 0.0040416933375743026,
+     "perPeriodSharpe": -0.04520162268719095,
      "beatsHold": false,
      "wfOos": -0.021278778663502473,
      "wfGap": -0.015133777465499598,
-     "luckPercentile": 0.235
+     "luckPercentile": 0.22
     },
     "ensemble+vt": {
      "totalReturn": -0.14621652447689426,
      "maxDrawdown": 0.199541795532656,
      "trades": 18,
-     "curveVol": 0.0037391045224324875,
-     "perPeriodSharpe": -0.05441560096399377,
+     "curveVol": 0.003736621642458135,
+     "perPeriodSharpe": -0.054379349346725586,
      "beatsHold": false,
      "wfOos": -0.021278778663502473,
      "wfGap": -0.015133777465499598,
-     "luckPercentile": 0.235
+     "luckPercentile": 0.22
     }
    },
    "bestVariant": "meanrev",
-   "deflatedSharpe": 0.5422312148003653
+   "deflatedSharpe": 0.5451712618880402
   },
   "ETH-USD": {
    "symbol": "ETH-USD",
    "assetClass": "crypto",
-   "buyHold": -0.39285122157557095,
+   "buyHold": -0.3210255119016573,
    "variants": {
     "trend": {
-     "totalReturn": 0.007280724192165966,
-     "maxDrawdown": 0.11336669479975178,
+     "totalReturn": 0.007280723562372415,
+     "maxDrawdown": 0.11336670385999761,
      "trades": 22,
-     "curveVol": 0.003610614080211928,
-     "perPeriodSharpe": 0.0036347030205945512,
+     "curveVol": 0.0036106142956215336,
+     "perPeriodSharpe": 0.003634702861317273,
      "beatsHold": true,
-     "wfOos": 0.044464528758039856,
-     "wfGap": -0.02641122003391405,
-     "luckPercentile": 0.3125
+     "wfOos": 0.044900156543619146,
+     "wfGap": -0.02656792711527095,
+     "luckPercentile": 0.325
     },
     "trend+vt": {
-     "totalReturn": -0.009610968223977445,
-     "maxDrawdown": 0.035150223713796884,
+     "totalReturn": -0.009610968470501802,
+     "maxDrawdown": 0.035150225109538365,
      "trades": 22,
-     "curveVol": 0.000944904956634042,
-     "perPeriodSharpe": -0.008861769521032514,
+     "curveVol": 0.0009449050194203156,
+     "perPeriodSharpe": -0.008861769109989388,
      "beatsHold": true,
-     "wfOos": 0.015482293655349783,
-     "wfGap": -0.010582498370842519,
-     "luckPercentile": 0.3125
+     "wfOos": 0.015654710395013482,
+     "wfGap": -0.010651742870456421,
+     "luckPercentile": 0.325
     },
     "meanrev": {
-     "totalReturn": -0.15746250716093413,
-     "maxDrawdown": 0.17787909809086924,
+     "totalReturn": -0.15738489312544313,
+     "maxDrawdown": 0.2021358203893788,
      "trades": 20,
-     "curveVol": 0.003417253466681153,
-     "perPeriodSharpe": -0.04407160069850215,
+     "curveVol": 0.0034995613969415807,
+     "perPeriodSharpe": -0.04292998959411773,
      "beatsHold": true,
-     "wfOos": -0.008649543392232228,
-     "wfGap": 0.011238929820104104,
+     "wfOos": -0.015054280150582558,
+     "wfGap": 0.023815450944574823,
      "luckPercentile": 0.1775
     },
     "breakout": {
-     "totalReturn": 0.18159981103189593,
-     "maxDrawdown": 0.06875908773088038,
+     "totalReturn": 0.18160452049208198,
+     "maxDrawdown": 0.06872900414780482,
      "trades": 18,
-     "curveVol": 0.003405793387985155,
-     "perPeriodSharpe": 0.04644391023139184,
+     "curveVol": 0.003404872823206592,
+     "perPeriodSharpe": 0.046456641343822,
      "beatsHold": true,
-     "wfOos": 0.00444639883648205,
-     "wfGap": 0.08198221531119446,
-     "luckPercentile": 0.9525
+     "wfOos": 0.004446572085988161,
+     "wfGap": 0.08198155982851008,
+     "luckPercentile": 0.9675
     },
     "ensemble": {
-     "totalReturn": 0.07717787459733105,
-     "maxDrawdown": 0.055335155721553175,
+     "totalReturn": 0.07718255212372149,
+     "maxDrawdown": 0.055335155721560864,
      "trades": 8,
-     "curveVol": 0.001959704340611485,
-     "perPeriodSharpe": 0.035622749840860016,
+     "curveVol": 0.0019584649399824127,
+     "perPeriodSharpe": 0.03564611393089417,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.8625
+     "luckPercentile": 0.885
     },
     "ensemble+vt": {
-     "totalReturn": 0.025272485645759346,
-     "maxDrawdown": 0.01198635945222805,
+     "totalReturn": 0.025305138021535,
+     "maxDrawdown": 0.011986359452229652,
      "trades": 8,
-     "curveVol": 0.0005769962564544897,
-     "perPeriodSharpe": 0.03979124639352431,
+     "curveVol": 0.0005763920473432244,
+     "perPeriodSharpe": 0.039882825098955806,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.8625
+     "luckPercentile": 0.885
     }
    },
    "bestVariant": "breakout",
-   "deflatedSharpe": 0.5106945622865934
+   "deflatedSharpe": 0.5169355533848614
   },
   "GLD": {
    "symbol": "GLD",
    "assetClass": "etf",
-   "buyHold": 0.8770630208617027,
+   "buyHold": 0.9211830709733644,
    "variants": {
     "trend": {
-     "totalReturn": 0.5898367301680909,
+     "totalReturn": 0.5711612758495712,
      "maxDrawdown": 0.09972456808403345,
      "trades": 36,
-     "curveVol": 0.00675284499837247,
-     "perPeriodSharpe": 0.0948212784746857,
+     "curveVol": 0.006764840525102974,
+     "perPeriodSharpe": 0.09221957293110686,
      "beatsHold": false,
      "wfOos": 0.033993824790902766,
      "wfGap": 0.008925587256937845,
-     "luckPercentile": 0.9775
+     "luckPercentile": 0.9725
     },
     "trend+vt": {
-     "totalReturn": 0.46075391455791603,
+     "totalReturn": 0.4518880154256797,
      "maxDrawdown": 0.09321888177017743,
      "trades": 36,
-     "curveVol": 0.005240697071800986,
-     "perPeriodSharpe": 0.09892628282711134,
+     "curveVol": 0.005243195443324389,
+     "perPeriodSharpe": 0.09720880980061367,
      "beatsHold": false,
      "wfOos": 0.03713324958802405,
      "wfGap": 0.009364829789259982,
-     "luckPercentile": 0.9775
+     "luckPercentile": 0.9725
     },
     "meanrev": {
      "totalReturn": -0.16946725092598758,
      "maxDrawdown": 0.20269926996280893,
      "trades": 20,
-     "curveVol": 0.004161406167023902,
-     "perPeriodSharpe": -0.05733106532819686,
+     "curveVol": 0.004158643767851759,
+     "perPeriodSharpe": -0.05729285900441598,
      "beatsHold": false,
      "wfOos": -0.0019308080956542129,
      "wfGap": -0.00004168422761099966,
-     "luckPercentile": 0.2425
+     "luckPercentile": 0.225
     },
     "breakout": {
-     "totalReturn": 0.45658922888926523,
+     "totalReturn": 0.4394790029844371,
      "maxDrawdown": 0.06219653773272437,
      "trades": 28,
-     "curveVol": 0.0055380759935690655,
-     "perPeriodSharpe": 0.09321371838605548,
+     "curveVol": 0.005554120387041644,
+     "perPeriodSharpe": 0.09001010798016741,
      "beatsHold": false,
      "wfOos": -0.0014958011476697841,
      "wfGap": 0.07872297384761806,
-     "luckPercentile": 0.99
+     "luckPercentile": 0.9875
     },
     "ensemble": {
-     "totalReturn": 0.3734690911765375,
+     "totalReturn": 0.35733525882542927,
      "maxDrawdown": 0.047809990551016715,
      "trades": 11,
-     "curveVol": 0.003692502824628588,
-     "perPeriodSharpe": 0.11629612883141628,
+     "curveVol": 0.003719194727259228,
+     "perPeriodSharpe": 0.11111048517391155,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
      "luckPercentile": 1
     },
     "ensemble+vt": {
-     "totalReturn": 0.3255449484824784,
+     "totalReturn": 0.31749968658629646,
      "maxDrawdown": 0.03109315337241636,
      "trades": 11,
-     "curveVol": 0.002947621822357346,
-     "perPeriodSharpe": 0.1288006795622681,
+     "curveVol": 0.0029558862669832697,
+     "perPeriodSharpe": 0.12554013426766478,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
@@ -1123,30 +1123,30 @@
     }
    },
    "bestVariant": "ensemble+vt",
-   "deflatedSharpe": 0.8883996740706931
+   "deflatedSharpe": 0.8791108177573478
   },
   "GOOGL": {
    "symbol": "GOOGL",
    "assetClass": "stock",
-   "buyHold": 1.1348188161152377,
+   "buyHold": 1.119738915147423,
    "variants": {
     "trend": {
-     "totalReturn": 0.12557489498951613,
+     "totalReturn": 0.12775781345809878,
      "maxDrawdown": 0.12170460922931876,
      "trades": 35,
-     "curveVol": 0.005945384944713266,
-     "perPeriodSharpe": 0.029461831856395896,
+     "curveVol": 0.0059418448385261625,
+     "perPeriodSharpe": 0.029874288706494282,
      "beatsHold": false,
      "wfOos": 0.05212234304494309,
      "wfGap": 0.016468712285882064,
      "luckPercentile": 0.825
     },
     "trend+vt": {
-     "totalReturn": 0.06806989855146339,
+     "totalReturn": 0.06869156250338504,
      "maxDrawdown": 0.08584710458680982,
      "trades": 35,
-     "curveVol": 0.003447846289432997,
-     "perPeriodSharpe": 0.02715294214410444,
+     "curveVol": 0.0034456070271064805,
+     "perPeriodSharpe": 0.027359100798355185,
      "beatsHold": false,
      "wfOos": 0.0313762269395268,
      "wfGap": 0.01201795010368334,
@@ -1156,544 +1156,544 @@
      "totalReturn": -0.10961336718515535,
      "maxDrawdown": 0.1145093065937905,
      "trades": 20,
-     "curveVol": 0.0041058635205748276,
-     "perPeriodSharpe": -0.035607572776729136,
+     "curveVol": 0.004103132476054959,
+     "perPeriodSharpe": -0.03558389116101199,
      "beatsHold": false,
      "wfOos": -0.01582856492693796,
      "wfGap": 0.018923541042393965,
-     "luckPercentile": 0.2025
+     "luckPercentile": 0.205
     },
     "breakout": {
      "totalReturn": 0.10227431335732917,
      "maxDrawdown": 0.08534869115822838,
      "trades": 27,
-     "curveVol": 0.00543320215044742,
-     "perPeriodSharpe": 0.026567677052133927,
+     "curveVol": 0.0054295861853473374,
+     "perPeriodSharpe": 0.026550017557212643,
      "beatsHold": false,
      "wfOos": 0.021334741069928498,
      "wfGap": 0.03198257148806502,
-     "luckPercentile": 0.84
+     "luckPercentile": 0.835
     },
     "ensemble": {
      "totalReturn": 0.09276657635926999,
      "maxDrawdown": 0.0637734224506223,
      "trades": 13,
-     "curveVol": 0.004060067877792922,
-     "perPeriodSharpe": 0.031112063798266112,
+     "curveVol": 0.004057366484345134,
+     "perPeriodSharpe": 0.03109137823045473,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.545
+     "luckPercentile": 0.5425
     },
     "ensemble+vt": {
      "totalReturn": 0.0493213346670045,
      "maxDrawdown": 0.057693870351308824,
      "trades": 13,
-     "curveVol": 0.0025288087360950473,
-     "perPeriodSharpe": 0.0266088212464026,
+     "curveVol": 0.0025271257388715467,
+     "perPeriodSharpe": 0.026591134364262962,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.545
+     "luckPercentile": 0.5425
     }
    },
    "bestVariant": "ensemble",
-   "deflatedSharpe": 0.4682049519842839
+   "deflatedSharpe": 0.46737998248730794
   },
   "IWM": {
    "symbol": "IWM",
    "assetClass": "etf",
-   "buyHold": 0.44500240397457125,
+   "buyHold": 0.45541962711683315,
    "variants": {
     "trend": {
      "totalReturn": -0.04934267355242916,
      "maxDrawdown": 0.13837609521226132,
      "trades": 20,
-     "curveVol": 0.004251975282507186,
-     "perPeriodSharpe": -0.013727819161941442,
+     "curveVol": 0.004249143996955704,
+     "perPeriodSharpe": -0.013718699026855847,
      "beatsHold": false,
      "wfOos": -0.0108562468111226,
      "wfGap": 0.02168590152601571,
-     "luckPercentile": 0.2
+     "luckPercentile": 0.18
     },
     "trend+vt": {
      "totalReturn": -0.00952786021778207,
      "maxDrawdown": 0.10547798788077399,
      "trades": 20,
-     "curveVol": 0.0031747721466120035,
-     "perPeriodSharpe": -0.0024349050093465095,
+     "curveVol": 0.003172657758536702,
+     "perPeriodSharpe": -0.00243328766553615,
      "beatsHold": false,
      "wfOos": -0.008973055876905223,
      "wfGap": 0.016880746775970068,
-     "luckPercentile": 0.2
+     "luckPercentile": 0.18
     },
     "meanrev": {
      "totalReturn": -0.09018330944549346,
      "maxDrawdown": 0.1615754049014187,
      "trades": 16,
-     "curveVol": 0.005203890810132113,
-     "perPeriodSharpe": -0.02158098009732502,
+     "curveVol": 0.005200426627547668,
+     "perPeriodSharpe": -0.021566638699904883,
      "beatsHold": false,
      "wfOos": 0.005840231251889261,
      "wfGap": 0.03073496559388844,
-     "luckPercentile": 0.315
+     "luckPercentile": 0.3425
     },
     "breakout": {
      "totalReturn": -0.02797355496341347,
      "maxDrawdown": 0.12065731126858907,
      "trades": 19,
-     "curveVol": 0.0048365853749123295,
-     "perPeriodSharpe": -0.005397517303196796,
+     "curveVol": 0.004833364299223545,
+     "perPeriodSharpe": -0.005393932011749504,
      "beatsHold": false,
      "wfOos": -0.011894330995576019,
      "wfGap": 0.01288134611687767,
-     "luckPercentile": 0.3375
+     "luckPercentile": 0.335
     },
     "ensemble": {
      "totalReturn": 0.016245160575450557,
      "maxDrawdown": 0.10211268965161083,
      "trades": 14,
-     "curveVol": 0.004237753399930057,
-     "perPeriodSharpe": 0.007175620640642223,
+     "curveVol": 0.00423493119820671,
+     "perPeriodSharpe": 0.007170854140422819,
      "beatsHold": false,
      "wfOos": -0.011203853553628185,
      "wfGap": 0.03793987620903472,
-     "luckPercentile": 0.4025
+     "luckPercentile": 0.4375
     },
     "ensemble+vt": {
      "totalReturn": 0.028497402417565487,
      "maxDrawdown": 0.08136457919485782,
      "trades": 14,
-     "curveVol": 0.0033687379279091975,
-     "perPeriodSharpe": 0.012785444339582666,
+     "curveVol": 0.0033664947123440035,
+     "perPeriodSharpe": 0.012776950487762867,
      "beatsHold": false,
      "wfOos": -0.009264451195614365,
      "wfGap": 0.02854795085295958,
-     "luckPercentile": 0.4025
+     "luckPercentile": 0.4375
     }
    },
    "bestVariant": "ensemble+vt",
-   "deflatedSharpe": 0.4582065908630885
+   "deflatedSharpe": 0.45820652454713184
   },
   "JPM": {
    "symbol": "JPM",
    "assetClass": "stock",
-   "buyHold": 0.9580766813324952,
+   "buyHold": 0.96536769327467,
    "variants": {
     "trend": {
      "totalReturn": 0.01794336195083268,
      "maxDrawdown": 0.12255699062884194,
      "trades": 26,
-     "curveVol": 0.005183968726829419,
-     "perPeriodSharpe": 0.007156130544513067,
+     "curveVol": 0.005180516376450159,
+     "perPeriodSharpe": 0.007151376992175871,
      "beatsHold": false,
      "wfOos": 0.010659104785455481,
      "wfGap": 0.03576093294752933,
-     "luckPercentile": 0.37
+     "luckPercentile": 0.38
     },
     "trend+vt": {
      "totalReturn": 0.03060093296269706,
      "maxDrawdown": 0.08126176475271993,
      "trades": 26,
-     "curveVol": 0.0037653985118280293,
-     "perPeriodSharpe": 0.012540361732188905,
+     "curveVol": 0.003762891147611713,
+     "perPeriodSharpe": 0.012532030749756154,
      "beatsHold": false,
      "wfOos": 0.004923254313142278,
      "wfGap": 0.027934129880393316,
-     "luckPercentile": 0.37
+     "luckPercentile": 0.38
     },
     "meanrev": {
      "totalReturn": -0.05761048174272132,
      "maxDrawdown": 0.11004151877649836,
      "trades": 20,
-     "curveVol": 0.00463659795296171,
-     "perPeriodSharpe": -0.014728615635125121,
+     "curveVol": 0.004633510644508202,
+     "perPeriodSharpe": -0.014718830337561729,
      "beatsHold": false,
      "wfOos": -0.021384878676339463,
      "wfGap": 0.03854885889019396,
-     "luckPercentile": 0.4825
+     "luckPercentile": 0.4725
     },
     "breakout": {
-     "totalReturn": -0.1784177935153619,
+     "totalReturn": -0.1796856735912299,
      "maxDrawdown": 0.25397374833343256,
      "trades": 20,
-     "curveVol": 0.004563329457319002,
-     "perPeriodSharpe": -0.055048564604455834,
+     "curveVol": 0.00456124592962585,
+     "perPeriodSharpe": -0.05544967465293829,
      "beatsHold": false,
      "wfOos": 0.016396619621609727,
      "wfGap": 0.021470383747748418,
-     "luckPercentile": 0.06
+     "luckPercentile": 0.055
     },
     "ensemble": {
-     "totalReturn": -0.12333603523537551,
+     "totalReturn": -0.12468891844704144,
      "maxDrawdown": 0.168513975867992,
      "trades": 14,
-     "curveVol": 0.0037832503112642446,
-     "perPeriodSharpe": -0.04442821237515598,
+     "curveVol": 0.0037819222161761994,
+     "perPeriodSharpe": -0.04492647894697625,
      "beatsHold": false,
      "wfOos": -0.010237461492529187,
      "wfGap": -0.012590248251370895,
-     "luckPercentile": 0.1125
+     "luckPercentile": 0.1325
     },
     "ensemble+vt": {
-     "totalReturn": -0.08585604539926028,
+     "totalReturn": -0.0865900739154627,
      "maxDrawdown": 0.1190919866723796,
      "trades": 14,
-     "curveVol": 0.002992774492645806,
-     "perPeriodSharpe": -0.03843605369862622,
+     "curveVol": 0.002991179836632827,
+     "perPeriodSharpe": -0.03876208830018716,
      "beatsHold": false,
      "wfOos": -0.00538431304898529,
      "wfGap": -0.016294782396273688,
-     "luckPercentile": 0.1125
+     "luckPercentile": 0.1325
     }
    },
    "bestVariant": "trend+vt",
-   "deflatedSharpe": 0.25528299595762455
+   "deflatedSharpe": 0.25269807267204386
   },
   "LINK-USD": {
    "symbol": "LINK-USD",
    "assetClass": "crypto",
-   "buyHold": -0.5561190199792265,
+   "buyHold": -0.48817990923254084,
    "variants": {
     "trend": {
-     "totalReturn": 0.022759190496540516,
-     "maxDrawdown": 0.058006539465026284,
+     "totalReturn": 0.023208806744575705,
+     "maxDrawdown": 0.04935237559631475,
      "trades": 11,
-     "curveVol": 0.0024800062781319926,
-     "perPeriodSharpe": 0.009523243810753881,
+     "curveVol": 0.0024204079722063595,
+     "perPeriodSharpe": 0.009863288524242831,
      "beatsHold": true,
-     "wfOos": 0.040183943737263084,
-     "wfGap": -0.0104597710226908,
-     "luckPercentile": 0.6575
+     "wfOos": 0.040199937428228694,
+     "wfGap": -0.005025263343645392,
+     "luckPercentile": 0.6425
     },
     "trend+vt": {
-     "totalReturn": 0.014295235640609638,
-     "maxDrawdown": 0.015919546723392675,
+     "totalReturn": 0.011307542829532613,
+     "maxDrawdown": 0.017490520020067905,
      "trades": 11,
-     "curveVol": 0.0006793604731320582,
-     "perPeriodSharpe": 0.01941971594682534,
+     "curveVol": 0.0006839266477754918,
+     "perPeriodSharpe": 0.015355583243797197,
      "beatsHold": true,
-     "wfOos": 0.014181952240584383,
-     "wfGap": -0.005606956946065944,
-     "luckPercentile": 0.6575
+     "wfOos": 0.014339911373228764,
+     "wfGap": -0.004376352184855881,
+     "luckPercentile": 0.6425
     },
     "meanrev": {
-     "totalReturn": 0.01669955999629691,
-     "maxDrawdown": 0.06161252603498088,
+     "totalReturn": 0.016704773342159918,
+     "maxDrawdown": 0.061604761561331094,
      "trades": 5,
-     "curveVol": 0.0015142698844442875,
-     "perPeriodSharpe": 0.010747624714612098,
+     "curveVol": 0.0015025321158548626,
+     "perPeriodSharpe": 0.010822794604603676,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.41
+     "luckPercentile": 0.3875
     },
     "breakout": {
-     "totalReturn": -0.0038725498228672217,
-     "maxDrawdown": 0.04003770026065704,
+     "totalReturn": -0.0038671415786087904,
+     "maxDrawdown": 0.04003442200418631,
      "trades": 6,
-     "curveVol": 0.0017100042130419272,
-     "perPeriodSharpe": -0.001226137978650858,
+     "curveVol": 0.0017107970964236993,
+     "perPeriodSharpe": -0.00122191151956884,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.3625
+     "luckPercentile": 0.36
     },
     "ensemble": {
-     "totalReturn": -0.001972618137652149,
-     "maxDrawdown": 0.04003770026065704,
+     "totalReturn": -0.001968111788191007,
+     "maxDrawdown": 0.04003442200418631,
      "trades": 3,
-     "curveVol": 0.0010969484953357509,
-     "perPeriodSharpe": -0.0010985438566959522,
+     "curveVol": 0.0010979786757277794,
+     "perPeriodSharpe": -0.001092770945558367,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.355
+     "luckPercentile": 0.3825
     },
     "ensemble+vt": {
-     "totalReturn": -0.001962054161590121,
-     "maxDrawdown": 0.013740692499747456,
+     "totalReturn": -0.0019933750577827425,
+     "maxDrawdown": 0.013771979521347748,
      "trades": 3,
-     "curveVol": 0.00036800144389573036,
-     "perPeriodSharpe": -0.004690211169199023,
+     "curveVol": 0.00036913133763778375,
+     "perPeriodSharpe": -0.0047523758543057005,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.355
+     "luckPercentile": 0.3825
     }
    },
    "bestVariant": "trend+vt",
-   "deflatedSharpe": 0.5980871512172332
+   "deflatedSharpe": 0.5626667888961199
   },
   "LTC-USD": {
    "symbol": "LTC-USD",
    "assetClass": "crypto",
-   "buyHold": -0.547110650427572,
+   "buyHold": -0.5058086717136958,
    "variants": {
     "trend": {
-     "totalReturn": 0.033893767300465116,
-     "maxDrawdown": 0.10363824777327058,
+     "totalReturn": 0.03409080385200136,
+     "maxDrawdown": 0.10363824781016726,
      "trades": 37,
-     "curveVol": 0.003938360847346602,
-     "perPeriodSharpe": 0.00968913444398439,
+     "curveVol": 0.003937839417430284,
+     "perPeriodSharpe": 0.009734083563238832,
      "beatsHold": true,
-     "wfOos": 0.017254226600731393,
-     "wfGap": 0.051541664678908305,
-     "luckPercentile": 0.7025
+     "wfOos": 0.01404425770863954,
+     "wfGap": 0.04973737727510058,
+     "luckPercentile": 0.73
     },
     "trend+vt": {
-     "totalReturn": 0.0227903042187092,
-     "maxDrawdown": 0.03268362488393017,
+     "totalReturn": 0.02285741825195231,
+     "maxDrawdown": 0.03268362489241223,
      "trades": 37,
-     "curveVol": 0.0012444635404640794,
-     "perPeriodSharpe": 0.0171578577089256,
+     "curveVol": 0.0012451826034519363,
+     "perPeriodSharpe": 0.017196793417350666,
      "beatsHold": true,
-     "wfOos": 0.006981692561323749,
-     "wfGap": 0.014512464312336826,
-     "luckPercentile": 0.7025
+     "wfOos": 0.005889040028818543,
+     "wfGap": 0.014354090094411992,
+     "luckPercentile": 0.73
     },
     "meanrev": {
-     "totalReturn": -0.06497981414144682,
-     "maxDrawdown": 0.09141276339685153,
+     "totalReturn": -0.06496832826063637,
+     "maxDrawdown": 0.09140139282617622,
      "trades": 12,
-     "curveVol": 0.002715433079892796,
-     "perPeriodSharpe": -0.021234852035999962,
+     "curveVol": 0.0026964784139350364,
+     "perPeriodSharpe": -0.021398790791283193,
      "beatsHold": true,
      "wfOos": 0,
-     "wfGap": -0.030585100099170204,
-     "luckPercentile": 0.2
+     "wfGap": -0.030585193768884245,
+     "luckPercentile": 0.215
     },
     "breakout": {
-     "totalReturn": 0.03175648637233697,
-     "maxDrawdown": 0.10770003047549637,
+     "totalReturn": 0.031766613942674216,
+     "maxDrawdown": 0.10777241724425707,
      "trades": 13,
-     "curveVol": 0.003087387662506997,
-     "perPeriodSharpe": 0.010780192024405335,
+     "curveVol": 0.0030865609709273753,
+     "perPeriodSharpe": 0.010785150342681418,
      "beatsHold": true,
-     "wfOos": -0.0137362021227862,
-     "wfGap": 0.05725728882411313,
+     "wfOos": -0.013736215510277539,
+     "wfGap": 0.05725713983939068,
      "luckPercentile": 0.5325
     },
     "ensemble": {
-     "totalReturn": -0.061303865168570004,
-     "maxDrawdown": 0.07324777179106844,
+     "totalReturn": -0.0613038651798441,
+     "maxDrawdown": 0.07324777237200165,
      "trades": 6,
-     "curveVol": 0.0014932948177342434,
-     "perPeriodSharpe": -0.03794289776872593,
+     "curveVol": 0.0014932948322592021,
+     "perPeriodSharpe": -0.03794289739251558,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.035
+     "luckPercentile": 0.02
     },
     "ensemble+vt": {
-     "totalReturn": -0.019979111664514826,
-     "maxDrawdown": 0.022622760718990782,
+     "totalReturn": -0.019979111667389637,
+     "maxDrawdown": 0.022622760871817662,
      "trades": 6,
-     "curveVol": 0.0004069637438006929,
-     "perPeriodSharpe": -0.0450840755460916,
+     "curveVol": 0.00040696374711223063,
+     "perPeriodSharpe": -0.04508407518250948,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.035
+     "luckPercentile": 0.02
     }
    },
    "bestVariant": "trend+vt",
-   "deflatedSharpe": 0.27168859701830733
+   "deflatedSharpe": 0.2717159340619344
   },
   "META": {
    "symbol": "META",
    "assetClass": "stock",
-   "buyHold": 1.0309272011805217,
+   "buyHold": 1.0018753074274471,
    "variants": {
     "trend": {
      "totalReturn": 0.00035510496348489795,
      "maxDrawdown": 0.08780115824806366,
      "trades": 21,
-     "curveVol": 0.004476068348845847,
-     "perPeriodSharpe": 0.002328987315179536,
+     "curveVol": 0.004473087300167532,
+     "perPeriodSharpe": 0.0023274403261592676,
      "beatsHold": false,
      "wfOos": -0.013727683128824664,
      "wfGap": 0.04271762253353395,
-     "luckPercentile": 0.5425
+     "luckPercentile": 0.5275
     },
     "trend+vt": {
      "totalReturn": -0.003253280683215287,
      "maxDrawdown": 0.056061282598098026,
      "trades": 21,
-     "curveVol": 0.002593302477199906,
-     "perPeriodSharpe": -0.0003845309155190814,
+     "curveVol": 0.002591575336086438,
+     "perPeriodSharpe": -0.00038427549894534706,
      "beatsHold": false,
      "wfOos": 0.0019326321768103893,
      "wfGap": 0.019651735066309406,
-     "luckPercentile": 0.5425
+     "luckPercentile": 0.5275
     },
     "meanrev": {
      "totalReturn": -0.10847080230069073,
      "maxDrawdown": 0.1449202676233352,
      "trades": 20,
-     "curveVol": 0.004428148094283847,
-     "perPeriodSharpe": -0.03229967748988589,
+     "curveVol": 0.0044252020180653075,
+     "perPeriodSharpe": -0.03227820069153078,
      "beatsHold": false,
      "wfOos": 0.02707467007696343,
      "wfGap": 0.03145581349174437,
-     "luckPercentile": 0.355
+     "luckPercentile": 0.335
     },
     "breakout": {
      "totalReturn": -0.08863772689775229,
      "maxDrawdown": 0.10451678389983873,
      "trades": 19,
-     "curveVol": 0.003834257610258036,
-     "perPeriodSharpe": -0.030317481173723158,
+     "curveVol": 0.0038317063366694144,
+     "perPeriodSharpe": -0.03029732488693808,
      "beatsHold": false,
      "wfOos": -0.007565081315480809,
      "wfGap": 0.002155381251243871,
-     "luckPercentile": 0.0625
+     "luckPercentile": 0.06
     },
     "ensemble": {
      "totalReturn": 0.03302671790561318,
      "maxDrawdown": 0.059590595849320534,
      "trades": 10,
-     "curveVol": 0.0027469844841708723,
-     "perPeriodSharpe": 0.017115666900713263,
+     "curveVol": 0.0027451555258805175,
+     "perPeriodSharpe": 0.017104294844628738,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.595
+     "luckPercentile": 0.5925
     },
     "ensemble+vt": {
      "totalReturn": 0.02524885947779909,
      "maxDrawdown": 0.0207463106733935,
      "trades": 10,
-     "curveVol": 0.0012319918939091756,
-     "perPeriodSharpe": 0.027564229938861,
+     "curveVol": 0.0012311720091853528,
+     "perPeriodSharpe": 0.027545907047406986,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.595
+     "luckPercentile": 0.5925
     }
    },
    "bestVariant": "ensemble+vt",
-   "deflatedSharpe": 0.452179678474887
+   "deflatedSharpe": 0.4521795634191185
   },
   "MSFT": {
    "symbol": "MSFT",
    "assetClass": "stock",
-   "buyHold": 0.28435227578777256,
+   "buyHold": 0.23320764880150824,
    "variants": {
     "trend": {
      "totalReturn": -0.07990261147755684,
      "maxDrawdown": 0.2019574290788299,
      "trades": 20,
-     "curveVol": 0.00409376723976765,
-     "perPeriodSharpe": -0.025027421595376007,
+     "curveVol": 0.0040910424938267395,
+     "perPeriodSharpe": -0.025010787229239367,
      "beatsHold": false,
      "wfOos": -0.030355931883046722,
      "wfGap": 0.02582743396231471,
-     "luckPercentile": 0.3325
+     "luckPercentile": 0.3125
     },
     "trend+vt": {
      "totalReturn": -0.07252793659287304,
      "maxDrawdown": 0.1575026740707538,
      "trades": 20,
-     "curveVol": 0.0029133088095508017,
-     "perPeriodSharpe": -0.03295021098083058,
+     "curveVol": 0.0029113706482055608,
+     "perPeriodSharpe": -0.03292830069722702,
      "beatsHold": false,
      "wfOos": -0.02021002670461347,
      "wfGap": 0.01909070774538449,
-     "luckPercentile": 0.3325
+     "luckPercentile": 0.3125
     },
     "meanrev": {
-     "totalReturn": 0.018485537619262082,
+     "totalReturn": 0.006658157158148992,
      "maxDrawdown": 0.13967915691547206,
      "trades": 29,
-     "curveVol": 0.005228460659921121,
-     "perPeriodSharpe": 0.007286547710340469,
+     "curveVol": 0.0052439230212300405,
+     "perPeriodSharpe": 0.0043122739838292404,
      "beatsHold": false,
      "wfOos": 0.05056028926508457,
      "wfGap": -0.020935537681161968,
-     "luckPercentile": 0.835
+     "luckPercentile": 0.8
     },
     "breakout": {
      "totalReturn": -0.05493808360337915,
      "maxDrawdown": 0.10167208848845145,
      "trades": 20,
-     "curveVol": 0.004669175578512163,
-     "perPeriodSharpe": -0.013777685187562363,
+     "curveVol": 0.00466606649382641,
+     "perPeriodSharpe": -0.013768531911197103,
      "beatsHold": false,
      "wfOos": -0.0018394562481115484,
      "wfGap": 0.051052647562758145,
-     "luckPercentile": 0.53
+     "luckPercentile": 0.5425
     },
     "ensemble": {
-     "totalReturn": 0.028349139698875758,
+     "totalReturn": 0.04006191136637871,
      "maxDrawdown": 0.07902411054352709,
      "trades": 12,
-     "curveVol": 0.004056439151589163,
-     "perPeriodSharpe": 0.011204536156491772,
+     "curveVol": 0.004072714740950191,
+     "perPeriodSharpe": 0.014861769280708178,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.685
+     "luckPercentile": 0.74
     },
     "ensemble+vt": {
-     "totalReturn": -0.010087170340873697,
+     "totalReturn": -0.005535359725309386,
      "maxDrawdown": 0.06186533995645592,
      "trades": 12,
-     "curveVol": 0.0025965623506696567,
-     "perPeriodSharpe": -0.003901120044894505,
+     "curveVol": 0.002599736859959541,
+     "perPeriodSharpe": -0.001539691997425543,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.685
+     "luckPercentile": 0.74
     }
    },
    "bestVariant": "ensemble",
-   "deflatedSharpe": 0.37468792670499207
+   "deflatedSharpe": 0.4052057727989422
   },
   "NEAR-USD": {
    "symbol": "NEAR-USD",
    "assetClass": "crypto",
-   "buyHold": 0.16443032949583158,
+   "buyHold": 0.25462259937472087,
    "variants": {
     "trend": {
-     "totalReturn": -0.021984496207628212,
-     "maxDrawdown": 0.06826853235342041,
+     "totalReturn": -0.021979495649323666,
+     "maxDrawdown": 0.06738465098008065,
      "trades": 4,
-     "curveVol": 0.0019990625448718506,
-     "perPeriodSharpe": -0.009156768117590338,
+     "curveVol": 0.001999242360890357,
+     "perPeriodSharpe": -0.009153404694052743,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.375
+     "luckPercentile": 0.3775
     },
     "trend+vt": {
-     "totalReturn": -0.008119263713172398,
-     "maxDrawdown": 0.016729671072198662,
+     "totalReturn": -0.008158616925112772,
+     "maxDrawdown": 0.016610512162600344,
      "trades": 4,
-     "curveVol": 0.00046723032968936935,
-     "perPeriodSharpe": -0.015701033725013833,
+     "curveVol": 0.0004678176404481149,
+     "perPeriodSharpe": -0.015758189810040856,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.375
+     "luckPercentile": 0.3775
     },
     "meanrev": {
-     "totalReturn": -0.020233553458129272,
-     "maxDrawdown": 0.033202077718263674,
+     "totalReturn": -0.02022708468070633,
+     "maxDrawdown": 0.03270766576166705,
      "trades": 1,
-     "curveVol": 0.0007374245262552333,
-     "perPeriodSharpe": -0.02494360567577172,
+     "curveVol": 0.0007523081721625748,
+     "perPeriodSharpe": -0.024427186507230372,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
      "luckPercentile": null
     },
     "breakout": {
-     "totalReturn": 0.03974601900741992,
-     "maxDrawdown": 0.014552393193874425,
+     "totalReturn": 0.039752500735348306,
+     "maxDrawdown": 0.01464771804523079,
      "trades": 1,
-     "curveVol": 0.0010734311926767447,
-     "perPeriodSharpe": 0.03369009794254681,
+     "curveVol": 0.0010744909003465558,
+     "perPeriodSharpe": 0.03366337206134341,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
@@ -1723,52 +1723,52 @@
     }
    },
    "bestVariant": "breakout",
-   "deflatedSharpe": 0.6334755972555159
+   "deflatedSharpe": 0.6344257815956295
   },
   "NVDA": {
    "symbol": "NVDA",
    "assetClass": "stock",
-   "buyHold": 1.7850816050786027,
+   "buyHold": 1.848564136659017,
    "variants": {
     "trend": {
      "totalReturn": 0.03413858643988266,
      "maxDrawdown": 0.17712807892975768,
      "trades": 41,
-     "curveVol": 0.005260081902070879,
-     "perPeriodSharpe": 0.011125462375929578,
+     "curveVol": 0.005256579116814001,
+     "perPeriodSharpe": 0.01111807160640239,
      "beatsHold": false,
      "wfOos": -0.010395876475544602,
      "wfGap": 0.027194837001008665,
-     "luckPercentile": 0.7525
+     "luckPercentile": 0.7475
     },
     "trend+vt": {
      "totalReturn": 0.005630915020221616,
      "maxDrawdown": 0.07722538000649122,
      "trades": 41,
-     "curveVol": 0.0022059686063325683,
-     "perPeriodSharpe": 0.004491760563881206,
+     "curveVol": 0.0022044994592210314,
+     "perPeriodSharpe": 0.004488776946536185,
      "beatsHold": false,
      "wfOos": -0.0005577883192356692,
      "wfGap": 0.005469123701673739,
-     "luckPercentile": 0.7525
+     "luckPercentile": 0.7475
     },
     "meanrev": {
      "totalReturn": -0.2077827839578792,
      "maxDrawdown": 0.2403998554953422,
      "trades": 20,
-     "curveVol": 0.0042068252165828705,
-     "perPeriodSharpe": -0.07160236938348838,
+     "curveVol": 0.004204037817813757,
+     "perPeriodSharpe": -0.0715545647794486,
      "beatsHold": false,
      "wfOos": -0.012241542513417136,
      "wfGap": -0.02051999849018541,
-     "luckPercentile": 0.0825
+     "luckPercentile": 0.08
     },
     "breakout": {
      "totalReturn": 0.0693843682442914,
      "maxDrawdown": 0.10507050015641964,
      "trades": 17,
-     "curveVol": 0.005407645214433185,
-     "perPeriodSharpe": 0.019221243772876595,
+     "curveVol": 0.00540404504798755,
+     "perPeriodSharpe": 0.019208471742990375,
      "beatsHold": false,
      "wfOos": -0.005004571413597521,
      "wfGap": 0.05849633691185201,
@@ -1778,297 +1778,297 @@
      "totalReturn": 0.03284755352174984,
      "maxDrawdown": 0.08279073972884822,
      "trades": 10,
-     "curveVol": 0.003985210248606639,
-     "perPeriodSharpe": 0.012791953396870073,
+     "curveVol": 0.003982556529509321,
+     "perPeriodSharpe": 0.01278345521942161,
      "beatsHold": false,
      "wfOos": 0.018258050845720408,
      "wfGap": -0.02081101542931174,
-     "luckPercentile": 0.53
+     "luckPercentile": 0.515
     },
     "ensemble+vt": {
      "totalReturn": 0.024218851919951545,
      "maxDrawdown": 0.03642335976173389,
      "trades": 10,
-     "curveVol": 0.0016512036066227604,
-     "perPeriodSharpe": 0.02012242794438791,
+     "curveVol": 0.0016501043486380263,
+     "perPeriodSharpe": 0.02010905662574325,
      "beatsHold": false,
      "wfOos": 0.006363955605002358,
      "wfGap": -0.007544100537628662,
-     "luckPercentile": 0.53
+     "luckPercentile": 0.515
     }
    },
    "bestVariant": "ensemble+vt",
-   "deflatedSharpe": 0.2408658224384687
+   "deflatedSharpe": 0.240866332903025
   },
   "QQQ": {
    "symbol": "QQQ",
    "assetClass": "etf",
-   "buyHold": 0.6427235032362462,
+   "buyHold": 0.6527356391585764,
    "variants": {
     "trend": {
      "totalReturn": -0.055616725641420506,
      "maxDrawdown": 0.15680369042519826,
      "trades": 20,
-     "curveVol": 0.00437110454879441,
-     "perPeriodSharpe": -0.01524176287266566,
+     "curveVol": 0.004368194065551721,
+     "perPeriodSharpe": -0.015231636497868628,
      "beatsHold": false,
      "wfOos": 0.01826741774799312,
      "wfGap": 0.020200700907684638,
-     "luckPercentile": 0.195
+     "luckPercentile": 0.18
     },
     "trend+vt": {
      "totalReturn": -0.01245686220547837,
      "maxDrawdown": 0.12507471964909941,
      "trades": 20,
-     "curveVol": 0.003396999870574434,
-     "perPeriodSharpe": -0.003212329497423758,
+     "curveVol": 0.0033947374894698493,
+     "perPeriodSharpe": -0.0032101957533733918,
      "beatsHold": false,
      "wfOos": 0.010317869880644093,
      "wfGap": 0.020805088330708904,
-     "luckPercentile": 0.195
+     "luckPercentile": 0.18
     },
     "meanrev": {
      "totalReturn": -0.06066443908992336,
      "maxDrawdown": 0.10596753443795458,
      "trades": 20,
-     "curveVol": 0.004588327222494183,
-     "perPeriodSharpe": -0.015880030140829456,
+     "curveVol": 0.004585272163005745,
+     "perPeriodSharpe": -0.015869479501956257,
      "beatsHold": false,
      "wfOos": -0.0011979806621645883,
      "wfGap": 0.020097238987069572,
-     "luckPercentile": 0.41
+     "luckPercentile": 0.395
     },
     "breakout": {
      "totalReturn": -0.06036354129483512,
      "maxDrawdown": 0.09259859290808307,
      "trades": 20,
-     "curveVol": 0.0037775464771934056,
-     "perPeriodSharpe": -0.020054699646746544,
+     "curveVol": 0.0037750316392874254,
+     "perPeriodSharpe": -0.020041373369746828,
      "beatsHold": false,
      "wfOos": -0.0009313440879828438,
      "wfGap": 0.03268713293060865,
-     "luckPercentile": 0.44
+     "luckPercentile": 0.4425
     },
     "ensemble": {
      "totalReturn": -0.01583372708449693,
      "maxDrawdown": 0.11047743889568655,
      "trades": 15,
-     "curveVol": 0.0038140193293133293,
-     "perPeriodSharpe": -0.003662309286296867,
+     "curveVol": 0.0038114792236537405,
+     "perPeriodSharpe": -0.003659876642052203,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.4225
+     "luckPercentile": 0.4325
     },
     "ensemble+vt": {
      "totalReturn": -0.011708392799242073,
      "maxDrawdown": 0.0977603401822714,
      "trades": 15,
-     "curveVol": 0.0030756980752783773,
-     "perPeriodSharpe": -0.003560317558544959,
+     "curveVol": 0.003073649684024128,
+     "perPeriodSharpe": -0.0035579526628056277,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.4225
+     "luckPercentile": 0.4325
     }
    },
    "bestVariant": "trend+vt",
-   "deflatedSharpe": 0.35941185557066957
+   "deflatedSharpe": 0.35941164119622765
   },
   "SOL-USD": {
    "symbol": "SOL-USD",
    "assetClass": "crypto",
-   "buyHold": -0.20315213035928958,
+   "buyHold": -0.11193392195955565,
    "variants": {
     "trend": {
-     "totalReturn": 0.13195085163425602,
-     "maxDrawdown": 0.05962068887434559,
+     "totalReturn": 0.13213898068002883,
+     "maxDrawdown": 0.05962068887434556,
      "trades": 15,
-     "curveVol": 0.0032811046198114803,
-     "perPeriodSharpe": 0.03613144247978759,
+     "curveVol": 0.003272980469892961,
+     "perPeriodSharpe": 0.036259416205630356,
      "beatsHold": true,
-     "wfOos": 0.025743222704672553,
-     "wfGap": 0.04389606750051067,
-     "luckPercentile": 0.755
+     "wfOos": -0.0013748128890319067,
+     "wfGap": 0.044882112382556516,
+     "luckPercentile": 0.7175
     },
     "trend+vt": {
-     "totalReturn": 0.033045966905268065,
-     "maxDrawdown": 0.02043480076175666,
+     "totalReturn": 0.03310306485644832,
+     "maxDrawdown": 0.020341666345030048,
      "trades": 15,
-     "curveVol": 0.0009373385620066144,
-     "perPeriodSharpe": 0.032144175464573314,
+     "curveVol": 0.0009344571715848788,
+     "perPeriodSharpe": 0.03229442421477188,
      "beatsHold": true,
-     "wfOos": 0.007009979673815447,
-     "wfGap": 0.008960585599554927,
-     "luckPercentile": 0.755
+     "wfOos": 0.0007031740966935707,
+     "wfGap": 0.0075114486743252384,
+     "luckPercentile": 0.7175
     },
     "meanrev": {
-     "totalReturn": -0.10228864207442745,
-     "maxDrawdown": 0.13344561354083434,
+     "totalReturn": -0.10228349121438074,
+     "maxDrawdown": 0.1334427987706374,
      "trades": 14,
-     "curveVol": 0.0024730596886910067,
-     "perPeriodSharpe": -0.03860527135233283,
+     "curveVol": 0.002467481658979926,
+     "perPeriodSharpe": -0.03869603832386882,
      "beatsHold": true,
-     "wfOos": -0.0014448309376773327,
-     "wfGap": 0.014601717408659676,
+     "wfOos": -0.0014447297592176112,
+     "wfGap": 0.01460166323116846,
      "luckPercentile": 0.19
     },
     "breakout": {
-     "totalReturn": 0.013051569423122578,
-     "maxDrawdown": 0.12191946330768831,
+     "totalReturn": 0.013056541404853794,
+     "maxDrawdown": 0.12191514702560753,
      "trades": 11,
-     "curveVol": 0.0028698171289775025,
-     "perPeriodSharpe": 0.005556798120464063,
+     "curveVol": 0.0028647336237274685,
+     "perPeriodSharpe": 0.005563129228344889,
      "beatsHold": true,
      "wfOos": 0,
-     "wfGap": 0.03878736740330835,
-     "luckPercentile": 0.5675
+     "wfGap": 0.03878747542780259,
+     "luckPercentile": 0.61
     },
     "ensemble": {
-     "totalReturn": -0.0018208067850684628,
-     "maxDrawdown": 0.059589670184497144,
+     "totalReturn": -0.0018207896613600116,
+     "maxDrawdown": 0.05958965405181045,
      "trades": 3,
-     "curveVol": 0.001714739718610837,
-     "perPeriodSharpe": -0.0001169510870380126,
+     "curveVol": 0.0017147101194120704,
+     "perPeriodSharpe": -0.00011697352556835746,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.5
+     "luckPercentile": 0.5025
     },
     "ensemble+vt": {
-     "totalReturn": 0.001947095043399516,
-     "maxDrawdown": 0.011719252410719815,
+     "totalReturn": 0.0018808401242866868,
+     "maxDrawdown": 0.011784603626683503,
      "trades": 3,
-     "curveVol": 0.0003940442840887879,
-     "perPeriodSharpe": 0.004704846590898057,
+     "curveVol": 0.00039541485884352144,
+     "perPeriodSharpe": 0.0045371769609298795,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.5
+     "luckPercentile": 0.5025
     }
    },
    "bestVariant": "trend",
-   "deflatedSharpe": 0.5157882774562774
+   "deflatedSharpe": 0.5159474078909363
   },
   "SPY": {
    "symbol": "SPY",
    "assetClass": "etf",
-   "buyHold": 0.5679127253836662,
+   "buyHold": 0.5687568994999892,
    "variants": {
     "trend": {
      "totalReturn": -0.022207222192208276,
      "maxDrawdown": 0.1734878184803349,
      "trades": 24,
-     "curveVol": 0.004488384684085772,
-     "perPeriodSharpe": -0.0044158003763519705,
+     "curveVol": 0.00448539547479582,
+     "perPeriodSharpe": -0.0044128672169641255,
      "beatsHold": false,
      "wfOos": 0.0033053336195013328,
      "wfGap": 0.027950412340404907,
-     "luckPercentile": 0.625
+     "luckPercentile": 0.635
     },
     "trend+vt": {
      "totalReturn": -0.0067107400142149,
      "maxDrawdown": 0.16376321919515197,
      "trades": 24,
-     "curveVol": 0.004018021568840563,
-     "perPeriodSharpe": -0.00022269295706951818,
+     "curveVol": 0.004015345563635424,
+     "perPeriodSharpe": -0.00022254503797069884,
      "beatsHold": false,
      "wfOos": 0.002025426052969348,
      "wfGap": 0.02812397966897423,
-     "luckPercentile": 0.625
+     "luckPercentile": 0.635
     },
     "meanrev": {
      "totalReturn": -0.1194515083481068,
      "maxDrawdown": 0.15470778892844647,
      "trades": 20,
-     "curveVol": 0.004937928139991018,
-     "perPeriodSharpe": -0.03184550422123682,
+     "curveVol": 0.004934642808022841,
+     "perPeriodSharpe": -0.031824330030402415,
      "beatsHold": false,
      "wfOos": -0.00841596010110246,
      "wfGap": -0.00586409299999128,
-     "luckPercentile": 0.4275
+     "luckPercentile": 0.4075
     },
     "breakout": {
      "totalReturn": -0.11813302982510854,
      "maxDrawdown": 0.14389683535044584,
      "trades": 20,
-     "curveVol": 0.004600064464796981,
-     "perPeriodSharpe": -0.034080163746789606,
+     "curveVol": 0.004597004373206128,
+     "perPeriodSharpe": -0.03405750038228129,
      "beatsHold": false,
      "wfOos": -0.01587017049761577,
      "wfGap": 0.031090073020236197,
-     "luckPercentile": 0.3725
+     "luckPercentile": 0.36
     },
     "ensemble": {
-     "totalReturn": 0.021777958224035388,
+     "totalReturn": 0.021434001243704648,
      "maxDrawdown": 0.09656477952316263,
      "trades": 20,
-     "curveVol": 0.004218221387087243,
-     "perPeriodSharpe": 0.008912236035727583,
+     "curveVol": 0.004214956680439948,
+     "perPeriodSharpe": 0.008800596860938996,
      "beatsHold": false,
      "wfOos": 0.04607550125459525,
      "wfGap": -0.03358660449817097,
-     "luckPercentile": 0.8975
+     "luckPercentile": 0.8875
     },
     "ensemble+vt": {
-     "totalReturn": 0.011428464707029518,
+     "totalReturn": 0.011200715704215547,
      "maxDrawdown": 0.09439812459707862,
      "trades": 20,
-     "curveVol": 0.00390859922529766,
-     "perPeriodSharpe": 0.005828455346995916,
+     "curveVol": 0.003905775372364371,
+     "perPeriodSharpe": 0.005748016770632966,
      "beatsHold": false,
      "wfOos": 0.04207963316490404,
      "wfGap": -0.029590736408479756,
-     "luckPercentile": 0.8975
+     "luckPercentile": 0.8875
     }
    },
    "bestVariant": "ensemble",
-   "deflatedSharpe": 0.3343749663502242
+   "deflatedSharpe": 0.33373782225078813
   },
   "TLT": {
    "symbol": "TLT",
    "assetClass": "etf",
-   "buyHold": -0.14797540809836773,
+   "buyHold": -0.14066143735425074,
    "variants": {
     "trend": {
      "totalReturn": -0.10283657351730235,
      "maxDrawdown": 0.11344494497333986,
      "trades": 20,
-     "curveVol": 0.003939868296982961,
-     "perPeriodSharpe": -0.03470313169085966,
+     "curveVol": 0.003937247498678831,
+     "perPeriodSharpe": -0.0346800530622822,
      "beatsHold": true,
      "wfOos": -0.048765968812332416,
      "wfGap": 0.012826726910934283,
-     "luckPercentile": 0.2275
+     "luckPercentile": 0.235
     },
     "trend+vt": {
      "totalReturn": -0.11010842658405795,
      "maxDrawdown": 0.1147204617209929,
      "trades": 20,
-     "curveVol": 0.0038105458114138253,
-     "perPeriodSharpe": -0.03885555295158032,
+     "curveVol": 0.0038080118127555643,
+     "perPeriodSharpe": -0.038829704941297206,
      "beatsHold": true,
      "wfOos": -0.049079294068422735,
      "wfGap": 0.01261104208777522,
-     "luckPercentile": 0.2275
+     "luckPercentile": 0.235
     },
     "meanrev": {
      "totalReturn": 0.20026640714407096,
      "maxDrawdown": 0.07673027295284368,
      "trades": 11,
-     "curveVol": 0.0030166211166649036,
-     "perPeriodSharpe": 0.08209195519253577,
+     "curveVol": 0.0030146255705546274,
+     "perPeriodSharpe": 0.08203705926672428,
      "beatsHold": true,
      "wfOos": 0,
      "wfGap": -0.028099040252707708,
-     "luckPercentile": 0.9975
+     "luckPercentile": 1
     },
     "breakout": {
      "totalReturn": -0.19351955906247065,
      "maxDrawdown": 0.2323034890453493,
      "trades": 16,
-     "curveVol": 0.004738730442942537,
-     "perPeriodSharpe": -0.05805603990132417,
+     "curveVol": 0.00473558507164717,
+     "perPeriodSharpe": -0.05801734721185958,
      "beatsHold": false,
      "wfOos": -0.021274484020465112,
      "wfGap": 0.02477268107314823,
@@ -2078,215 +2078,215 @@
      "totalReturn": -0.14018840648286002,
      "maxDrawdown": 0.19448018256276906,
      "trades": 13,
-     "curveVol": 0.004216830450171599,
-     "perPeriodSharpe": -0.04557916120230036,
+     "curveVol": 0.004214027866514713,
+     "perPeriodSharpe": -0.045548823207538405,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.0475
+     "luckPercentile": 0.0525
     },
     "ensemble+vt": {
      "totalReturn": -0.1388545568617292,
      "maxDrawdown": 0.19323055728276212,
      "trades": 13,
-     "curveVol": 0.004200281446498674,
-     "perPeriodSharpe": -0.04528411018656759,
+     "curveVol": 0.004197489786695119,
+     "perPeriodSharpe": -0.04525396938877116,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.0475
+     "luckPercentile": 0.0525
     }
    },
    "bestVariant": "meanrev",
-   "deflatedSharpe": 0.6480029804019833
+   "deflatedSharpe": 0.6480036138911577
   },
   "TSLA": {
    "symbol": "TSLA",
    "assetClass": "stock",
-   "buyHold": 0.5212313339451071,
+   "buyHold": 0.45582714607491437,
    "variants": {
     "trend": {
      "totalReturn": -0.007620438086308079,
      "maxDrawdown": 0.11368548556579584,
      "trades": 25,
-     "curveVol": 0.005208086946805825,
-     "perPeriodSharpe": 0.0006465239564163817,
+     "curveVol": 0.005204618358494323,
+     "perPeriodSharpe": 0.0006460945163588776,
      "beatsHold": false,
      "wfOos": -0.023182974125177707,
      "wfGap": 0.07938528597326196,
-     "luckPercentile": 0.5025
+     "luckPercentile": 0.495
     },
     "trend+vt": {
      "totalReturn": -0.01169209404584326,
      "maxDrawdown": 0.04172338442294893,
      "trades": 25,
-     "curveVol": 0.0016785374819926157,
-     "perPeriodSharpe": -0.008490985243040356,
+     "curveVol": 0.0016774196553049029,
+     "perPeriodSharpe": -0.008485344878196025,
      "beatsHold": false,
      "wfOos": -0.008496544332905254,
      "wfGap": 0.03029092752585605,
-     "luckPercentile": 0.5025
+     "luckPercentile": 0.495
     },
     "meanrev": {
      "totalReturn": -0.10244761504876354,
      "maxDrawdown": 0.15236346427440403,
      "trades": 14,
-     "curveVol": 0.0043709365235275605,
-     "perPeriodSharpe": -0.03074324716477216,
+     "curveVol": 0.00436802822519292,
+     "perPeriodSharpe": -0.03072280727977878,
      "beatsHold": false,
      "wfOos": -0.011209604405028458,
      "wfGap": 0.003164190272555212,
-     "luckPercentile": 0.3375
+     "luckPercentile": 0.345
     },
     "breakout": {
      "totalReturn": -0.104221651948888,
      "maxDrawdown": 0.14620829643892372,
      "trades": 17,
-     "curveVol": 0.004335466123378483,
-     "perPeriodSharpe": -0.03163214679253101,
+     "curveVol": 0.004332581585986191,
+     "perPeriodSharpe": -0.03161111474885742,
      "beatsHold": false,
      "wfOos": 0.006358668448550782,
      "wfGap": 0.041476257781310324,
-     "luckPercentile": 0.1125
+     "luckPercentile": 0.1225
     },
     "ensemble": {
      "totalReturn": -0.005922942288718924,
      "maxDrawdown": 0.10610278512635976,
      "trades": 9,
-     "curveVol": 0.002823481727503859,
-     "perPeriodSharpe": -0.001392700043829988,
+     "curveVol": 0.002821601290227995,
+     "perPeriodSharpe": -0.001391774970454842,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.475
+     "luckPercentile": 0.45
     },
     "ensemble+vt": {
      "totalReturn": -0.011493875999445291,
      "maxDrawdown": 0.04219946893998266,
      "trades": 9,
-     "curveVol": 0.0010803477089487456,
-     "perPeriodSharpe": -0.013708713011934914,
+     "curveVol": 0.001079628331657547,
+     "perPeriodSharpe": -0.013699605574882397,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.475
+     "luckPercentile": 0.45
     }
    },
    "bestVariant": "trend",
-   "deflatedSharpe": 0.3140119737646702
+   "deflatedSharpe": 0.31401179128014056
   },
   "UNH": {
    "symbol": "UNH",
    "assetClass": "stock",
-   "buyHold": -0.3349396703943496,
+   "buyHold": -0.3384343731606827,
    "variants": {
     "trend": {
      "totalReturn": -0.03485892567728566,
      "maxDrawdown": 0.09117688747372879,
      "trades": 20,
-     "curveVol": 0.004533330539639066,
-     "perPeriodSharpe": -0.00815567765193178,
+     "curveVol": 0.004530311538767715,
+     "perPeriodSharpe": -0.008150260054442662,
      "beatsHold": true,
      "wfOos": -0.009480933173255102,
      "wfGap": 0.041899821682887195,
-     "luckPercentile": 0.4225
+     "luckPercentile": 0.4075
     },
     "trend+vt": {
      "totalReturn": -0.05496754127337189,
      "maxDrawdown": 0.06684569068974616,
      "trades": 20,
-     "curveVol": 0.002216615809275398,
-     "perPeriodSharpe": -0.03285232789351511,
+     "curveVol": 0.002215141133216836,
+     "perPeriodSharpe": -0.03283048283817755,
      "beatsHold": true,
      "wfOos": -0.007120766519733895,
      "wfGap": 0.022038399436985878,
-     "luckPercentile": 0.4225
+     "luckPercentile": 0.4075
     },
     "meanrev": {
      "totalReturn": 0.00033811022336149854,
      "maxDrawdown": 0.08999320094746231,
      "trades": 21,
-     "curveVol": 0.004887274881608039,
-     "perPeriodSharpe": 0.002524842991943515,
+     "curveVol": 0.004884019973649951,
+     "perPeriodSharpe": 0.00252316590762434,
      "beatsHold": true,
      "wfOos": 0.01966252905017657,
      "wfGap": 0.02617881355461188,
-     "luckPercentile": 0.5525
+     "luckPercentile": 0.55
     },
     "breakout": {
-     "totalReturn": -0.04139759468228399,
+     "totalReturn": -0.04010015667049627,
      "maxDrawdown": 0.1060826395237397,
      "trades": 20,
-     "curveVol": 0.004415518632043034,
-     "perPeriodSharpe": -0.01055024807655311,
+     "curveVol": 0.004412604211124253,
+     "perPeriodSharpe": -0.010135563656052601,
      "beatsHold": true,
      "wfOos": -0.034436088878173544,
      "wfGap": 0.04966321229262075,
-     "luckPercentile": 0.205
+     "luckPercentile": 0.2175
     },
     "ensemble": {
      "totalReturn": -0.062028583994609976,
      "maxDrawdown": 0.08073211665891264,
      "trades": 6,
-     "curveVol": 0.0023703557115915402,
-     "perPeriodSharpe": -0.03478871876879244,
+     "curveVol": 0.002368778961607663,
+     "perPeriodSharpe": -0.034765583084564275,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.155
+     "luckPercentile": 0.1825
     },
     "ensemble+vt": {
      "totalReturn": -0.045251540111165944,
      "maxDrawdown": 0.05332773734766147,
      "trades": 6,
-     "curveVol": 0.0012414023478936856,
-     "perPeriodSharpe": -0.04904818708129342,
+     "curveVol": 0.001240577560019596,
+     "perPeriodSharpe": -0.049015529352047706,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.155
+     "luckPercentile": 0.1825
     }
    },
    "bestVariant": "meanrev",
-   "deflatedSharpe": 0.2635259751449908
+   "deflatedSharpe": 0.26295904217555316
   },
   "UNI-USD": {
    "symbol": "UNI-USD",
    "assetClass": "crypto",
-   "buyHold": -0.41749204906860515,
+   "buyHold": -0.3545812161940666,
    "variants": {
     "trend": {
-     "totalReturn": -0.04003207546095633,
-     "maxDrawdown": 0.043861520519198144,
+     "totalReturn": -0.040026182112686715,
+     "maxDrawdown": 0.0441086628181213,
      "trades": 2,
-     "curveVol": 0.0008298243272022463,
-     "perPeriodSharpe": -0.04454637472379091,
+     "curveVol": 0.0008403949782183492,
+     "perPeriodSharpe": -0.04396883392091352,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
      "luckPercentile": null
     },
     "trend+vt": {
-     "totalReturn": -0.01155513733127389,
-     "maxDrawdown": 0.01277656086083608,
+     "totalReturn": -0.01156002664992084,
+     "maxDrawdown": 0.01261339746786208,
      "trades": 2,
-     "curveVol": 0.00026092654325865234,
-     "perPeriodSharpe": -0.040547818170328105,
+     "curveVol": 0.00026272660619961206,
+     "perPeriodSharpe": -0.04028540402691886,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
      "luckPercentile": null
     },
     "meanrev": {
-     "totalReturn": -0.0018695342773071832,
-     "maxDrawdown": 0.04452122696828664,
+     "totalReturn": -0.0018621864525845133,
+     "maxDrawdown": 0.04452402443557965,
      "trades": 3,
-     "curveVol": 0.0012513931144696876,
-     "perPeriodSharpe": -0.000735080074236975,
+     "curveVol": 0.0012555446249069896,
+     "perPeriodSharpe": -0.0007230970666850428,
      "beatsHold": true,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.04
+     "luckPercentile": 0.0525
     },
     "breakout": {
      "totalReturn": 0,
@@ -2328,47 +2328,47 @@
   "VNQ": {
    "symbol": "VNQ",
    "assetClass": "etf",
-   "buyHold": 0.1437939668534638,
+   "buyHold": 0.14796709192798363,
    "variants": {
     "trend": {
      "totalReturn": -0.08267763711345011,
      "maxDrawdown": 0.15453941026056797,
      "trades": 20,
-     "curveVol": 0.004524277067205366,
-     "perPeriodSharpe": -0.023140130941812033,
+     "curveVol": 0.004521265507172325,
+     "perPeriodSharpe": -0.023124752354731628,
      "beatsHold": false,
      "wfOos": -0.026187568904367853,
      "wfGap": 0.030948287820985493,
-     "luckPercentile": 0.2225
+     "luckPercentile": 0.2375
     },
     "trend+vt": {
      "totalReturn": -0.05365399993227926,
      "maxDrawdown": 0.12917936426194263,
      "trades": 20,
-     "curveVol": 0.0041285875226112715,
-     "perPeriodSharpe": -0.015726949466151822,
+     "curveVol": 0.004125838559676614,
+     "perPeriodSharpe": -0.01571650058419444,
      "beatsHold": false,
      "wfOos": -0.022624566608692914,
      "wfGap": 0.029182042593258628,
-     "luckPercentile": 0.2225
+     "luckPercentile": 0.2375
     },
     "meanrev": {
      "totalReturn": 0.040223889619640074,
      "maxDrawdown": 0.0865930187292859,
      "trades": 18,
-     "curveVol": 0.003881523044138966,
-     "perPeriodSharpe": 0.015466333352727372,
+     "curveVol": 0.0038789385646776824,
+     "perPeriodSharpe": 0.015456057706059666,
      "beatsHold": false,
      "wfOos": 0.0011826049922619337,
      "wfGap": 0.05193053915987396,
-     "luckPercentile": 0.96
+     "luckPercentile": 0.9575
     },
     "breakout": {
      "totalReturn": -0.16289982490208188,
      "maxDrawdown": 0.22766444611572284,
      "trades": 17,
-     "curveVol": 0.003784483846111966,
-     "perPeriodSharpe": -0.06066282944657107,
+     "curveVol": 0.0037819726430843637,
+     "perPeriodSharpe": -0.06062238691573804,
      "beatsHold": false,
      "wfOos": -0.004165120490757179,
      "wfGap": -0.061009821748498894,
@@ -2378,544 +2378,544 @@
      "totalReturn": -0.06752679558970265,
      "maxDrawdown": 0.136529999963592,
      "trades": 9,
-     "curveVol": 0.0023069130675594483,
-     "perPeriodSharpe": -0.03920130204441177,
+     "curveVol": 0.0023053790204538836,
+     "perPeriodSharpe": -0.03917522332639149,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.18
+     "luckPercentile": 0.1825
     },
     "ensemble+vt": {
      "totalReturn": -0.06437084771905033,
      "maxDrawdown": 0.13167543825843697,
      "trades": 9,
-     "curveVol": 0.002223903521477042,
-     "perPeriodSharpe": -0.03872596427981553,
+     "curveVol": 0.002222424619108829,
+     "perPeriodSharpe": -0.03870020273528167,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.18
+     "luckPercentile": 0.1825
     }
    },
    "bestVariant": "meanrev",
-   "deflatedSharpe": 0.30833789593613503
+   "deflatedSharpe": 0.30833806162975336
   },
   "XLE": {
    "symbol": "XLE",
    "assetClass": "etf",
-   "buyHold": 0.5221668893477469,
+   "buyHold": 0.5260536863840641,
    "variants": {
     "trend": {
      "totalReturn": -0.28218804577042933,
      "maxDrawdown": 0.2903422556049374,
      "trades": 20,
-     "curveVol": 0.0035237992925312204,
-     "perPeriodSharpe": -0.12348901029474792,
+     "curveVol": 0.0035214881921499905,
+     "perPeriodSharpe": -0.12340573241679484,
      "beatsHold": false,
      "wfOos": -0.01117196337634263,
      "wfGap": 0.008449159696569258,
-     "luckPercentile": 0.005
+     "luckPercentile": 0
     },
     "trend+vt": {
      "totalReturn": -0.2117451645358669,
      "maxDrawdown": 0.2190350065462444,
      "trades": 20,
-     "curveVol": 0.0024940327490412095,
-     "perPeriodSharpe": -0.1257630862935848,
+     "curveVol": 0.0024923979664552456,
+     "perPeriodSharpe": -0.12567822740905144,
      "beatsHold": false,
      "wfOos": -0.018791752031859843,
      "wfGap": 0.01575379977396571,
-     "luckPercentile": 0.005
+     "luckPercentile": 0
     },
     "meanrev": {
      "totalReturn": 0.04273493393359051,
      "maxDrawdown": 0.16207912001068833,
      "trades": 18,
-     "curveVol": 0.004298007626141964,
-     "perPeriodSharpe": 0.015104146137240948,
+     "curveVol": 0.0042951458022635,
+     "perPeriodSharpe": 0.015094111234690762,
      "beatsHold": false,
      "wfOos": 0.04783668302428438,
      "wfGap": -0.012169099657381291,
-     "luckPercentile": 0.6975
+     "luckPercentile": 0.705
     },
     "breakout": {
      "totalReturn": -0.0570272171565408,
      "maxDrawdown": 0.20485582653028658,
      "trades": 20,
-     "curveVol": 0.003894221778177238,
-     "perPeriodSharpe": -0.01812718705412828,
+     "curveVol": 0.0038916290749708223,
+     "perPeriodSharpe": -0.01811514249005032,
      "beatsHold": false,
      "wfOos": -0.026524691668555145,
      "wfGap": 0.1258883103741873,
-     "luckPercentile": 0.3525
+     "luckPercentile": 0.345
     },
     "ensemble": {
      "totalReturn": -0.12201037263246939,
      "maxDrawdown": 0.1459863374160755,
      "trades": 12,
-     "curveVol": 0.0025919306942477796,
-     "perPeriodSharpe": -0.06554267933456576,
+     "curveVol": 0.002590211874686811,
+     "perPeriodSharpe": -0.06549895666222745,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.0575
+     "luckPercentile": 0.055
     },
     "ensemble+vt": {
      "totalReturn": -0.1035240594045328,
      "maxDrawdown": 0.11860762953479764,
      "trades": 12,
-     "curveVol": 0.0019001330601119864,
-     "perPeriodSharpe": -0.07562524574970156,
+     "curveVol": 0.0018988748004208572,
+     "perPeriodSharpe": -0.07557472551162338,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.0575
+     "luckPercentile": 0.055
     }
    },
    "bestVariant": "meanrev",
-   "deflatedSharpe": 0.05440330751087191
+   "deflatedSharpe": 0.05440509217384626
   },
   "XLF": {
    "symbol": "XLF",
    "assetClass": "etf",
-   "buyHold": 0.5507565337001374,
+   "buyHold": 0.546079779917469,
    "variants": {
     "trend": {
      "totalReturn": -0.0018141326613587694,
      "maxDrawdown": 0.11450070080594144,
      "trades": 21,
-     "curveVol": 0.005019021641989314,
-     "perPeriodSharpe": 0.0020181583581018905,
+     "curveVol": 0.0050156789834632926,
+     "perPeriodSharpe": 0.0020168178335850185,
      "beatsHold": false,
      "wfOos": -0.007512378110614809,
      "wfGap": 0.005971349920834229,
-     "luckPercentile": 0.5875
+     "luckPercentile": 0.58
     },
     "trend+vt": {
      "totalReturn": 0.007067336796302115,
      "maxDrawdown": 0.09136904167130319,
      "trades": 21,
-     "curveVol": 0.004189907676376582,
-     "perPeriodSharpe": 0.004322345787665817,
+     "curveVol": 0.00418711724684576,
+     "perPeriodSharpe": 0.00431947470707484,
      "beatsHold": false,
      "wfOos": -0.016085867098224488,
      "wfGap": 0.01436669415840619,
-     "luckPercentile": 0.5875
+     "luckPercentile": 0.58
     },
     "meanrev": {
      "totalReturn": 0.02315887164944619,
      "maxDrawdown": 0.09298667651694541,
      "trades": 22,
-     "curveVol": 0.004990150905091972,
-     "perPeriodSharpe": 0.008602660810753514,
+     "curveVol": 0.004986827706605938,
+     "perPeriodSharpe": 0.008596946251489757,
      "beatsHold": false,
      "wfOos": 0.0544940072672393,
      "wfGap": 0.007285916447356801,
-     "luckPercentile": 0.8
+     "luckPercentile": 0.785
     },
     "breakout": {
      "totalReturn": -0.18067863195409906,
      "maxDrawdown": 0.204004225103469,
      "trades": 18,
-     "curveVol": 0.004555233682468032,
-     "perPeriodSharpe": -0.05596985588694512,
+     "curveVol": 0.0045522093877026085,
+     "perPeriodSharpe": -0.055932562437721954,
      "beatsHold": false,
      "wfOos": -0.020756526586017527,
      "wfGap": 0.012686881580209473,
-     "luckPercentile": 0.0675
+     "luckPercentile": 0.065
     },
     "ensemble": {
      "totalReturn": -0.030909321057134398,
      "maxDrawdown": 0.08643019141884015,
      "trades": 10,
-     "curveVol": 0.0035186478068507062,
-     "perPeriodSharpe": -0.010129880654265627,
+     "curveVol": 0.003516304625037259,
+     "perPeriodSharpe": -0.010123151403474053,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.4525
+     "luckPercentile": 0.4375
     },
     "ensemble+vt": {
      "totalReturn": -0.013019855175799067,
      "maxDrawdown": 0.06662692867378196,
      "trades": 10,
-     "curveVol": 0.0033690962278151108,
-     "perPeriodSharpe": -0.0035036791404339947,
+     "curveVol": 0.003366852434751824,
+     "perPeriodSharpe": -0.003501351866977486,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.4525
+     "luckPercentile": 0.4375
     }
    },
    "bestVariant": "meanrev",
-   "deflatedSharpe": 0.2697951213524552
+   "deflatedSharpe": 0.2697952713077508
   },
   "XLK": {
    "symbol": "XLK",
    "assetClass": "etf",
-   "buyHold": 0.6947262201922568,
+   "buyHold": 0.7087471453608796,
    "variants": {
     "trend": {
-     "totalReturn": 0.03284514589869203,
+     "totalReturn": 0.03096549211585997,
      "maxDrawdown": 0.14297660704521337,
      "trades": 44,
-     "curveVol": 0.0054099710780039865,
-     "perPeriodSharpe": 0.01066035213423298,
+     "curveVol": 0.005406728110185591,
+     "perPeriodSharpe": 0.010204887788345426,
      "beatsHold": false,
      "wfOos": -0.005070272984494029,
      "wfGap": 0.022734698804536158,
-     "luckPercentile": 0.6225
+     "luckPercentile": 0.5975
     },
     "trend+vt": {
-     "totalReturn": 0.08360358253014621,
+     "totalReturn": 0.08285076626620502,
      "maxDrawdown": 0.09334586176107076,
      "trades": 44,
-     "curveVol": 0.003888240599253712,
-     "perPeriodSharpe": 0.029440451578030217,
+     "curveVol": 0.003885748058856821,
+     "perPeriodSharpe": 0.02918239364363093,
      "beatsHold": false,
      "wfOos": -0.011252161491420831,
      "wfGap": 0.026277336563313297,
-     "luckPercentile": 0.6225
+     "luckPercentile": 0.5975
     },
     "meanrev": {
      "totalReturn": -0.05792647043981247,
      "maxDrawdown": 0.15004130904326002,
      "trades": 20,
-     "curveVol": 0.00495326026353522,
-     "perPeriodSharpe": -0.013573619161003475,
+     "curveVol": 0.00494996199572403,
+     "perPeriodSharpe": -0.013564601507363983,
      "beatsHold": false,
      "wfOos": 0.01433555384631994,
      "wfGap": 0.04320330137431083,
-     "luckPercentile": 0.555
+     "luckPercentile": 0.5525
     },
     "breakout": {
-     "totalReturn": 0.050948817304842686,
+     "totalReturn": 0.048832974017058994,
      "maxDrawdown": 0.08986898439936414,
      "trades": 24,
-     "curveVol": 0.005254248573697607,
-     "perPeriodSharpe": 0.015226645019994768,
+     "curveVol": 0.005251211656481237,
+     "perPeriodSharpe": 0.014705269216691512,
      "beatsHold": false,
      "wfOos": 0.009530822368904374,
      "wfGap": -0.0063119336522399205,
-     "luckPercentile": 0.7525
+     "luckPercentile": 0.7425
     },
     "ensemble": {
      "totalReturn": 0.029430482401578306,
      "maxDrawdown": 0.09403226679429547,
      "trades": 13,
-     "curveVol": 0.004328803709420501,
-     "perPeriodSharpe": 0.011085957613326071,
+     "curveVol": 0.00432592107690858,
+     "perPeriodSharpe": 0.011078593093728046,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.7875
+     "luckPercentile": 0.78
     },
     "ensemble+vt": {
      "totalReturn": 0.02149301070773424,
      "maxDrawdown": 0.06922170349517102,
      "trades": 13,
-     "curveVol": 0.0033150921179064346,
-     "perPeriodSharpe": 0.010200679676528102,
+     "curveVol": 0.003312884493609783,
+     "perPeriodSharpe": 0.010193903384379364,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.7875
+     "luckPercentile": 0.78
     }
    },
    "bestVariant": "trend+vt",
-   "deflatedSharpe": 0.6223076634288955
+   "deflatedSharpe": 0.621177043830828
   },
   "XLM-USD": {
    "symbol": "XLM-USD",
    "assetClass": "crypto",
-   "buyHold": -0.09030647060146824,
+   "buyHold": -0.0033065352697095873,
    "variants": {
     "trend": {
-     "totalReturn": -0.08660860532354786,
-     "maxDrawdown": 0.18183517256503925,
+     "totalReturn": -0.08660860641818979,
+     "maxDrawdown": 0.18183517537161178,
      "trades": 20,
-     "curveVol": 0.0029982134749807297,
-     "perPeriodSharpe": -0.026096672654873025,
-     "beatsHold": true,
-     "wfOos": 0.008981540468755128,
-     "wfGap": 0.02578363338189746,
-     "luckPercentile": 0.2925
+     "curveVol": 0.0029982145482148593,
+     "perPeriodSharpe": -0.026096662603280852,
+     "beatsHold": false,
+     "wfOos": 0.012842943274355367,
+     "wfGap": 0.023354200041544815,
+     "luckPercentile": 0.2825
     },
     "trend+vt": {
-     "totalReturn": -0.032847710667580965,
-     "maxDrawdown": 0.0703015770441676,
+     "totalReturn": -0.032847711132316215,
+     "maxDrawdown": 0.07030157815132183,
      "trades": 20,
-     "curveVol": 0.0010213387696860847,
-     "perPeriodSharpe": -0.029353563566147784,
-     "beatsHold": true,
-     "wfOos": -0.0015933051559632039,
-     "wfGap": 0.013778110628991896,
-     "luckPercentile": 0.2925
+     "curveVol": 0.0010213392791596767,
+     "perPeriodSharpe": -0.02935354884379721,
+     "beatsHold": false,
+     "wfOos": -0.0009451819025809161,
+     "wfGap": 0.013522633143158103,
+     "luckPercentile": 0.2825
     },
     "meanrev": {
-     "totalReturn": -0.005699739022618111,
-     "maxDrawdown": 0.04581157238496074,
+     "totalReturn": -0.005698146051003494,
+     "maxDrawdown": 0.045814699841646885,
      "trades": 9,
-     "curveVol": 0.002183443284920681,
-     "perPeriodSharpe": -0.0012970371181670823,
-     "beatsHold": true,
-     "wfOos": 0.00884242944340996,
-     "wfGap": -0.02070048992229412,
-     "luckPercentile": 0.3825
+     "curveVol": 0.002182539758675201,
+     "perPeriodSharpe": -0.0012977738931184975,
+     "beatsHold": false,
+     "wfOos": 0.008842480606575887,
+     "wfGap": -0.020700554937911342,
+     "luckPercentile": 0.3625
     },
     "breakout": {
-     "totalReturn": -0.09888732167606684,
-     "maxDrawdown": 0.11087444552062706,
+     "totalReturn": -0.09888320901996561,
+     "maxDrawdown": 0.11087930831372349,
      "trades": 8,
-     "curveVol": 0.002422143221220555,
-     "perPeriodSharpe": -0.03803990310801063,
+     "curveVol": 0.002422095797204952,
+     "perPeriodSharpe": -0.038038983451460034,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.1575
+     "luckPercentile": 0.15
     },
     "ensemble": {
-     "totalReturn": -0.05950255373525448,
-     "maxDrawdown": 0.07341890084304581,
+     "totalReturn": -0.05949808339499163,
+     "maxDrawdown": 0.07341449664948752,
      "trades": 3,
-     "curveVol": 0.0014580239770680618,
-     "perPeriodSharpe": -0.03768940472032907,
-     "beatsHold": true,
+     "curveVol": 0.001457571858730959,
+     "perPeriodSharpe": -0.037698588263602964,
+     "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.12
+     "luckPercentile": 0.1175
     },
     "ensemble+vt": {
-     "totalReturn": -0.023009139257070488,
-     "maxDrawdown": 0.028545562702111903,
+     "totalReturn": -0.022891999473566127,
+     "maxDrawdown": 0.02842908672772778,
      "trades": 3,
-     "curveVol": 0.0005594252767773351,
-     "perPeriodSharpe": -0.03771976449952564,
-     "beatsHold": true,
+     "curveVol": 0.0005566792518615213,
+     "perPeriodSharpe": -0.03771192158541341,
+     "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.12
+     "luckPercentile": 0.1175
     }
    },
    "bestVariant": "meanrev",
-   "deflatedSharpe": 0.25659704148473395
+   "deflatedSharpe": 0.2565890532177154
   },
   "XLV": {
    "symbol": "XLV",
    "assetClass": "etf",
-   "buyHold": 0.39235745449074777,
+   "buyHold": 0.38265382879494503,
    "variants": {
     "trend": {
-     "totalReturn": 0.0950668252648299,
+     "totalReturn": 0.09107501864804335,
      "maxDrawdown": 0.09493333194182779,
      "trades": 36,
-     "curveVol": 0.006047206056946554,
-     "perPeriodSharpe": 0.023011396598012906,
+     "curveVol": 0.006045094480626759,
+     "perPeriodSharpe": 0.022187287859498916,
      "beatsHold": false,
      "wfOos": 0.006361340718569142,
      "wfGap": -0.010046087630116579,
-     "luckPercentile": 0.955
+     "luckPercentile": 0.9475
     },
     "trend+vt": {
-     "totalReturn": 0.07853836945387149,
+     "totalReturn": 0.07593796223018368,
      "maxDrawdown": 0.09294949012926221,
      "trades": 36,
-     "curveVol": 0.0055536780856540015,
-     "perPeriodSharpe": 0.02089604012646728,
+     "curveVol": 0.0055509067796698985,
+     "perPeriodSharpe": 0.020301238368981876,
      "beatsHold": false,
      "wfOos": 0.00396029232626785,
      "wfGap": -0.006568004730454657,
-     "luckPercentile": 0.955
+     "luckPercentile": 0.9475
     },
     "meanrev": {
      "totalReturn": -0.009690806946040409,
      "maxDrawdown": 0.13098618565491418,
      "trades": 20,
-     "curveVol": 0.005313874677788055,
-     "perPeriodSharpe": 0.0002129085787368251,
+     "curveVol": 0.005310335633481261,
+     "perPeriodSharpe": 0.00021276715870550668,
      "beatsHold": false,
      "wfOos": -0.017623100947954634,
      "wfGap": 0.03466941166780424,
-     "luckPercentile": 0.645
+     "luckPercentile": 0.6175
     },
     "breakout": {
      "totalReturn": -0.11501773191362208,
      "maxDrawdown": 0.15425090351370477,
      "trades": 20,
-     "curveVol": 0.004529916771399616,
-     "perPeriodSharpe": -0.03364909616990268,
+     "curveVol": 0.004526903256023136,
+     "perPeriodSharpe": -0.03362672011967299,
      "beatsHold": false,
      "wfOos": -0.02695024774483934,
      "wfGap": 0.006255484886117008,
-     "luckPercentile": 0.3525
+     "luckPercentile": 0.36
     },
     "ensemble": {
      "totalReturn": -0.11179141877889309,
      "maxDrawdown": 0.1689437026378028,
      "trades": 17,
-     "curveVol": 0.003970481276681258,
-     "perPeriodSharpe": -0.03776800567752321,
+     "curveVol": 0.003967840701401242,
+     "perPeriodSharpe": -0.03774288323396824,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.285
+     "luckPercentile": 0.28
     },
     "ensemble+vt": {
      "totalReturn": -0.10568477408411159,
      "maxDrawdown": 0.15768711467886726,
      "trades": 17,
-     "curveVol": 0.0037726131292730443,
-     "perPeriodSharpe": -0.03753309997668555,
+     "curveVol": 0.0037701041021391576,
+     "perPeriodSharpe": -0.037508134228940275,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.285
+     "luckPercentile": 0.28
     }
    },
    "bestVariant": "trend",
-   "deflatedSharpe": 0.34160008444183837
+   "deflatedSharpe": 0.33758204554845406
   },
   "XOM": {
    "symbol": "XOM",
    "assetClass": "stock",
-   "buyHold": 0.6336077092953223,
+   "buyHold": 0.6393294519172856,
    "variants": {
     "trend": {
      "totalReturn": -0.2288443589498267,
      "maxDrawdown": 0.23232862603811333,
      "trades": 20,
-     "curveVol": 0.004297739531644106,
-     "perPeriodSharpe": -0.07835069817198728,
+     "curveVol": 0.0042948947875463194,
+     "perPeriodSharpe": -0.07829833536274912,
      "beatsHold": false,
      "wfOos": 0.0096440985084498,
      "wfGap": -0.016045052818641325,
-     "luckPercentile": 0.025
+     "luckPercentile": 0.02
     },
     "trend+vt": {
      "totalReturn": -0.17850928241088515,
      "maxDrawdown": 0.18177165312881352,
      "trades": 20,
-     "curveVol": 0.0033654077417393236,
-     "perPeriodSharpe": -0.0761084678871796,
+     "curveVol": 0.0033631793478228126,
+     "perPeriodSharpe": -0.07605762112748735,
      "beatsHold": false,
      "wfOos": 0.005145837691696187,
      "wfGap": -0.011515807193174632,
-     "luckPercentile": 0.025
+     "luckPercentile": 0.02
     },
     "meanrev": {
      "totalReturn": -0.16199325348459348,
      "maxDrawdown": 0.20545335974683868,
      "trades": 20,
-     "curveVol": 0.0051198986472037805,
-     "perPeriodSharpe": -0.0434000240666086,
+     "curveVol": 0.005116495207185204,
+     "perPeriodSharpe": -0.043371142128581286,
      "beatsHold": false,
      "wfOos": -0.021131660895127153,
      "wfGap": 0.03887905639782459,
-     "luckPercentile": 0.23
+     "luckPercentile": 0.2275
     },
     "breakout": {
      "totalReturn": -0.056119546980136326,
      "maxDrawdown": 0.19191185115293802,
      "trades": 20,
-     "curveVol": 0.004030167928412815,
-     "perPeriodSharpe": -0.01706625875198524,
+     "curveVol": 0.0040274846145730535,
+     "perPeriodSharpe": -0.017054919543026258,
      "beatsHold": false,
      "wfOos": -0.04061376354277152,
      "wfGap": 0.1284875209929916,
-     "luckPercentile": 0.1875
+     "luckPercentile": 0.1825
     },
     "ensemble": {
      "totalReturn": -0.08440327027704575,
      "maxDrawdown": 0.14114158927833506,
      "trades": 10,
-     "curveVol": 0.002486242967278638,
-     "perPeriodSharpe": -0.04597646137561043,
+     "curveVol": 0.002484590624302577,
+     "perPeriodSharpe": -0.045945857820746,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.1
+     "luckPercentile": 0.0925
     },
     "ensemble+vt": {
      "totalReturn": -0.06701190537531243,
      "maxDrawdown": 0.10395254127613092,
      "trades": 10,
-     "curveVol": 0.001640822329576318,
-     "perPeriodSharpe": -0.05546413782166,
+     "curveVol": 0.0016397328990500283,
+     "perPeriodSharpe": -0.055427183418609555,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
-     "luckPercentile": 0.1
+     "luckPercentile": 0.0925
     }
    },
    "bestVariant": "breakout",
-   "deflatedSharpe": 0.09912345807715661
+   "deflatedSharpe": 0.09912373439465572
   },
   "XRP-USD": {
    "symbol": "XRP-USD",
    "assetClass": "crypto",
-   "buyHold": 0.19165659008464342,
+   "buyHold": 0.3180274858528698,
    "variants": {
     "trend": {
-     "totalReturn": -0.012328759101552844,
-     "maxDrawdown": 0.05871892561554023,
+     "totalReturn": -0.012328760102281011,
+     "maxDrawdown": 0.05871892561554002,
      "trades": 20,
-     "curveVol": 0.0033711791711864276,
-     "perPeriodSharpe": -0.001678949995298091,
+     "curveVol": 0.003371139012968468,
+     "perPeriodSharpe": -0.0016790109698861795,
      "beatsHold": false,
-     "wfOos": 0.030633718479940286,
-     "wfGap": 0.010544562050543438,
-     "luckPercentile": 0.59
+     "wfOos": 0.030030808399581777,
+     "wfGap": 0.015780473051129673,
+     "luckPercentile": 0.585
     },
     "trend+vt": {
-     "totalReturn": -0.015930427346303122,
-     "maxDrawdown": 0.019335634799154913,
+     "totalReturn": -0.01593042775196374,
+     "maxDrawdown": 0.019335634799154813,
      "trades": 20,
-     "curveVol": 0.0010812890399684312,
-     "perPeriodSharpe": -0.01302266258041895,
+     "curveVol": 0.0010812754691338048,
+     "perPeriodSharpe": -0.01302283999504263,
      "beatsHold": false,
-     "wfOos": 0.006105279143922865,
-     "wfGap": 0.004680148755402097,
-     "luckPercentile": 0.59
+     "wfOos": 0.00556573910782468,
+     "wfGap": 0.005814240411230215,
+     "luckPercentile": 0.585
     },
     "meanrev": {
-     "totalReturn": -0.10057997593572743,
-     "maxDrawdown": 0.1158815806762218,
+     "totalReturn": -0.10057732087126858,
+     "maxDrawdown": 0.11588738804356029,
      "trades": 11,
-     "curveVol": 0.002238762616002007,
-     "perPeriodSharpe": -0.04211210772725897,
+     "curveVol": 0.0022392311659869837,
+     "perPeriodSharpe": -0.042101618590005364,
      "beatsHold": false,
-     "wfOos": 0.004759610843022288,
-     "wfGap": -0.004900042979728847,
-     "luckPercentile": 0.0925
+     "wfOos": 0.0047596167368771924,
+     "wfGap": -0.004900129677022191,
+     "luckPercentile": 0.095
     },
     "breakout": {
-     "totalReturn": 0.1198744582588005,
-     "maxDrawdown": 0.060554287574364575,
+     "totalReturn": 0.11987757497702556,
+     "maxDrawdown": 0.06055500736829183,
      "trades": 9,
-     "curveVol": 0.002671165927577776,
-     "perPeriodSharpe": 0.04003029299366985,
+     "curveVol": 0.0026656173901390403,
+     "perPeriodSharpe": 0.04010901604667518,
      "beatsHold": false,
-     "wfOos": -0.010161008989235054,
-     "wfGap": 0.050203410904115287,
-     "luckPercentile": 0.8875
+     "wfOos": -0.010161025142899127,
+     "wfGap": 0.050203347511759144,
+     "luckPercentile": 0.88
     },
     "ensemble": {
-     "totalReturn": 0.01877723222883776,
-     "maxDrawdown": 0.032049209109853656,
+     "totalReturn": 0.01877723517295271,
+     "maxDrawdown": 0.032049040009856256,
      "trades": 2,
-     "curveVol": 0.0009053734691289733,
-     "perPeriodSharpe": 0.01921624676672991,
+     "curveVol": 0.0009053692733831209,
+     "perPeriodSharpe": 0.019216334604224755,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
      "luckPercentile": null
     },
     "ensemble+vt": {
-     "totalReturn": 0.004142689176160008,
-     "maxDrawdown": 0.012866356575417194,
+     "totalReturn": 0.004142690161406337,
+     "maxDrawdown": 0.012866299986179365,
      "trades": 2,
-     "curveVol": 0.0003405324987026826,
-     "perPeriodSharpe": 0.011257105700679674,
+     "curveVol": 0.00034053132531934165,
+     "perPeriodSharpe": 0.011257145954454185,
      "beatsHold": false,
      "wfOos": null,
      "wfGap": null,
@@ -2923,7 +2923,7 @@
     }
    },
    "bestVariant": "breakout",
-   "deflatedSharpe": 0.5468753002893078
+   "deflatedSharpe": 0.5477335224167529
   }
  }
 }
