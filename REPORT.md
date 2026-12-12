@@ -1,6 +1,6 @@
 # Real-Data Quant Screen & Strategy Analysis
 
-*Generated 2026-12-11 · crypto through 2026-12-10 (completed UTC days), equities through 2026-12-10 (last close) · 38 assets (16 crypto via Coinbase, 22 equities/ETFs via Nasdaq)*
+*Generated 2026-12-12 · crypto through 2026-12-11 (completed UTC days), equities through 2026-12-11 (last close) · 38 assets (16 crypto via Coinbase, 22 equities/ETFs via Nasdaq)*
 
 > **This report describes the past.** Every number below is a historical
 > measurement on real market data — none of it is a prediction, and
@@ -23,18 +23,18 @@ Ranked on three transparent, equally-weighted pillars: 12-1 & 6-month momentum, 
 
 | # | Asset | Class | Composite | 12-1 Mom | 6M | Sharpe | Ann.Vol | MaxDD | vs 200d |
 |---|-------|-------|-----------|----------|----|--------|---------|-------|---------|
-| 1 | **AAPL** | stock | 0.90 | +25.7% | +15.5% | 0.84 | +27% | -33% | +10.6% |
-| 2 | **XOM** | stock | 0.86 | +39.1% | +9.8% | 0.80 | +24% | -21% | +2.2% |
-| 3 | **XLV** | etf | 0.86 | +26.0% | +16.6% | 0.73 | +15% | -18% | +10.5% |
-| 4 | **XLF** | etf | 0.84 | +9.4% | +3.9% | 0.91 | +16% | -16% | +0.7% |
-| 5 | **META** | stock | 0.83 | -2.4% | +14.2% | 0.78 | +39% | -34% | +3.5% |
-| 6 | **XLE** | etf | 0.82 | +36.1% | +8.2% | 0.73 | +22% | -22% | +2.6% |
-| 7 | **AMZN** | stock | 0.80 | +18.8% | +3.5% | 0.71 | +33% | -31% | +0.6% |
-| 8 | **JPM** | stock | 0.79 | +13.8% | -3.3% | 1.03 | +24% | -25% | -6.9% |
-| 9 | **SPY** | etf | 0.77 | +9.8% | -4.6% | 0.96 | +16% | -19% | -4.3% |
-| 10 | **NEAR-USD** | crypto | 0.69 | +103.7% | +33.1% | 0.57 | +109% | -89% | -8.7% |
+| 1 | **AAPL** | stock | 0.91 | +27.6% | +16.3% | 0.82 | +27% | -33% | +9.6% |
+| 2 | **XLV** | etf | 0.86 | +24.2% | +16.7% | 0.72 | +15% | -18% | +10.3% |
+| 3 | **META** | stock | 0.86 | -3.3% | +21.2% | 0.81 | +39% | -34% | +9.5% |
+| 4 | **XLF** | etf | 0.84 | +8.8% | +1.8% | 0.89 | +16% | -16% | +0.0% |
+| 5 | **AMZN** | stock | 0.83 | +14.8% | +5.8% | 0.71 | +33% | -31% | +1.5% |
+| 6 | **SPY** | etf | 0.79 | +10.5% | -4.9% | 0.95 | +16% | -19% | -4.1% |
+| 7 | **XOM** | stock | 0.78 | +39.5% | +3.8% | 0.74 | +24% | -21% | -3.2% |
+| 8 | **JPM** | stock | 0.76 | +10.7% | -5.6% | 1.02 | +24% | -25% | -7.0% |
+| 9 | **XLE** | etf | 0.74 | +37.2% | +2.2% | 0.67 | +22% | -22% | -2.4% |
+| 10 | **MSFT** | stock | 0.68 | +8.9% | +12.6% | 0.33 | +27% | -35% | -1.9% |
 
-Bottom of the screen: AVAX-USD (0.21), ADA-USD (0.11), DOGE-USD (0.10), ATOM-USD (0.05), DOT-USD (0.01).
+Bottom of the screen: AVAX-USD (0.20), ADA-USD (0.12), DOGE-USD (0.10), ATOM-USD (0.05), DOT-USD (0.01).
 
 ## "On sale" — furthest below 52-week high (informational only)
 
@@ -42,24 +42,24 @@ A big drawdown is **not** evidence of undervaluation — falling knives dominate
 
 | Asset | Below 52w high | 12-1 Mom | Trend |
 |-------|----------------|----------|-------|
-| DOT-USD | -76.6% | -61.5% | below 200d |
-| BCH-USD | -72.2% | -59.7% | below 200d |
-| ADA-USD | -70.8% | -61.7% | below 200d |
-| DOGE-USD | -69.1% | -52.6% | below 200d |
-| XRP-USD | -66.8% | -48.3% | below 200d |
-| UNI-USD | -63.5% | +19.0% | below 200d |
-| ATOM-USD | -62.4% | -38.2% | below 200d |
-| AVAX-USD | -62.1% | -40.7% | below 200d |
+| DOT-USD | -76.2% | -59.4% | below 200d |
+| BCH-USD | -71.2% | -60.3% | below 200d |
+| ADA-USD | -70.3% | -59.1% | below 200d |
+| DOGE-USD | -68.8% | -51.9% | below 200d |
+| XRP-USD | -67.0% | -48.3% | below 200d |
+| UNI-USD | -63.1% | +12.3% | below 200d |
+| ATOM-USD | -62.0% | -36.2% | below 200d |
+| AVAX-USD | -61.5% | -36.6% | below 200d |
 
 ## Strategy vs buy-and-hold (the honest test)
 
 The trend strategy (EMA cross + RSI/vol filter, ATR stops, fractional-Kelly sizing, 10bps round-trip cost) was run on all 38 real series and compared to simply holding the asset:
 
 - Strategy beat buy-and-hold on **14 of 38** assets — and 14 of those 14 "wins" were on assets that lost money to hold (crash-dodging, not out-earning)
-- Median strategy return: **-0.7%** vs median buy-and-hold: **+22.5%**
-- Median walk-forward degradation: **+79%** of the in-sample edge lost out-of-sample (over the 25 assets with a meaningful in-sample edge; the ratio is undefined near zero)
-- Median in-sample→out-of-sample gap across all 34 assets: **+2.7%** in absolute return
-- Median per-asset average out-of-sample fold return (cross-asset median): **-0.3%**
+- Median strategy return: **-0.7%** vs median buy-and-hold: **+20.4%**
+- Median walk-forward degradation: **+95%** of the in-sample edge lost out-of-sample (over the 25 assets with a meaningful in-sample edge; the ratio is undefined near zero)
+- Median in-sample→out-of-sample gap across all 34 assets: **+2.9%** in absolute return
+- Median per-asset average out-of-sample fold return (cross-asset median): **-0.4%**
 
 *Note: equity buy-and-hold returns exclude dividends (prices are split- but not dividend-adjusted), which biases this comparison IN THE STRATEGY'S FAVOR on dividend payers — the honest count is, if anything, worse than 14/38.*
 
@@ -67,13 +67,13 @@ Selected rows (top-3 screened assets + benchmarks):
 
 | Asset | Strategy | Buy & Hold | WF out-of-sample | WF degradation | Paper trades |
 |-------|----------|------------|------------------|----------------|--------------|
-| AAPL | -8.3% | +76.7% | -1.5% | +141% | 20 |
-| XOM | -22.9% | +61.6% | +1.0% | n/a | 20 |
-| XLV | +7.8% | +35.1% | +0.6% | n/a | 20 |
-| BTC-USD | +1.6% | +13.0% | +5.1% | -40% | 21 |
-| ETH-USD | +0.7% | -34.2% | +4.5% | -127% | 29 |
-| SPY | -2.2% | +52.3% | +0.3% | +89% | 24 |
-| QQQ | -5.6% | +59.9% | +1.8% | +53% | 21 |
+| AAPL | -8.3% | +73.9% | -1.5% | +148% | 20 |
+| XLV | +15.4% | +34.4% | +0.4% | n/a | 36 |
+| META | +0.0% | +105.7% | -1.7% | +193% | 21 |
+| BTC-USD | +1.6% | +9.4% | +5.2% | -62% | 21 |
+| ETH-USD | +0.7% | -35.9% | +4.5% | -114% | 29 |
+| SPY | -2.2% | +52.0% | +0.1% | +97% | 24 |
+| QQQ | -5.6% | +60.7% | +0.4% | +90% | 21 |
 
 ## What this actually says
 
@@ -82,4 +82,4 @@ Selected rows (top-3 screened assets + benchmarks):
 3. **Walk-forward degradation is the key number.** In-sample results overstate what you would actually have earned; the out-of-sample column is the realistic one.
 4. **Paper trading is the correct next step** for anything here — not real capital.
 
-*Data: Coinbase Exchange & Nasdaq public APIs, fetched 2026-12-11. Full per-asset numbers in src/data/realAnalysis.json. Engine + tests in src/engine/.*
+*Data: Coinbase Exchange & Nasdaq public APIs, fetched 2026-12-12. Full per-asset numbers in src/data/realAnalysis.json. Engine + tests in src/engine/.*

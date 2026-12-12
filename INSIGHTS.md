@@ -6,9 +6,9 @@
 
 | Asset | Excess kurtosis (0 = normal) | Worst day | 3σ days observed | 3σ days a normal distribution predicts |
 |---|---|---|---|---|
-| BTC-USD | 3.81 | -14.0% | 17 | 3.0 |
-| SPY | 18.21 | -5.9% | 9 | 2.0 |
-| NVDA | 14.14 | -17.0% | 7 | 2.0 |
+| BTC-USD | 3.84 | -14.0% | 18 | 3.0 |
+| SPY | 18.22 | -5.9% | 9 | 2.0 |
+| NVDA | 14.15 | -17.0% | 7 | 2.0 |
 
 **What it means:** every asset shows positive excess kurtosis — extreme days happen far more often than bell-curve math allows. Any risk model (or position size) calibrated to "normal" volatility will be blindsided by the tails. This is why the engine sizes positions off a hard risk cap, not off average volatility.
 
@@ -16,11 +16,11 @@
 
 | Asset | Full-period return | Missing the 10 BEST days | Missing the 10 WORST days | Best days within ±5d of a worst day |
 |---|---|---|---|---|
-| BTC-USD | +13.0% | -55.1% | +194.4% | 60% |
-| ETH-USD | -34.2% | -83.9% | +130.5% | 50% |
-| SPY | +52.3% | +7.4% | +123.1% | 40% |
-| QQQ | +59.9% | +2.1% | +159.9% | 40% |
-| NVDA | +169.3% | -18.8% | +675.9% | 30% |
+| BTC-USD | +9.4% | -56.5% | +185.1% | 60% |
+| ETH-USD | -35.9% | -84.3% | +124.7% | 50% |
+| SPY | +52.0% | +7.1% | +122.6% | 40% |
+| QQQ | +60.7% | +2.5% | +161.1% | 40% |
+| NVDA | +167.6% | -19.3% | +670.9% | 30% |
 
 **What it means:** missing just the 10 best days destroys most (sometimes all) of the return. Missing the 10 worst days would of course be even better — but the last column is why you can't have one without the other: it MEASURES how often the best days land within a week of the worst ones. Where that clustering is high, "getting out until things calm down" mechanically forfeits the rebound days too. Perfect foresight of bad days is not on the menu; being absent for the good ones is the realistic cost of trying.
 
@@ -28,8 +28,8 @@
 
 | Asset | Direction: lag-1 autocorr | Direction: avg lags 1–10 | Volatility (\|r\|): lag-1 autocorr | Volatility: avg lags 1–10 |
 |---|---|---|---|---|
-| BTC-USD | -0.027 | 0.000 | 0.183 | 0.068 |
-| SPY | -0.091 | -0.018 | 0.212 | 0.135 |
+| BTC-USD | -0.027 | -0.000 | 0.182 | 0.066 |
+| SPY | -0.093 | -0.018 | 0.210 | 0.134 |
 
 **What it means:** yesterday's return says little about which WAY today goes (direction autocorrelation small, slightly negative here — mild mean reversion at best), but yesterday's SIZE of move says a lot about today's size (volatility autocorrelation several times larger, and it persists across lags). This asymmetry is the closest thing to a free, robust "truth" in market data — and note what it implies: the predictable quantity (risk) is the one honest systems manage, while the unpredictable one (direction) is the one hype systems claim to know.
 
@@ -53,10 +53,10 @@ Classic 12-1 momentum (the 11-month return ending one month before entry), month
 
 | Universe | Top-quartile (past winners) | Bottom-quartile (past losers) | Equal-weight all | Months top beat bottom |
 |---|---|---|---|---|
-| 16 crypto | -67.3% | -71.1% | -63.2% | 57% |
-| 22 equities/ETFs | +30.4% | +43.5% | +31.5% | 50% |
+| 16 crypto | -67.5% | -72.6% | -64.1% | 48% |
+| 22 equities/ETFs | +28.5% | +26.7% | +27.9% | 45% |
 
-**What it means:** this is the honest test of the dashboard screen's core premise on our own data, and the result cuts however it cuts: in crypto, past winners beat past losers (-67.3% vs -71.1%); in equities, past winners LAGGED past losers (+30.4% vs +43.5%). Factor premia are noisy and episodic, and three years is a short sample — which is precisely why a screen built on momentum must be treated as a tilt, not a truth. The equal-weight column shows how much of everything is just market beta. Where our own screen's premise fails on our own data, we say so.
+**What it means:** this is the honest test of the dashboard screen's core premise on our own data, and the result cuts however it cuts: in crypto, past winners beat past losers (-67.5% vs -72.6%); in equities, past winners beat past losers (+28.5% vs +26.7%). Factor premia are noisy and episodic, and three years is a short sample — which is precisely why a screen built on momentum must be treated as a tilt, not a truth. The equal-weight column shows how much of everything is just market beta. Where our own screen's premise fails on our own data, we say so.
 
 ## 6 · Is the strategy distinguishable from luck? (usually: no)
 
@@ -64,8 +64,8 @@ Classic 12-1 momentum (the 11-month return ending one month before entry), month
 
 | Asset | Trend strategy, unit-notional replay (actual sized backtest) | Random-trader median | Random 95th percentile | Strategy's percentile among random |
 |---|---|---|---|---|
-| BTC-USD | -19.3% (+1.6%) | -21.6% | +116.0% | 51st |
-| SPY | -0.9% (-2.2%) | -6.2% | +21.0% | 64th |
+| BTC-USD | -19.3% (+1.6%) | -20.3% | +117.5% | 51st |
+| SPY | -0.9% (-2.2%) | -6.5% | +22.3% | 64th |
 
 **What it means:** a strategy below the ~95th percentile of random traders is statistically indistinguishable from luck. This is the test every "look at my bot's returns" screenshot silently fails — with enough random traders, some always look brilliant. Survivors post; the rest delete their accounts.
 
