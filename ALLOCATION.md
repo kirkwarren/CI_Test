@@ -1,22 +1,22 @@
 # Weekly Model Allocation (rules-based)
 
-*As of equities 2026-12-04 / crypto 2026-12-06. Rules-based model portfolio for research/education. Not financial advice, not a prediction. Every weight traces to a measured, cited rule; the rules are tilts and risk controls, not knowledge of the future.*
+*As of equities 2026-12-11 / crypto 2026-12-13. Rules-based model portfolio for research/education. Not financial advice, not a prediction. Every weight traces to a measured, cited rule; the rules are tilts and risk controls, not knowledge of the future.*
 
 | Weight | Asset | Sleeve | Rule (auditable) |
 |---|---|---|---|
-| 14.5% | **TLT** | diversifier | low measured STRESS-day correlation to equities (study 4) |
-| 11.8% | **EFA** | core | inverse-vol core (12m vol 16%), cap 20% |
-| 11.7% | **SPY** | core | inverse-vol core (12m vol 16%), cap 20% |
-| 8.9% | **IWM** | core | inverse-vol core (12m vol 21%), cap 20% |
-| 8.7% | **EEM** | core | inverse-vol core (12m vol 22%), cap 20% |
-| 8.6% | **QQQ** | core | inverse-vol core (12m vol 22%), cap 20% |
-| 8.1% | **GLD** | diversifier | low measured STRESS-day correlation to equities (study 4) |
-| 3.0% | **XLV** | momentum-tilt | top-3 composite screen; documented factor, but it FAILED our own 3y test (study 5) — kept small |
-| 3.0% | **AAPL** | momentum-tilt | top-3 composite screen; documented factor, but it FAILED our own 3y test (study 5) — kept small |
-| 3.0% | **XLF** | momentum-tilt | top-3 composite screen; documented factor, but it FAILED our own 3y test (study 5) — kept small |
-| 18.8% | **CASH** | reserve | cash floor + vol-target overlay overflow + closed crypto gate |
+| 14.1% | **TLT** | diversifier | low measured STRESS-day correlation to equities (study 4) |
+| 11.4% | **EFA** | core | inverse-vol core (12m vol 16%), cap 20% |
+| 11.3% | **SPY** | core | inverse-vol core (12m vol 16%), cap 20% |
+| 8.6% | **IWM** | core | inverse-vol core (12m vol 21%), cap 20% |
+| 8.4% | **EEM** | core | inverse-vol core (12m vol 22%), cap 20% |
+| 8.3% | **QQQ** | core | inverse-vol core (12m vol 22%), cap 20% |
+| 7.7% | **GLD** | diversifier | low measured STRESS-day correlation to equities (study 4) |
+| 2.9% | **AAPL** | momentum-tilt | top-3 composite screen; documented factor, but it FAILED our own 3y test (study 5) — kept small |
+| 2.9% | **META** | momentum-tilt | top-3 composite screen; documented factor, but it FAILED our own 3y test (study 5) — kept small |
+| 2.9% | **XLV** | momentum-tilt | top-3 composite screen; documented factor, but it FAILED our own 3y test (study 5) — kept small |
+| 21.6% | **CASH** | reserve | cash floor + vol-target overlay overflow + closed crypto gate |
 
-Portfolio vol overlay: realized 13.3% vs target 12% → scale 0.90.
+Portfolio vol overlay: realized 13.8% vs target 12% → scale 0.87.
 
 ## Why these rules and not "better" ones
 
