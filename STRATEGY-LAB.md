@@ -8,14 +8,14 @@
 
 | Variant | Beats hold | Median return | Median max DD | Median curve vol | Median WF out-of-sample | Median luck percentile | Median trades |
 |---|---|---|---|---|---|---|---|
-| trend | 15/38 | -0.6% | -11.4% | 0.41% | +0.4% | 42 | 20 |
-| trend+vt | 15/38 | -0.5% | -6.4% | 0.24% | +0.0% | 42 | 20 |
-| meanrev | 16/38 | -4.1% | -11.1% | 0.40% | -0.3% | 39 | 17 |
-| breakout | 15/38 | -1.6% | -9.9% | 0.40% | -0.9% | 34 | 17.5 |
-| ensemble | 15/38 | +0.0% | -7.3% | 0.26% | +1.3% | 42 | 9 |
-| ensemble+vt | 16/38 | +0.0% | -3.4% | 0.14% | +0.9% | 42 | 9 |
+| trend | 15/38 | -0.8% | -11.4% | 0.40% | +0.1% | 43 | 20 |
+| trend+vt | 16/38 | -0.7% | -6.2% | 0.23% | +0.0% | 43 | 20 |
+| meanrev | 16/38 | -3.1% | -10.9% | 0.40% | -0.0% | 38 | 17 |
+| breakout | 15/38 | -1.6% | -9.9% | 0.40% | -0.8% | 32 | 17 |
+| ensemble | 16/38 | +0.0% | -7.3% | 0.26% | +1.7% | 43 | 9 |
+| ensemble+vt | 16/38 | +0.0% | -3.4% | 0.14% | +1.0% | 43 | 9 |
 
-Median buy-and-hold across the same assets: **+24.5%**.
+Median buy-and-hold across the same assets: **+22.8%**.
 
 ## Deflated Sharpe verdict
 
@@ -23,7 +23,7 @@ For each asset, the best of the 6 variants was tested against the Sharpe that th
 
 **0 of 38 assets** produced a best-variant that survives deflation (DSR > 0.95). After correcting for selection across variants, no variant on any asset shows statistically credible positive true Sharpe. This is the normal, honest result — and the one the hype dashboards never compute.
 
-Which variant most often had the best raw Sharpe per asset (before deflation): breakout (9), meanrev (8), trend+vt (8), ensemble+vt (6), trend (4), ensemble (3).
+Which variant most often had the best raw Sharpe per asset (before deflation): breakout (10), meanrev (9), trend+vt (7), ensemble+vt (5), trend (4), ensemble (3).
 
 ## Reading
 
