@@ -22,7 +22,10 @@ EDGE, WHOLE = 3000, 6500           # the two named reserve floors
 RESERVE_YEARS = range(2015, 2026)  # reserve data: Jan 2015 - Dec 4 2025
 UNIT_YEARS = (2024, 2025)          # full(ish) years of unit-level disclosure
 RTC_START = "2025-12-05"           # market redesign: reserve workbooks stop, unit files change layout
-WINDOW = ((1, 24), (10, 2))        # months present in all of 2024, 2025 and 2026: Jan 24 - Oct 2
+WINDOW = ((1, 24), (10, 25))       # days present in all of 2024, 2025 and 2026: Jan 24 - Oct 25
+# ERCOT-wide wholesale transmission rate, $/kW of coincident-peak demand per year.
+# 2025: PUC staff figure in Project 58484.  2026: final matrices, PUC Docket 59080.
+POSTAGE_STAMP = {2025: 68.76, 2026: 75.53}
 AWARD_HOURS = 1.0                  # energy a battery is assumed to hold back per MW of reserve award
 URI = ("2021-02-15", "2021-02-18")
 
@@ -41,6 +44,14 @@ def hourly_composition() -> pd.DataFrame | None:
     spare_all      the same plus battery headroom not covered by an award.
     Each is the lowest of the (15-minute) SCED runs in the hour.
     """
+    c = quarter_hours()
+    if c is None:
+        return None
+    return _hourly_from_quarters(c)
+
+
+def quarter_hours() -> pd.DataFrame | None:
+    """One row per quarter hour with the rebuilt reserve total and its parts (MW)."""
     path = PROC / "composition.parquet"
     if not path.exists():
         return None
@@ -77,6 +88,10 @@ def hourly_composition() -> pd.DataFrame | None:
     c["spare_online"] = c["thermal_free"] + c["irr_free"]
     c["spare_thermal"] = c["spare_online"] + c["thermal_off_free"]
     c["spare_all"] = c["spare_thermal"] + c["storage_free"]
+    return c
+
+
+def _hourly_from_quarters(c: pd.DataFrame) -> pd.DataFrame:
     g = c.groupby(c["ts"].dt.floor("h"))
     out = pd.DataFrame({
         "spare_online": g["spare_online"].min(),
@@ -268,51 +283,17 @@ def _in_window(idx: pd.DatetimeIndex) -> np.ndarray:
     return (md >= m0 * 100 + d0) & (md <= m1 * 100 + d1)
 
 
-def floor_split(g: pd.DataFrame, floor: float, who: str = "batteries", cold: bool = True,
-                award_hours: float = AWARD_HOURS):
-    """Split a rebuilt reserve total into what a new load may use above a floor.
-
-    Someone has to hold the floor, and the answer depends on who:
-
-      who="batteries"  batteries hold as much of the floor as they can back with
-                       `award_hours` of stored energy; plant covers the rest and
-                       serves the load.  This is how ERCOT's reserves are in fact
-                       held in tight hours.
-      who="plant"      non-battery reserves hold the floor first and batteries
-                       make up any shortfall; only cold plant and whatever
-                       battery is left serve the load.
-
-    With `cold`, thermal plant that is off but available counts as able to serve
-    the load.  Returns spare non-battery MW, spare battery MW and spare battery MWh.
-    """
-    nonbatt, batt, stored = g["q_nonbatt"], g["q_batt"], g["q_stored"]
-    extra = g["q_cold"] if cold else 0.0
-    if who == "batteries":
-        backed = np.minimum(batt, stored / award_hours) if award_hours > 0 else batt
-        held = np.minimum(backed, floor)
-        th = (nonbatt + extra - (floor - held)).clip(lower=0)
-    elif who == "plant":
-        held = (floor - nonbatt).clip(lower=0)
-        th = (nonbatt - floor).clip(lower=0) + extra
-    else:
-        raise ValueError(who)
-    pb = (batt - held).clip(lower=0)
-    st = (stored - award_hours * held).clip(lower=0)
-    return th, pb, st
-
-
 def year_2026(h: pd.DataFrame, m: pd.DataFrame) -> dict:
     """2026 against the same months of 2024 and 2025, on a reserve total rebuilt from unit files.
 
     ERCOT's reserve workbooks stop in December 2025.  The unit-level disclosure
-    continues and, from 2026, reports each battery's state of charge.  For each
-    year and floor this gives the largest flat load at each curtailment budget
-    counting (a) non-battery reserves only, (b) all reserves by power, as in the
-    main chart, and for 2026 (c) batteries limited by the energy they held.
+    continues.  For each year and floor this gives the largest flat load at each
+    curtailment budget, counting reserves by power, with and without thermal
+    plant that is off but available.  `backed_reserves` does the energy side.
     The "no reserve award" measures are not carried into 2026: under the new
     market design far more headroom carries an award, so they are not comparable.
     """
-    out: dict = {"window": "January 24 to October 2", "years": {}, "award_hours": AWARD_HOURS}
+    out: dict = {"window": "January 24 to October 25", "years": {}}
     for year in (2024, 2025, 2026):
         g = h[(h.index.year == year) & _in_window(h.index) & h["q_total"].notna()]
         if len(g) < 24 * 200:
@@ -327,16 +308,6 @@ def year_2026(h: pd.DataFrame, m: pd.DataFrame) -> dict:
                 # the same, also counting thermal plant that is off but available
                 "with_cold_all_power": {str(r): round(M.headroom((firm + g["q_batt"] - floor).values, r)) for r in rates},
             }
-            if g["q_stored"].notna().mean() > 0.95:
-                def run(**kw):
-                    a_, b_, c_ = floor_split(g, floor, **kw)
-                    return round(M.headroom_energy_limited(a_.values, b_.values, c_.values, 0.005))
-                f["energy"] = {
-                    "batteries_hold_reserve": {"cold_1h": run(who="batteries"), "cold_2h": run(who="batteries", award_hours=2.0),
-                                               "no_cold_1h": run(who="batteries", cold=False)},
-                    "plant_holds_reserve": {"cold_1h": run(who="plant"), "cold_2h": run(who="plant", award_hours=2.0),
-                                            "no_cold_1h": run(who="plant", cold=False)},
-                }
             row["floors"][str(floor)] = f
         wk = g["rtotcap_min"].dropna()
         if len(wk) > 24 * 200:   # the published reserve figure on the same hours, where it exists
@@ -359,6 +330,169 @@ def year_2026(h: pd.DataFrame, m: pd.DataFrame) -> dict:
             "total_p01": round(float(g["q_total"].quantile(0.01))), "non_battery_p01": round(float(g["q_nonbatt"].quantile(0.01))),
         })
         out["years"][str(year)] = row
+    return out
+
+
+def billing_peaks(h: pd.DataFrame) -> dict:
+    """How tight the grid was in the hours that set transmission charges under the 12CP rule.
+
+    The rule adopted December 17, 2026 (Project 58000) bills on the half hour of
+    highest total demand in each month, October through September.  Hourly data
+    stands in for half hours.  Rank 1 is the tightest hour of the month.  The
+    last two years use one reserve definition throughout (the total rebuilt from
+    unit files); October 2023 - September 2024 uses ERCOT's published total.
+    """
+    out = {}
+    for name, a, b, col in (("2023-24", "2023-10-01", "2024-09-30 23:00", "rtotcap_min"),
+                            ("2024-25", "2024-10-01", "2025-09-30 23:00", "q_total"),
+                            ("2025-26", "2025-10-01", "2026-09-30 23:00", "q_total")):
+        g = h.loc[a:b]
+        rows = []
+        for (y, mo), mg in g.groupby([g.index.year, g.index.month]):
+            r = mg[col]
+            cp, npk = mg["load"].idxmax(), mg["net"].idxmax()
+            if r.notna().sum() < 600 or pd.isna(r[cp]) or pd.isna(r[npk]):
+                continue
+            rows.append({
+                "month": f"{y}-{mo:02d}", "hours": int(r.notna().sum()),
+                "peak_at": cp.strftime("%Y-%m-%d %H:00"), "net_peak_at": npk.strftime("%Y-%m-%d %H:00"),
+                "rank": int((r < r[cp]).sum()) + 1, "net_rank": int((r < r[npk]).sum()) + 1,
+                "reserve": round(float(r[cp])), "net_reserve": round(float(r[npk])), "lowest": round(float(r.min())),
+                "price": round(float(mg["price"][cp]), 1), "net_price": round(float(mg["price"][npk]), 1),
+            })
+        d = pd.DataFrame(rows)
+        summer = d["month"].str[-2:].isin(["06", "07", "08", "09"])
+        winter = d["month"].str[-2:].isin(["12", "01", "02"])
+        out[name] = {
+            "months": rows, "rank_median": float(d["rank"].median()), "net_rank_median": float(d["net_rank"].median()),
+            "rank_median_4cp_months": float(d.loc[summer, "rank"].median()), "rank_median_winter": float(d.loc[winter, "rank"].median()),
+            "in_tightest_10pct": int((d["rank"] <= 0.1 * d["hours"]).sum()), "net_in_tightest_10pct": int((d["net_rank"] <= 0.1 * d["hours"]).sum()),
+            "reserve_median": round(float(d["reserve"].median())), "net_reserve_median": round(float(d["net_reserve"].median())),
+        }
+    return out
+
+
+def priciest_hours_by_clock(h: pd.DataFrame) -> list[dict]:
+    """When each year's 100 most expensive hours fall, January to October so years compare."""
+    rows = []
+    for year in range(2015, 2027):
+        g = h[(h.index.year == year) & (h.index.month <= 10)]
+        t = g["price"].nlargest(100).index.hour
+        rows.append({"year": year, "afternoon_13_17": int(np.isin(t, [13, 14, 15, 16, 17]).sum()),
+                     "evening_18_20": int(np.isin(t, [18, 19, 20]).sum()), "late_21_01": int(np.isin(t, [21, 22, 23, 0, 1]).sum())})
+    return rows
+
+
+def location_in_tight_hours(h: pd.DataFrame) -> list[dict]:
+    """Load-zone price minus the hub average in each year's 100 tightest hours.
+
+    A zone that is dear when the whole system is tight is one that power could
+    not reach; one that is cheap had supply the rest of the grid could not use.
+    Real-time prices, so it reflects the network as it was operated.
+    """
+    rows = []
+    for year in range(2019, 2027):
+        g = h[h.index.year == year]
+        t = (g["rtotcap_min"] if year < 2024 else g["q_total"]).dropna().nsmallest(100).index
+        row: dict = {"year": year}
+        for z in ("west", "north", "south", "houston"):
+            d = (g[f"price_lz_{z}"] - g["price"]).loc[t]
+            row[z] = {"mean": round(float(d.mean()), 1), "median": round(float(d.median()), 1),
+                      "dearer_hours": int((d > 5).sum()), "cheaper_hours": int((d < -5).sum())}
+        rows.append(row)
+    return rows
+
+
+def flexibility_value(h: pd.DataFrame) -> list[dict]:
+    """What a load saves on energy, per kW, by being off in the grid's tightest 0.5% of hours.
+
+    Set against the transmission charge, which a new large load can no longer
+    reduce by curtailing (85% of contracted demand is billed regardless).
+    """
+    rows = []
+    for year in range(2015, 2027):
+        g = h[h.index.year == year]
+        r = (g["rtotcap_min"] if year < 2026 else g["q_total"]).dropna()
+        n = int(round(0.005 * len(r)))
+        p = g["price"].reindex(r.index)
+        t = r.nsmallest(n).index
+        rows.append({"year": year, "hours": n, "hours_with_data": int(len(r)),
+                     "saved_per_kw": round(float(p[t].sum()) / 1000, 2),
+                     "saved_net_of_average_per_kw": round(float((p[t] - p.mean()).sum()) / 1000, 2),
+                     "priciest_hours_per_kw": round(float(p.nlargest(n).sum()) / 1000, 2),
+                     "mean_price": round(float(p.mean()), 2)})
+    return rows
+
+
+def backed_reserves(h: pd.DataFrame) -> dict:
+    """2026 room when each battery counts only for energy it held, unit by unit.
+
+    Two jobs, two tests (headroom.batteries).  Batteries hold the reserve floor
+    only as far as they had `ready` energy for it at that moment; plant covers
+    the rest.  Beyond the floor, batteries may serve the new load only with
+    power they could have kept up for `serve` hours on top of what they did.
+    Room is the largest flat load at a 0.5% curtailment budget.
+    """
+    path = PROC / "battery_backed.parquet"
+    if not path.exists():
+        return {}
+    b = pd.read_parquet(path)
+    c = quarter_hours()
+    c["t"] = c["ts"].dt.floor("15min")
+    d = c.merge(b, on="t", how="inner").dropna(subset=["b0", "rebuilt_nonbatt"])
+    # the unit extract and the class totals must agree on plain power headroom
+    check = float((d["b0"] - d["storage_head"]).abs().median())
+    d["hour"] = d["ts"].dt.floor("h")
+    out: dict = {"first": str(d["ts"].min()), "last": str(d["ts"].max()), "power_check_mw": round(check, 1),
+                 "hours": int(d["hour"].nunique()), "floors": {}}
+
+    def margin(floor: float, cold: bool, hold: float, serve: int | None) -> pd.Series:
+        plant = d["rebuilt_nonbatt"] + (d["cold_available"] if cold else 0.0)
+        r = d[f"r{hold}"]
+        surplus = (r - floor).clip(lower=0)
+        help_ = np.minimum(surplus, d[f"b{serve}"]) if serve else 0.0
+        return (plant - (floor - r).clip(lower=0) + help_).groupby(d["hour"]).min()
+
+    for floor in (EDGE, WHOLE):
+        f = {}
+        for cold in (True, False):
+            power = (d["rebuilt_nonbatt"] + (d["cold_available"] if cold else 0.0) + d["b0"] - floor).groupby(d["hour"]).min()
+            f["with_cold" if cold else "no_cold"] = {
+                "by_power": round(M.headroom(power.values, 0.005)),
+                **{f"hold{hold}_serve{serve or 0}": round(M.headroom(margin(floor, cold, hold, serve).values, 0.005))
+                   for hold in (0.5, 1, 2) for serve in (None, 1, 2, 4)}}
+        out["floors"][str(floor)] = f
+    # the hours that matter: 100 tightest by power-counted total
+    hourly = d.loc[d.groupby("hour")["rebuilt_total"].idxmin()].set_index("hour")
+    tight = hourly.nsmallest(100, "rebuilt_total")
+    out["tight"] = {k: round(float(tight[v].mean())) for k, v in
+                    {"non_battery": "rebuilt_nonbatt", "power": "b0", "ready_half": "r0.5", "ready_1h": "r1", "ready_2h": "r2",
+                     "sustain_1h": "b1", "sustain_2h": "b2", "sustain_4h": "b4", "stored": "stored"}.items()}
+    # which hours are tight once a battery must have an hour of energy to count?
+    totals = {"power": "b0", "ready_1h": "r1"}
+    low = {k: (d["rebuilt_nonbatt"] + d[v]).groupby(d["hour"]).min() for k, v in totals.items()}
+    sets = {k: x.nsmallest(100).index for k, x in low.items()}
+    out["tight_shift"] = {
+        "overlap": int(len(set(sets["power"]) & set(sets["ready_1h"]))),
+        **{k: {"by_hour": {int(a): int(b) for a, b in pd.Series(ix.hour).value_counts().sort_index().items()},
+               "mean": round(float(low[k][ix].mean())), "lowest": round(float(low[k].min())), "lowest_at": str(low[k].idxmin()),
+               "hours_below_6500": int((low[k] < WHOLE).sum()), "hours_below_3000": int((low[k] < EDGE).sum()),
+               "days_below_6500": int(pd.Index(low[k].index[low[k] < WHOLE].date).nunique())} for k, ix in sets.items()}}
+    # an outside check: were those hours expensive too?
+    price = h["price"]
+    only = {"power_only": set(sets["power"]) - set(sets["ready_1h"]), "ready_only": set(sets["ready_1h"]) - set(sets["power"]),
+            "both": set(sets["power"]) & set(sets["ready_1h"])}
+    out["tight_shift"]["price"] = {**{k: round(float(price.reindex(sorted(v)).mean())) for k, v in only.items()},
+                                   "all_hours": round(float(price.reindex(low["power"].index).mean()))}
+    # what a load would have to bring: on-site battery hours that remove all curtailment
+    bring = {}
+    m2 = margin(WHOLE, True, 1, 2)
+    for L in (1000, 2000, 3000, 5000):
+        st = M.event_stats(m2, L)
+        bring[str(L)] = {"rate": round(M.curtail_rate(m2.values, L), 5), "hours": st.hours, "events": st.n_events, "longest": st.max_h,
+                         "battery_h_all": round(M.battery_hours_needed(m2.values, L, 0.0), 1),
+                         "battery_h_99pct": round(M.battery_hours_needed(m2.values, L, 0.01 * M.curtail_rate(m2.values, L)), 1)}
+    out["bring_your_own"] = bring
     return out
 
 
@@ -687,6 +821,12 @@ def run() -> dict:
         "uri": uri_hours(m),
         "y2026": year_2026(h, m),
         "battery_energy": battery_energy_2026(h),
+        "backed": backed_reserves(h),
+        "billing_peaks": billing_peaks(h),
+        "flexibility_value": flexibility_value(h),
+        "location": location_in_tight_hours(h),
+        "priciest": priciest_hours_by_clock(h),
+        "postage_stamp": {str(k): v for k, v in POSTAGE_STAMP.items()},
         "interval_counting": interval_counting(sced),
         "composition": reserve_composition(h),
         "outages": outages_by_month(h),

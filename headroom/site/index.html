@@ -227,7 +227,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
       <figcaption>Where each year's 100 tightest hours fall, by month (rows) and hour of day (columns), pooled over each period. Tightness is the lowest reserve reading in the hour.</figcaption>
     </figure>
     <div class="prose">
-      <p>Large customers in ERCOT pay for transmission according to their demand during four summer peaks (4CP), so they have a strong reason to switch off on hot afternoons between 3 and 6 pm. In 2019, <span class="v" data-v="in4cp19">–</span> of the year's 100 tightest hours fell in that window. In 2024 and 2025, none did. In 2025 the hour of the monthly demand peak was typically only the <span class="v" data-v="cprank25">–</span>th tightest hour of its month, with <span class="v" data-v="rescp25">–</span> GW in reserve; the hour of peak demand net of wind and solar was typically the <span class="v" data-v="netrank25">–</span>. A proposal published in July 2026 would move from four peaks to twelve. If the twelve are still peaks of total demand, the signal stays pointed at the wrong hours.</p>
+      <p>Until now large customers in ERCOT have paid for transmission according to their demand during four summer peaks (4CP), so they have had a strong reason to switch off on hot afternoons between 3 and 6 pm. In 2019, <span class="v" data-v="in4cp19">–</span> of the year's 100 tightest hours fell in that window. In 2024 and 2025, none did. In 2025 the hour of the monthly demand peak was typically only the <span class="v" data-v="cprank25">–</span>th tightest hour of its month, with <span class="v" data-v="rescp25">–</span> GW in reserve; the hour of peak demand net of wind and solar was typically the <span class="v" data-v="netrank25">–</span>.</p>
     </div>
     <figure>
       <div class="chart">
@@ -237,6 +237,26 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
       <figcaption>Share of each year's 100 tightest hours.</figcaption>
       <details class="table"><summary>Show as a table</summary><div class="scroll" id="table-4cp"></div></details>
     </figure>
+  </section>
+
+  <section id="rule">
+    <h2>The new transmission rule does not reward flexibility when it is needed</h2>
+    <div class="prose">
+      <p>On December 17, 2026 the PUC replaced the four summer peaks with twelve monthly ones (Project 58000, effective January 6, 2027). They are still peaks of total demand, leaving out only exports and storage charging. Applied to October 2025 through September 2026, the twelve billing hours had a median of <span class="v" data-v="bpres">–</span> GW in reserve, and the typical one was the <span class="v" data-v="bprank">–</span> tightest hour of its month. The hours of peak demand net of wind and solar were typically the <span class="v" data-v="bpnet">–</span>. Winter is the exception: from December to February the two nearly coincide.</p>
+    </div>
+    <figure>
+      <div class="chart">
+        <div class="legend"><span><i class="sw-dot" style="background:var(--s2)"></i>At the month's demand peak, which sets the charge</span><span><i class="sw-dot" style="background:var(--s1)"></i>At the month's peak net of wind and solar</span></div>
+        <div id="chart-12cp"></div>
+      </div>
+      <figcaption>Reserves in GW, October 2025 to September 2026, on the total rebuilt from unit files. Hourly data stands in for the rule's half-hour intervals.</figcaption>
+      <details class="table"><summary>Show as a table</summary><div class="scroll" id="table-12cp"></div></details>
+    </figure>
+    <div class="prose">
+      <p>New large loads face a second provision. For 15 years they are billed on at least 85% of the demand they contracted for, or on their own highest demand if that is greater. Switching off in a tight hour does not lower that bill. The Commission considered a separate rate for flexible loads and declined, reasoning that such loads can respond to energy prices instead and should still pay for the wires built to serve them.</p>
+      <p>Energy prices have been paying little for it. A load that was off through 2025's <span class="v" data-v="fvn25">–</span> tightest hours saved about $<span class="v" data-v="fv25">–</span> per kW of demand. Through October 2026 the figure was $<span class="v" data-v="fv26">–</span>. In the hot summer of 2023 it was $<span class="v" data-v="fv23">–</span>. The transmission charge is $<span class="v" data-v="stamp26">–</span> per kW a year. An existing customer that avoids all twelve billing half-hours can escape most of that, usually at times when the grid has power to spare.</p>
+      <p class="sub">The charge exists to pay for wires, and the Commission's stated view is that resource adequacy is not what drives transmission cost. The point here is narrower: the incentive to cut demand that the rule deliberately keeps now falls mostly in hours when cutting demand does not help. ERCOT's market monitor made the same observation about total and net peaks in its August 2026 comments.</p>
+    </div>
   </section>
 
   <section id="long">
@@ -427,6 +447,12 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
       { k: "interruptible_load", n: "Interruptible customers", c: "var(--s3)", o: 1 },
       { k: "offline_quick_start", n: "Off-line quick-start plants", c: "var(--mute)", o: 1 },
     ];
+    const fv = Object.fromEntries(R.flexibility_value.map(r => [r.year, r])), bp = R.billing_peaks["2025-26"];
+    Object.assign(V, {
+      bpres: gw(bp.reserve_median), bprank: ord(Math.round(bp.rank_median)), bpnet: ord(Math.round(bp.net_rank_median)),
+      fvn25: fmt(fv[2025].hours), fv25: fmt(fv[2025].saved_per_kw), fv26: fmt(fv[2026].saved_per_kw), fv23: fmt(fv[2023].saved_per_kw),
+      stamp26: fmt(R.postage_stamp[2026], 2),
+    });
     const c25 = comp(2025);
     if (c25) {
       Object.assign(V, {
@@ -615,6 +641,29 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
         rows.map(r => [r.year, fmt(r.tight_in_4cp_window * 100) + "%", fmt(r.tight_evening_18_21 * 100) + "%", fmt(r.cp_rank_median), fmt(r.net_peak_rank_median), gw(r.reserve_at_cp_median), gw(r.reserve_month_min_median)]));
     }
     responsive(drawCP);
+
+    /* ---- 12CP: reserves at billing peaks ---- */
+    const BP = R.billing_peaks["2025-26"];
+    function draw12() {
+      const rows = BP.months, host = $("#chart-12cp"), f = frame(host, 270, { l: 40, r: 12, t: 24, b: 30 });
+      const ax = niceAxis(Math.max(...rows.map(r => Math.max(r.reserve, r.net_reserve))) / 1000 * 1.04);
+      f.s.setAttribute("aria-label", "Reserves at each month's demand peak and net demand peak");
+      yAxis(f, ax.max, ax.n, t => fmt(t, ax.decimals));
+      const band = (f.x1 - f.x0) / rows.length, Y = v => f.y0 - (v / 1000 / ax.max) * (f.y0 - f.y1);
+      rows.forEach((r, i) => {
+        const cx = f.x0 + band * (i + 0.5), mo = +r.month.slice(5) - 1;
+        svg("line", { x1: cx, x2: cx, y1: Y(r.reserve), y2: Y(r.net_reserve), stroke: "var(--axis)", "stroke-width": 2 }, f.s);
+        svg("circle", { cx, cy: Y(r.net_reserve), r: 5, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2 }, f.s);
+        svg("circle", { cx, cy: Y(r.reserve), r: 5, fill: "var(--s2)", stroke: "var(--surface)", "stroke-width": 2 }, f.s);
+        const t = svg("text", { x: cx, y: f.y0 + 18, "text-anchor": "middle" }, f.s); t.textContent = band < 34 ? MONTHS[mo][0] : MONTHS[mo];
+        const hit = svg("rect", { x: cx - band / 2, y: f.y1, width: band, height: f.y0 - f.y1, fill: "transparent" }, f.s);
+        hover(hit, el => { tipTitle(el, MONTHS[mo] + " " + r.month.slice(0, 4)); tipRow(el, "var(--s2)", "Demand peak, " + hourLabel(+r.peak_at.slice(11, 13)), gw(r.reserve) + " GW"); tipRow(el, "var(--s1)", "Net peak, " + hourLabel(+r.net_peak_at.slice(11, 13)), gw(r.net_reserve) + " GW"); tipRow(el, null, "Tightness rank of demand peak", r.rank + " of " + r.hours); });
+      });
+      const u = svg("text", { x: f.x0 - 30, y: 12 }, f.s); u.textContent = "GW";
+      table($("#table-12cp"), ["Month", "Demand peak", "Reserves then, GW", "Tightness rank in month", "Net peak", "Reserves then, GW", "Rank"],
+        rows.map(r => [r.month, r.peak_at.slice(8, 10) + ", " + hourLabel(+r.peak_at.slice(11, 13)), gw(r.reserve), fmt(r.rank), r.net_peak_at.slice(8, 10) + ", " + hourLabel(+r.net_peak_at.slice(11, 13)), gw(r.net_reserve), fmt(r.net_rank)]));
+    }
+    responsive(draw12);
 
     /* ---- battery curves ---- */
     const battSeries = [{ y: 2024, c: "var(--s2)" }, { y: 2025, c: "var(--s1)" }];

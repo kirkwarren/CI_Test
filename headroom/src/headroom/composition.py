@@ -26,6 +26,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "data" / "processed" / "cache" / "composition"
+UNITS = ROOT / "data" / "processed" / "cache" / "battery_units"   # one row per battery per quarter hour
 OUT = ROOT / "data" / "processed" / "composition.parquet"
 UA = {"User-Agent": "Mozilla/5.0 (research; headroom-model)"}
 REPORT_TYPE = 13052
@@ -109,6 +110,25 @@ def reduce_day_rtc(zf: zipfile.ZipFile) -> pd.DataFrame:
     return out.reset_index()
 
 
+def battery_units(zf: zipfile.ZipFile) -> pd.DataFrame:
+    """Per-battery state once per quarter hour (first dispatch run in it), all statuses kept."""
+    name = next(n for n in zf.namelist() if "ESR_Data_in_SCED" in n)
+    names = pd.read_csv(zf.open(name), usecols=["Resource Name"])["Resource Name"]
+    e = _read(zf, "ESR_Data_in_SCED", RTC_BASE + UP_AWARDS + ["State of Charge", "Minimum SOC", "Maximum SOC"])
+    e["unit"] = names.values
+    runs = pd.Series(np.sort(e["ts"].unique()))
+    keep = runs[~runs.dt.floor("15min").duplicated()]
+    e = e[e["ts"].isin(keep)]
+    out = pd.DataFrame({
+        "ts": e["ts"], "unit": e["unit"].astype("category"), "status": e["status"].astype("category"),
+        "hsl": e["HSL"], "bp": e["Base Point"], "out": e["Telemetered Net Output"], "as_up": e["as_up"],
+        "soc": e["State of Charge"], "soc_min": e["Minimum SOC"], "soc_max": e["Maximum SOC"],
+    })
+    num = ["hsl", "bp", "out", "as_up", "soc", "soc_min", "soc_max"]
+    out[num] = out[num].astype("float32")
+    return out.reset_index(drop=True)
+
+
 def reduce_day(zip_bytes: bytes) -> pd.DataFrame:
     """One row per SCED run: headroom, output and capability by resource class."""
     zf = zipfile.ZipFile(io.BytesIO(zip_bytes))
@@ -170,21 +190,34 @@ def _fetch(doc_id: str, tries: int = 6) -> bytes:
     raise RuntimeError(f"could not download {doc_id}")
 
 
+def _needed(day: dt.date) -> bool:
+    if not (CACHE / f"{day}.parquet").exists():
+        return True
+    return day >= RTC_START and not (UNITS / f"{day}.parquet").exists()
+
+
 def _one(day: dt.date, doc_id: str) -> str:
+    data = _fetch(doc_id)
+    msg = []
     path = CACHE / f"{day}.parquet"
-    if path.exists():
-        return "cached"
-    df = reduce_day(_fetch(doc_id))
-    # the archive's operating day is authoritative; keep only its rows
-    df = df[df["ts"].dt.date == day] if (df["ts"].dt.date == day).any() else df
-    df.to_parquet(path, index=False)
-    return f"{len(df)} runs"
+    if not path.exists():
+        df = reduce_day(data)
+        # the archive's operating day is authoritative; keep only its rows
+        df = df[df["ts"].dt.date == day] if (df["ts"].dt.date == day).any() else df
+        df.to_parquet(path, index=False)
+        msg.append(f"{len(df)} runs")
+    if day >= RTC_START:
+        u = battery_units(zipfile.ZipFile(io.BytesIO(data)))
+        u.to_parquet(UNITS / f"{day}.parquet", index=False, compression="zstd")
+        msg.append(f"{len(u)} battery rows")
+    return ", ".join(msg)
 
 
 def build(workers: int = 3) -> None:
     CACHE.mkdir(parents=True, exist_ok=True)
+    UNITS.mkdir(parents=True, exist_ok=True)
     docs = _doclist()
-    todo = sorted(d for d in docs if not (CACHE / f"{d}.parquet").exists())
+    todo = sorted((d for d in docs if _needed(d)), reverse=True)   # newest first
     print(f"{len(docs)} days available, {len(todo)} to fetch", flush=True)
     with ThreadPoolExecutor(workers) as ex:
         for k, (day, res) in enumerate(zip(todo, ex.map(lambda d: _safe(d, docs[d]), todo))):

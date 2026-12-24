@@ -2,7 +2,7 @@
  "meta": {
   "load_range": [
    "2015-01-01 00:00:00",
-   "2026-10-31 23:00:00"
+   "2026-11-30 23:00:00"
   ],
   "reserve_range": [
    "2015-01-01 00:00:00",
@@ -10,7 +10,7 @@
   ],
   "unit_range": [
    "2024-01-24 00:00:00",
-   "2026-10-02 23:00:00"
+   "2026-10-25 23:00:00"
   ],
   "floors": [
    2000,
@@ -30,7 +30,7 @@
   ],
   "edge": 3000,
   "whole": 6500,
-  "sced_intervals": 1266217,
+  "sced_intervals": 1272326,
   "intervals_with_reserves": 1161690
  },
  "context": [
@@ -234,21 +234,21 @@
   },
   {
    "year": 2026,
-   "hours": 7295,
+   "hours": 8015,
    "reserve_hours": 0,
    "peak_load": 91134,
    "peak_load_at": "2026-07-22 17:00:00",
-   "mean_load": 59751,
+   "mean_load": 58944,
    "peak_net": 75118,
    "peak_net_at": "2026-07-22 20:00:00",
-   "wind_mean": 13906,
-   "solar_mean": 9939,
-   "storage_max": 11892,
+   "wind_mean": 13608,
+   "solar_mean": 9697,
+   "storage_max": 11900,
    "reserve_p01": null,
    "reserve_p50": null,
    "reserve_min": null,
    "price_mean": 32.12,
-   "load_fwest_mean": 7640
+   "load_fwest_mean": 7625
   }
  ],
  "headroom": {
@@ -1492,7 +1492,7 @@
      "0.005": 0,
      "0.01": 0,
      "0.02": 0,
-     "0.05": 4338
+     "0.05": 5124
     }
    }
   },
@@ -1587,12 +1587,12 @@
      "0.05": 14146
     },
     "2026": {
-     "0.001": 1171,
-     "0.0025": 1917,
-     "0.005": 3095,
-     "0.01": 5068,
-     "0.02": 7991,
-     "0.05": 14385
+     "0.001": 1246,
+     "0.0025": 2033,
+     "0.005": 3300,
+     "0.01": 5373,
+     "0.02": 8513,
+     "0.05": 15328
     }
    }
   }
@@ -2744,202 +2744,177 @@
   "below_3000": 36
  },
  "y2026": {
-  "window": "January 24 to October 2",
+  "window": "January 24 to October 25",
   "years": {
    "2024": {
-    "hours": 6071,
+    "hours": 6623,
     "floors": {
      "3000": {
       "all_power": {
-       "0.0025": 5195,
-       "0.005": 5947,
-       "0.01": 6816
+       "0.0025": 5172,
+       "0.005": 5905,
+       "0.01": 6771
       },
       "with_cold_all_power": {
-       "0.0025": 6714,
-       "0.005": 8141,
-       "0.01": 9874
+       "0.0025": 6597,
+       "0.005": 7950,
+       "0.01": 9678
       }
      },
      "6500": {
       "all_power": {
-       "0.0025": 322,
-       "0.005": 1326,
-       "0.01": 2269
+       "0.0025": 359,
+       "0.005": 1299,
+       "0.01": 2207
       },
       "with_cold_all_power": {
-       "0.0025": 1689,
-       "0.005": 3378,
-       "0.01": 5110
+       "0.0025": 1834,
+       "0.005": 3185,
+       "0.01": 4873
       }
      }
     },
     "workbook_all_power": {
-     "3000": 6878,
-     "6500": 2089
+     "3000": 6755,
+     "6500": 1936
     },
-    "mean_load": 53826,
+    "mean_load": 53690,
     "peak_load": 85199,
-    "net_p999": 68145,
-    "battery_power_online": 4605,
-    "tight_total": 7416,
-    "tight_non_battery": 4127,
-    "tight_battery": 3288,
-    "tight_cold_available": 3141,
-    "tight_thermal_headroom": 1603,
-    "tight_thermal_off_available": 4348,
-    "tight_thermal_outage": 8397,
-    "hours_below_6500": 11,
+    "net_p999": 68002,
+    "battery_power_online": 4768,
+    "tight_total": 7316,
+    "tight_non_battery": 4016,
+    "tight_battery": 3299,
+    "tight_cold_available": 2999,
+    "tight_thermal_headroom": 1589,
+    "tight_thermal_off_available": 4082,
+    "tight_thermal_outage": 8325,
+    "hours_below_6500": 12,
     "hours_below_3000": 0,
-    "firm_hours_below_6500": 92,
-    "firm_lowest_100": 5060,
-    "tight_thermal_online_headroom": 1603,
-    "total_p01": 7825,
-    "non_battery_p01": 4240
+    "firm_hours_below_6500": 118,
+    "firm_lowest_100": 4809,
+    "tight_thermal_online_headroom": 1589,
+    "total_p01": 7766,
+    "non_battery_p01": 4147
    },
    "2025": {
-    "hours": 6047,
+    "hours": 6599,
     "floors": {
      "3000": {
       "all_power": {
-       "0.0025": 6605,
-       "0.005": 7368,
-       "0.01": 8355
+       "0.0025": 6412,
+       "0.005": 7210,
+       "0.01": 8242
       },
       "with_cold_all_power": {
-       "0.0025": 8537,
-       "0.005": 9808,
-       "0.01": 11505
+       "0.0025": 8386,
+       "0.005": 9644,
+       "0.01": 11316
       }
      },
      "6500": {
       "all_power": {
-       "0.0025": 2331,
-       "0.005": 3031,
-       "0.01": 3941
+       "0.0025": 2050,
+       "0.005": 2799,
+       "0.01": 3758
       },
       "with_cold_all_power": {
-       "0.0025": 4174,
-       "0.005": 5351,
-       "0.01": 6943
+       "0.0025": 4000,
+       "0.005": 5168,
+       "0.01": 6744
       }
      }
     },
     "workbook_all_power": {
-     "3000": 8510,
-     "6500": 4132
+     "3000": 8312,
+     "6500": 3879
     },
-    "mean_load": 57214,
+    "mean_load": 57130,
     "peak_load": 83679,
-    "net_p999": 67409,
-    "battery_power_online": 9056,
-    "tight_total": 8618,
-    "tight_non_battery": 3807,
-    "tight_battery": 4811,
-    "tight_cold_available": 3227,
-    "tight_thermal_headroom": 1394,
-    "tight_thermal_off_available": 4499,
-    "tight_thermal_outage": 10500,
-    "hours_below_6500": 0,
+    "net_p999": 67287,
+    "battery_power_online": 9202,
+    "tight_total": 8381,
+    "tight_non_battery": 3629,
+    "tight_battery": 4752,
+    "tight_cold_available": 3026,
+    "tight_thermal_headroom": 1251,
+    "tight_thermal_off_available": 4218,
+    "tight_thermal_outage": 11076,
+    "hours_below_6500": 1,
     "hours_below_3000": 0,
-    "firm_hours_below_6500": 192,
-    "firm_lowest_100": 4464,
-    "tight_thermal_online_headroom": 1394,
-    "total_p01": 8944,
-    "non_battery_p01": 3421
+    "firm_hours_below_6500": 233,
+    "firm_lowest_100": 4287,
+    "tight_thermal_online_headroom": 1251,
+    "total_p01": 8812,
+    "non_battery_p01": 3260
    },
    "2026": {
-    "hours": 6047,
+    "hours": 6599,
     "floors": {
      "3000": {
       "all_power": {
-       "0.0025": 9297,
-       "0.005": 10544,
-       "0.01": 11984
+       "0.0025": 9264,
+       "0.005": 10509,
+       "0.01": 11968
       },
       "with_cold_all_power": {
-       "0.0025": 11107,
-       "0.005": 13114,
-       "0.01": 15584
-      },
-      "energy": {
-       "batteries_hold_reserve": {
-        "cold_1h": 5908,
-        "cold_2h": 5376,
-        "no_cold_1h": 4563
-       },
-       "plant_holds_reserve": {
-        "cold_1h": 2637,
-        "cold_2h": 2637,
-        "no_cold_1h": 1592
-       }
+       "0.0025": 10871,
+       "0.005": 12817,
+       "0.01": 15341
       }
      },
      "6500": {
       "all_power": {
-       "0.0025": 4992,
-       "0.005": 6219,
-       "0.01": 7678
+       "0.0025": 4961,
+       "0.005": 6176,
+       "0.01": 7643
       },
       "with_cold_all_power": {
-       "0.0025": 6683,
-       "0.005": 8546,
-       "0.01": 11072
-      },
-      "energy": {
-       "batteries_hold_reserve": {
-        "cold_1h": 4480,
-        "cold_2h": 2466,
-        "no_cold_1h": 2766
-       },
-       "plant_holds_reserve": {
-        "cold_1h": 1248,
-        "cold_2h": 744,
-        "no_cold_1h": 42
-       }
+       "0.0025": 6482,
+       "0.005": 8230,
+       "0.01": 10781
       }
      }
     },
-    "mean_load": 61088,
+    "mean_load": 60684,
     "peak_load": 91134,
-    "net_p999": 72925,
-    "battery_power_online": 14681,
-    "tight_total": 10891,
-    "tight_non_battery": 3840,
-    "tight_battery": 7051,
-    "tight_cold_available": 2635,
-    "tight_thermal_headroom": 1312,
-    "tight_thermal_off_available": 3888,
-    "tight_thermal_outage": 8919,
+    "net_p999": 72693,
+    "battery_power_online": 14894,
+    "tight_total": 10743,
+    "tight_non_battery": 3707,
+    "tight_battery": 7036,
+    "tight_cold_available": 2357,
+    "tight_thermal_headroom": 1247,
+    "tight_thermal_off_available": 3520,
+    "tight_thermal_outage": 9383,
     "hours_below_6500": 0,
     "hours_below_3000": 0,
-    "firm_hours_below_6500": 212,
-    "firm_lowest_100": 3903,
-    "tight_thermal_online_headroom": 1312,
-    "total_p01": 11426,
-    "non_battery_p01": 3360
+    "firm_hours_below_6500": 266,
+    "firm_lowest_100": 3605,
+    "tight_thermal_online_headroom": 1247,
+    "total_p01": 11398,
+    "non_battery_p01": 3306
    }
-  },
-  "award_hours": 1.0
+  }
  },
  "battery_energy": {
   "first": "2026-01-24 00:00:00",
-  "last": "2026-10-02 23:00:00",
-  "days": 252,
-  "fleet_energy_gwh": 29.4,
-  "fleet_power_gw": 14.7,
+  "last": "2026-10-25 23:00:00",
+  "days": 275,
+  "fleet_energy_gwh": 29.9,
+  "fleet_power_gw": 14.9,
   "fleet_energy_gwh_september": 34.3,
   "fleet_power_gw_september": 16.8,
-  "lows_in_morning": 69,
-  "days_below_10pct": 28,
-  "days_below_20pct": 137,
-  "median_daily_low": 0.186,
+  "lows_in_morning": 80,
+  "days_below_10pct": 32,
+  "days_below_20pct": 151,
+  "median_daily_low": 0.182,
   "usual_low_hour": 23,
-  "tight_battery_headroom": 7051,
-  "tight_battery_stored": 17110,
-  "tight_battery_output": 7878,
-  "tight_stored_share": 0.542,
-  "tight_hours_at_full_use": 1.15,
+  "tight_battery_headroom": 7036,
+  "tight_battery_stored": 17926,
+  "tight_battery_output": 8063,
+  "tight_stored_share": 0.555,
+  "tight_hours_at_full_use": 1.19,
   "profile": {
    "stored_gwh": [
     3.28,
@@ -3003,6 +2978,1083 @@
    "gwh_22": 3.8,
    "output_20": 10505
   }
+ },
+ "backed": {
+  "first": "2025-12-06 00:00:17",
+  "last": "2026-10-25 23:45:18",
+  "power_check_mw": 0.0,
+  "hours": 7775,
+  "floors": {
+   "3000": {
+    "with_cold": {
+     "by_power": 13378,
+     "hold0.5_serve0": 5363,
+     "hold0.5_serve1": 9779,
+     "hold0.5_serve2": 7881,
+     "hold0.5_serve4": 6484,
+     "hold1_serve0": 5300,
+     "hold1_serve1": 8407,
+     "hold1_serve2": 7340,
+     "hold1_serve4": 6271,
+     "hold2_serve0": 4936,
+     "hold2_serve1": 6390,
+     "hold2_serve2": 6196,
+     "hold2_serve4": 5607
+    },
+    "no_cold": {
+     "by_power": 10714,
+     "hold0.5_serve0": 4177,
+     "hold0.5_serve1": 7800,
+     "hold0.5_serve2": 6453,
+     "hold0.5_serve4": 5249,
+     "hold1_serve0": 4133,
+     "hold1_serve1": 6321,
+     "hold1_serve2": 5830,
+     "hold1_serve4": 5051,
+     "hold2_serve0": 3859,
+     "hold2_serve1": 4652,
+     "hold2_serve2": 4595,
+     "hold2_serve4": 4337
+    }
+   },
+   "6500": {
+    "with_cold": {
+     "by_power": 8767,
+     "hold0.5_serve0": 4594,
+     "hold0.5_serve1": 5485,
+     "hold0.5_serve2": 5462,
+     "hold0.5_serve4": 5125,
+     "hold1_serve0": 3073,
+     "hold1_serve1": 3188,
+     "hold1_serve2": 3188,
+     "hold1_serve4": 3159,
+     "hold2_serve0": 570,
+     "hold2_serve1": 570,
+     "hold2_serve2": 570,
+     "hold2_serve4": 570
+    },
+    "no_cold": {
+     "by_power": 6425,
+     "hold0.5_serve0": 3355,
+     "hold0.5_serve1": 3621,
+     "hold0.5_serve2": 3621,
+     "hold0.5_serve4": 3544,
+     "hold1_serve0": 1462,
+     "hold1_serve1": 1462,
+     "hold1_serve2": 1462,
+     "hold1_serve4": 1462,
+     "hold2_serve0": 0,
+     "hold2_serve1": 0,
+     "hold2_serve2": 0,
+     "hold2_serve4": 0
+    }
+   }
+  },
+  "tight": {
+   "non_battery": 3756,
+   "power": 6952,
+   "ready_half": 6374,
+   "ready_1h": 5822,
+   "ready_2h": 4498,
+   "sustain_1h": 3353,
+   "sustain_2h": 1558,
+   "sustain_4h": 630,
+   "stored": 17641
+  },
+  "tight_shift": {
+   "overlap": 19,
+   "power": {
+    "by_hour": {
+     "7": 3,
+     "17": 1,
+     "18": 5,
+     "19": 38,
+     "20": 44,
+     "21": 9
+    },
+    "mean": 10708,
+    "lowest": 7146,
+    "lowest_at": "2026-08-23 19:00:00",
+    "hours_below_6500": 0,
+    "hours_below_3000": 0,
+    "days_below_6500": 0
+   },
+   "ready_1h": {
+    "by_hour": {
+     "0": 6,
+     "1": 4,
+     "2": 2,
+     "6": 2,
+     "7": 8,
+     "8": 6,
+     "9": 2,
+     "10": 1,
+     "19": 1,
+     "20": 10,
+     "21": 23,
+     "22": 23,
+     "23": 12
+    },
+    "mean": 7353,
+    "lowest": 4819,
+    "lowest_at": "2026-08-26 22:00:00",
+    "hours_below_6500": 15,
+    "hours_below_3000": 0,
+    "days_below_6500": 10
+   },
+   "price": {
+    "power_only": 123,
+    "ready_only": 110,
+    "both": 335,
+    "all_hours": 32
+   }
+  },
+  "bring_your_own": {
+   "1000": {
+    "rate": 0.00185,
+    "hours": 22.0,
+    "events": 10,
+    "longest": 4.0,
+    "battery_h_all": 3.2,
+    "battery_h_99pct": 3.1
+   },
+   "2000": {
+    "rate": 0.00312,
+    "hours": 49.0,
+    "events": 17,
+    "longest": 5.0,
+    "battery_h_all": 3.7,
+    "battery_h_99pct": 3.5
+   },
+   "3000": {
+    "rate": 0.0047,
+    "hours": 72.0,
+    "events": 23,
+    "longest": 7.0,
+    "battery_h_all": 4.5,
+    "battery_h_99pct": 4.1
+   },
+   "5000": {
+    "rate": 0.00843,
+    "hours": 144.0,
+    "events": 36,
+    "longest": 8.0,
+    "battery_h_all": 5.7,
+    "battery_h_99pct": 5.0
+   }
+  }
+ },
+ "billing_peaks": {
+  "2023-24": {
+   "months": [
+    {
+     "month": "2023-10",
+     "hours": 744,
+     "peak_at": "2023-10-04 16:00",
+     "net_peak_at": "2023-10-04 16:00",
+     "rank": 10,
+     "net_rank": 10,
+     "reserve": 9453,
+     "net_reserve": 9453,
+     "lowest": 7770,
+     "price": 57.3,
+     "net_price": 57.3
+    },
+    {
+     "month": "2023-11",
+     "hours": 720,
+     "peak_at": "2023-11-08 15:00",
+     "net_peak_at": "2023-11-27 18:00",
+     "rank": 76,
+     "net_rank": 147,
+     "reserve": 10864,
+     "net_reserve": 12811,
+     "lowest": 7586,
+     "price": 46.4,
+     "net_price": 36.4
+    },
+    {
+     "month": "2023-12",
+     "hours": 744,
+     "peak_at": "2023-12-11 07:00",
+     "net_peak_at": "2023-12-30 07:00",
+     "rank": 22,
+     "net_rank": 5,
+     "reserve": 12344,
+     "net_reserve": 10779,
+     "lowest": 10275,
+     "price": 23.9,
+     "net_price": 141.8
+    },
+    {
+     "month": "2024-01",
+     "hours": 744,
+     "peak_at": "2024-01-16 07:00",
+     "net_peak_at": "2024-01-16 07:00",
+     "rank": 3,
+     "net_rank": 3,
+     "reserve": 6800,
+     "net_reserve": 6800,
+     "lowest": 6282,
+     "price": 377.0,
+     "net_price": 377.0
+    },
+    {
+     "month": "2024-02",
+     "hours": 696,
+     "peak_at": "2024-02-19 07:00",
+     "net_peak_at": "2024-02-12 20:00",
+     "rank": 21,
+     "net_rank": 22,
+     "reserve": 12275,
+     "net_reserve": 12294,
+     "lowest": 9414,
+     "price": 58.7,
+     "net_price": 32.7
+    },
+    {
+     "month": "2024-03",
+     "hours": 743,
+     "peak_at": "2024-03-05 16:00",
+     "net_peak_at": "2024-03-04 18:00",
+     "rank": 261,
+     "net_rank": 1,
+     "reserve": 16861,
+     "net_reserve": 6342,
+     "lowest": 6342,
+     "price": 17.2,
+     "net_price": 721.3
+    },
+    {
+     "month": "2024-04",
+     "hours": 720,
+     "peak_at": "2024-04-30 17:00",
+     "net_peak_at": "2024-04-16 20:00",
+     "rank": 437,
+     "net_rank": 4,
+     "reserve": 20339,
+     "net_reserve": 6281,
+     "lowest": 5120,
+     "price": 11.8,
+     "net_price": 694.2
+    },
+    {
+     "month": "2024-05",
+     "hours": 744,
+     "peak_at": "2024-05-27 16:00",
+     "net_peak_at": "2024-05-26 20:00",
+     "rank": 43,
+     "net_rank": 5,
+     "reserve": 10829,
+     "net_reserve": 7658,
+     "lowest": 4180,
+     "price": 145.6,
+     "net_price": 104.2
+    },
+    {
+     "month": "2024-06",
+     "hours": 720,
+     "peak_at": "2024-06-30 17:00",
+     "net_peak_at": "2024-06-23 20:00",
+     "rank": 294,
+     "net_rank": 3,
+     "reserve": 17983,
+     "net_reserve": 8016,
+     "lowest": 7864,
+     "price": 24.0,
+     "net_price": 96.4
+    },
+    {
+     "month": "2024-07",
+     "hours": 744,
+     "peak_at": "2024-07-01 17:00",
+     "net_peak_at": "2024-07-16 20:00",
+     "rank": 406,
+     "net_rank": 11,
+     "reserve": 22197,
+     "net_reserve": 9746,
+     "lowest": 7897,
+     "price": 21.7,
+     "net_price": 69.3
+    },
+    {
+     "month": "2024-08",
+     "hours": 744,
+     "peak_at": "2024-08-20 17:00",
+     "net_peak_at": "2024-08-20 19:00",
+     "rank": 121,
+     "net_rank": 1,
+     "reserve": 12689,
+     "net_reserve": 4032,
+     "lowest": 4032,
+     "price": 56.5,
+     "net_price": 3060.4
+    },
+    {
+     "month": "2024-09",
+     "hours": 720,
+     "peak_at": "2024-09-19 16:00",
+     "net_peak_at": "2024-09-15 19:00",
+     "rank": 283,
+     "net_rank": 3,
+     "reserve": 21531,
+     "net_reserve": 8803,
+     "lowest": 8454,
+     "price": 21.1,
+     "net_price": 134.7
+    }
+   ],
+   "rank_median": 98.5,
+   "net_rank_median": 4.5,
+   "rank_median_4cp_months": 288.5,
+   "rank_median_winter": 21.0,
+   "in_tightest_10pct": 5,
+   "net_in_tightest_10pct": 11,
+   "reserve_median": 12516,
+   "net_reserve_median": 8410
+  },
+  "2024-25": {
+   "months": [
+    {
+     "month": "2024-10",
+     "hours": 744,
+     "peak_at": "2024-10-03 16:00",
+     "net_peak_at": "2024-10-07 19:00",
+     "rank": 145,
+     "net_rank": 16,
+     "reserve": 13905,
+     "net_reserve": 7920,
+     "lowest": 6292,
+     "price": 23.7,
+     "net_price": 87.3
+    },
+    {
+     "month": "2024-11",
+     "hours": 720,
+     "peak_at": "2024-11-04 13:00",
+     "net_peak_at": "2024-11-10 18:00",
+     "rank": 88,
+     "net_rank": 1,
+     "reserve": 11613,
+     "net_reserve": 5845,
+     "lowest": 5845,
+     "price": 49.3,
+     "net_price": 493.5
+    },
+    {
+     "month": "2024-12",
+     "hours": 744,
+     "peak_at": "2024-12-11 07:00",
+     "net_peak_at": "2024-12-07 17:00",
+     "rank": 7,
+     "net_rank": 10,
+     "reserve": 10124,
+     "net_reserve": 10330,
+     "lowest": 9716,
+     "price": 45.4,
+     "net_price": 74.2
+    },
+    {
+     "month": "2025-01",
+     "hours": 744,
+     "peak_at": "2025-01-22 07:00",
+     "net_peak_at": "2025-01-21 07:00",
+     "rank": 333,
+     "net_rank": 85,
+     "reserve": 17487,
+     "net_reserve": 13469,
+     "lowest": 10320,
+     "price": 45.9,
+     "net_price": 85.0
+    },
+    {
+     "month": "2025-02",
+     "hours": 672,
+     "peak_at": "2025-02-20 07:00",
+     "net_peak_at": "2025-02-20 07:00",
+     "rank": 1,
+     "net_rank": 1,
+     "reserve": 8746,
+     "net_reserve": 8746,
+     "lowest": 8746,
+     "price": 188.2,
+     "net_price": 188.2
+    },
+    {
+     "month": "2025-03",
+     "hours": 743,
+     "peak_at": "2025-03-25 17:00",
+     "net_peak_at": "2025-03-24 19:00",
+     "rank": 234,
+     "net_rank": 1,
+     "reserve": 15334,
+     "net_reserve": 6996,
+     "lowest": 6996,
+     "price": 44.8,
+     "net_price": 139.3
+    },
+    {
+     "month": "2025-04",
+     "hours": 720,
+     "peak_at": "2025-04-14 17:00",
+     "net_peak_at": "2025-04-20 20:00",
+     "rank": 365,
+     "net_rank": 6,
+     "reserve": 18403,
+     "net_reserve": 8399,
+     "lowest": 7363,
+     "price": 31.9,
+     "net_price": 126.2
+    },
+    {
+     "month": "2025-05",
+     "hours": 744,
+     "peak_at": "2025-05-23 16:00",
+     "net_peak_at": "2025-05-20 20:00",
+     "rank": 273,
+     "net_rank": 2,
+     "reserve": 17050,
+     "net_reserve": 8460,
+     "lowest": 8147,
+     "price": 61.4,
+     "net_price": 134.8
+    },
+    {
+     "month": "2025-06",
+     "hours": 720,
+     "peak_at": "2025-06-19 16:00",
+     "net_peak_at": "2025-06-09 20:00",
+     "rank": 470,
+     "net_rank": 1,
+     "reserve": 20711,
+     "net_reserve": 8285,
+     "lowest": 8285,
+     "price": 25.1,
+     "net_price": 122.2
+    },
+    {
+     "month": "2025-07",
+     "hours": 744,
+     "peak_at": "2025-07-30 17:00",
+     "net_peak_at": "2025-07-30 20:00",
+     "rank": 224,
+     "net_rank": 1,
+     "reserve": 16445,
+     "net_reserve": 7309,
+     "lowest": 7309,
+     "price": 36.6,
+     "net_price": 243.5
+    },
+    {
+     "month": "2025-08",
+     "hours": 744,
+     "peak_at": "2025-08-18 17:00",
+     "net_peak_at": "2025-08-18 20:00",
+     "rank": 430,
+     "net_rank": 4,
+     "reserve": 18914,
+     "net_reserve": 8075,
+     "lowest": 7202,
+     "price": 32.1,
+     "net_price": 92.6
+    },
+    {
+     "month": "2025-09",
+     "hours": 720,
+     "peak_at": "2025-09-04 17:00",
+     "net_peak_at": "2025-09-03 19:00",
+     "rank": 279,
+     "net_rank": 1,
+     "reserve": 18158,
+     "net_reserve": 6988,
+     "lowest": 6988,
+     "price": 34.8,
+     "net_price": 124.6
+    }
+   ],
+   "rank_median": 253.5,
+   "net_rank_median": 1.5,
+   "rank_median_4cp_months": 354.5,
+   "rank_median_winter": 7.0,
+   "in_tightest_10pct": 2,
+   "net_in_tightest_10pct": 11,
+   "reserve_median": 16748,
+   "net_reserve_median": 8180
+  },
+  "2025-26": {
+   "months": [
+    {
+     "month": "2025-10",
+     "hours": 744,
+     "peak_at": "2025-10-02 16:00",
+     "net_peak_at": "2025-10-08 19:00",
+     "rank": 304,
+     "net_rank": 17,
+     "reserve": 18102,
+     "net_reserve": 8668,
+     "lowest": 6364,
+     "price": 40.6,
+     "net_price": 116.5
+    },
+    {
+     "month": "2025-11",
+     "hours": 720,
+     "peak_at": "2025-11-17 15:00",
+     "net_peak_at": "2025-11-18 17:00",
+     "rank": 607,
+     "net_rank": 13,
+     "reserve": 24265,
+     "net_reserve": 10481,
+     "lowest": 9030,
+     "price": 16.0,
+     "net_price": 145.4
+    },
+    {
+     "month": "2025-12",
+     "hours": 744,
+     "peak_at": "2025-12-15 07:00",
+     "net_peak_at": "2025-12-15 06:00",
+     "rank": 13,
+     "net_rank": 24,
+     "reserve": 12899,
+     "net_reserve": 13660,
+     "lowest": 10119,
+     "price": 209.4,
+     "net_price": 199.7
+    },
+    {
+     "month": "2026-01",
+     "hours": 744,
+     "peak_at": "2026-01-26 08:00",
+     "net_peak_at": "2026-01-26 07:00",
+     "rank": 78,
+     "net_rank": 43,
+     "reserve": 16808,
+     "net_reserve": 16078,
+     "lowest": 10553,
+     "price": 131.3,
+     "net_price": 169.7
+    },
+    {
+     "month": "2026-02",
+     "hours": 672,
+     "peak_at": "2026-02-01 07:00",
+     "net_peak_at": "2026-02-01 06:00",
+     "rank": 3,
+     "net_rank": 5,
+     "reserve": 13126,
+     "net_reserve": 13880,
+     "lowest": 12683,
+     "price": 65.5,
+     "net_price": 77.1
+    },
+    {
+     "month": "2026-03",
+     "hours": 743,
+     "peak_at": "2026-03-25 17:00",
+     "net_peak_at": "2026-03-23 20:00",
+     "rank": 631,
+     "net_rank": 1,
+     "reserve": 29358,
+     "net_reserve": 8188,
+     "lowest": 8188,
+     "price": 16.1,
+     "net_price": 295.2
+    },
+    {
+     "month": "2026-04",
+     "hours": 720,
+     "peak_at": "2026-04-27 16:00",
+     "net_peak_at": "2026-04-27 20:00",
+     "rank": 624,
+     "net_rank": 2,
+     "reserve": 27426,
+     "net_reserve": 9134,
+     "lowest": 8539,
+     "price": 50.8,
+     "net_price": 512.7
+    },
+    {
+     "month": "2026-05",
+     "hours": 744,
+     "peak_at": "2026-05-29 17:00",
+     "net_peak_at": "2026-05-28 20:00",
+     "rank": 540,
+     "net_rank": 5,
+     "reserve": 24534,
+     "net_reserve": 10567,
+     "lowest": 9079,
+     "price": 24.0,
+     "net_price": 62.3
+    },
+    {
+     "month": "2026-06",
+     "hours": 720,
+     "peak_at": "2026-06-18 16:00",
+     "net_peak_at": "2026-06-15 20:00",
+     "rank": 450,
+     "net_rank": 6,
+     "reserve": 24393,
+     "net_reserve": 12662,
+     "lowest": 10743,
+     "price": 41.6,
+     "net_price": 64.6
+    },
+    {
+     "month": "2026-07",
+     "hours": 744,
+     "peak_at": "2026-07-22 17:00",
+     "net_peak_at": "2026-07-22 20:00",
+     "rank": 288,
+     "net_rank": 1,
+     "reserve": 22903,
+     "net_reserve": 8621,
+     "lowest": 8621,
+     "price": 47.8,
+     "net_price": 151.8
+    },
+    {
+     "month": "2026-08",
+     "hours": 744,
+     "peak_at": "2026-08-24 17:00",
+     "net_peak_at": "2026-08-26 20:00",
+     "rank": 347,
+     "net_rank": 3,
+     "reserve": 24292,
+     "net_reserve": 9054,
+     "lowest": 7146,
+     "price": 55.4,
+     "net_price": 381.0
+    },
+    {
+     "month": "2026-09",
+     "hours": 720,
+     "peak_at": "2026-09-12 16:00",
+     "net_peak_at": "2026-09-02 19:00",
+     "rank": 600,
+     "net_rank": 1,
+     "reserve": 28344,
+     "net_reserve": 9822,
+     "lowest": 9822,
+     "price": 23.5,
+     "net_price": 196.8
+    }
+   ],
+   "rank_median": 398.5,
+   "net_rank_median": 5.0,
+   "rank_median_4cp_months": 398.5,
+   "rank_median_winter": 13.0,
+   "in_tightest_10pct": 2,
+   "net_in_tightest_10pct": 12,
+   "reserve_median": 24278,
+   "net_reserve_median": 10152
+  }
+ },
+ "flexibility_value": [
+  {
+   "year": 2015,
+   "hours": 44,
+   "hours_with_data": 8758,
+   "saved_per_kw": 11.36,
+   "saved_net_of_average_per_kw": 10.3,
+   "priciest_hours_per_kw": 16.15,
+   "mean_price": 24.18
+  },
+  {
+   "year": 2016,
+   "hours": 44,
+   "hours_with_data": 8782,
+   "saved_per_kw": 8.02,
+   "saved_net_of_average_per_kw": 7.07,
+   "priciest_hours_per_kw": 13.79,
+   "mean_price": 21.6
+  },
+  {
+   "year": 2017,
+   "hours": 44,
+   "hours_with_data": 8759,
+   "saved_per_kw": 5.13,
+   "saved_net_of_average_per_kw": 4.03,
+   "priciest_hours_per_kw": 14.62,
+   "mean_price": 24.95
+  },
+  {
+   "year": 2018,
+   "hours": 44,
+   "hours_with_data": 8759,
+   "saved_per_kw": 24.09,
+   "saved_net_of_average_per_kw": 22.79,
+   "priciest_hours_per_kw": 32.0,
+   "mean_price": 29.66
+  },
+  {
+   "year": 2019,
+   "hours": 44,
+   "hours_with_data": 8759,
+   "saved_per_kw": 93.39,
+   "saved_net_of_average_per_kw": 91.82,
+   "priciest_hours_per_kw": 95.95,
+   "mean_price": 35.77
+  },
+  {
+   "year": 2020,
+   "hours": 44,
+   "hours_with_data": 8783,
+   "saved_per_kw": 18.24,
+   "saved_net_of_average_per_kw": 17.31,
+   "priciest_hours_per_kw": 21.93,
+   "mean_price": 21.18
+  },
+  {
+   "year": 2021,
+   "hours": 44,
+   "hours_with_data": 8759,
+   "saved_per_kw": 331.09,
+   "saved_net_of_average_per_kw": 324.57,
+   "priciest_hours_per_kw": 396.04,
+   "mean_price": 148.2
+  },
+  {
+   "year": 2022,
+   "hours": 44,
+   "hours_with_data": 8759,
+   "saved_per_kw": 67.09,
+   "saved_net_of_average_per_kw": 64.35,
+   "priciest_hours_per_kw": 83.57,
+   "mean_price": 62.31
+  },
+  {
+   "year": 2023,
+   "hours": 44,
+   "hours_with_data": 8759,
+   "saved_per_kw": 103.58,
+   "saved_net_of_average_per_kw": 101.45,
+   "priciest_hours_per_kw": 123.97,
+   "mean_price": 48.36
+  },
+  {
+   "year": 2024,
+   "hours": 44,
+   "hours_with_data": 8783,
+   "saved_per_kw": 24.71,
+   "saved_net_of_average_per_kw": 23.52,
+   "priciest_hours_per_kw": 30.5,
+   "mean_price": 26.83
+  },
+  {
+   "year": 2025,
+   "hours": 41,
+   "hours_with_data": 8111,
+   "saved_per_kw": 6.9,
+   "saved_net_of_average_per_kw": 5.56,
+   "priciest_hours_per_kw": 13.32,
+   "mean_price": 32.63
+  },
+  {
+   "year": 2026,
+   "hours": 36,
+   "hours_with_data": 7151,
+   "saved_per_kw": 8.2,
+   "saved_net_of_average_per_kw": 7.05,
+   "priciest_hours_per_kw": 16.65,
+   "mean_price": 31.96
+  }
+ ],
+ "location": [
+  {
+   "year": 2019,
+   "west": {
+    "mean": 29.5,
+    "median": 1.2,
+    "dearer_hours": 34,
+    "cheaper_hours": 4
+   },
+   "north": {
+    "mean": 10.5,
+    "median": 0.6,
+    "dearer_hours": 22,
+    "cheaper_hours": 6
+   },
+   "south": {
+    "mean": -12.2,
+    "median": -0.0,
+    "dearer_hours": 14,
+    "cheaper_hours": 26
+   },
+   "houston": {
+    "mean": 5.6,
+    "median": -0.2,
+    "dearer_hours": 9,
+    "cheaper_hours": 19
+   }
+  },
+  {
+   "year": 2020,
+   "west": {
+    "mean": 11.4,
+    "median": 0.1,
+    "dearer_hours": 27,
+    "cheaper_hours": 6
+   },
+   "north": {
+    "mean": 2.5,
+    "median": 0.1,
+    "dearer_hours": 19,
+    "cheaper_hours": 4
+   },
+   "south": {
+    "mean": -6.4,
+    "median": 0.0,
+    "dearer_hours": 13,
+    "cheaper_hours": 21
+   },
+   "houston": {
+    "mean": 3.6,
+    "median": 0.0,
+    "dearer_hours": 12,
+    "cheaper_hours": 9
+   }
+  },
+  {
+   "year": 2021,
+   "west": {
+    "mean": 55.7,
+    "median": 13.9,
+    "dearer_hours": 64,
+    "cheaper_hours": 4
+   },
+   "north": {
+    "mean": 58.4,
+    "median": 10.3,
+    "dearer_hours": 58,
+    "cheaper_hours": 3
+   },
+   "south": {
+    "mean": -22.4,
+    "median": 2.4,
+    "dearer_hours": 46,
+    "cheaper_hours": 17
+   },
+   "houston": {
+    "mean": -31.0,
+    "median": -0.7,
+    "dearer_hours": 10,
+    "cheaper_hours": 37
+   }
+  },
+  {
+   "year": 2022,
+   "west": {
+    "mean": 35.4,
+    "median": 8.6,
+    "dearer_hours": 59,
+    "cheaper_hours": 1
+   },
+   "north": {
+    "mean": 32.9,
+    "median": 4.7,
+    "dearer_hours": 49,
+    "cheaper_hours": 0
+   },
+   "south": {
+    "mean": -142.6,
+    "median": -4.3,
+    "dearer_hours": 17,
+    "cheaper_hours": 50
+   },
+   "houston": {
+    "mean": 11.9,
+    "median": 0.0,
+    "dearer_hours": 19,
+    "cheaper_hours": 6
+   }
+  },
+  {
+   "year": 2023,
+   "west": {
+    "mean": 42.2,
+    "median": 9.9,
+    "dearer_hours": 54,
+    "cheaper_hours": 14
+   },
+   "north": {
+    "mean": 35.0,
+    "median": 3.1,
+    "dearer_hours": 47,
+    "cheaper_hours": 17
+   },
+   "south": {
+    "mean": -153.0,
+    "median": -0.2,
+    "dearer_hours": 23,
+    "cheaper_hours": 40
+   },
+   "houston": {
+    "mean": 3.1,
+    "median": -0.9,
+    "dearer_hours": 14,
+    "cheaper_hours": 29
+   }
+  },
+  {
+   "year": 2024,
+   "west": {
+    "mean": 27.8,
+    "median": 11.4,
+    "dearer_hours": 61,
+    "cheaper_hours": 1
+   },
+   "north": {
+    "mean": 4.2,
+    "median": 0.2,
+    "dearer_hours": 28,
+    "cheaper_hours": 17
+   },
+   "south": {
+    "mean": 1.2,
+    "median": 0.0,
+    "dearer_hours": 27,
+    "cheaper_hours": 24
+   },
+   "houston": {
+    "mean": -7.9,
+    "median": -0.6,
+    "dearer_hours": 5,
+    "cheaper_hours": 32
+   }
+  },
+  {
+   "year": 2025,
+   "west": {
+    "mean": 8.6,
+    "median": 2.7,
+    "dearer_hours": 33,
+    "cheaper_hours": 2
+   },
+   "north": {
+    "mean": 3.6,
+    "median": 0.2,
+    "dearer_hours": 16,
+    "cheaper_hours": 5
+   },
+   "south": {
+    "mean": -14.7,
+    "median": -1.9,
+    "dearer_hours": 10,
+    "cheaper_hours": 41
+   },
+   "houston": {
+    "mean": -1.4,
+    "median": 0.0,
+    "dearer_hours": 7,
+    "cheaper_hours": 8
+   }
+  },
+  {
+   "year": 2026,
+   "west": {
+    "mean": 16.7,
+    "median": 6.0,
+    "dearer_hours": 53,
+    "cheaper_hours": 3
+   },
+   "north": {
+    "mean": 28.5,
+    "median": 4.1,
+    "dearer_hours": 47,
+    "cheaper_hours": 4
+   },
+   "south": {
+    "mean": -21.5,
+    "median": -11.1,
+    "dearer_hours": 10,
+    "cheaper_hours": 61
+   },
+   "houston": {
+    "mean": -9.9,
+    "median": -0.9,
+    "dearer_hours": 4,
+    "cheaper_hours": 28
+   }
+  }
+ ],
+ "priciest": [
+  {
+   "year": 2015,
+   "afternoon_13_17": 55,
+   "evening_18_20": 9,
+   "late_21_01": 8
+  },
+  {
+   "year": 2016,
+   "afternoon_13_17": 71,
+   "evening_18_20": 10,
+   "late_21_01": 6
+  },
+  {
+   "year": 2017,
+   "afternoon_13_17": 61,
+   "evening_18_20": 13,
+   "late_21_01": 10
+  },
+  {
+   "year": 2018,
+   "afternoon_13_17": 69,
+   "evening_18_20": 8,
+   "late_21_01": 4
+  },
+  {
+   "year": 2019,
+   "afternoon_13_17": 87,
+   "evening_18_20": 4,
+   "late_21_01": 0
+  },
+  {
+   "year": 2020,
+   "afternoon_13_17": 67,
+   "evening_18_20": 15,
+   "late_21_01": 0
+  },
+  {
+   "year": 2021,
+   "afternoon_13_17": 17,
+   "evening_18_20": 11,
+   "late_21_01": 24
+  },
+  {
+   "year": 2022,
+   "afternoon_13_17": 61,
+   "evening_18_20": 28,
+   "late_21_01": 3
+  },
+  {
+   "year": 2023,
+   "afternoon_13_17": 47,
+   "evening_18_20": 53,
+   "late_21_01": 0
+  },
+  {
+   "year": 2024,
+   "afternoon_13_17": 16,
+   "evening_18_20": 57,
+   "late_21_01": 5
+  },
+  {
+   "year": 2025,
+   "afternoon_13_17": 4,
+   "evening_18_20": 57,
+   "late_21_01": 22
+  },
+  {
+   "year": 2026,
+   "afternoon_13_17": 9,
+   "evening_18_20": 42,
+   "late_21_01": 30
+  }
+ ],
+ "postage_stamp": {
+  "2025": 68.76,
+  "2026": 75.53
  },
  "interval_counting": {
   "2019": {
@@ -3111,26 +4163,26 @@
   },
   "2026": {
    "tightest_100": {
-    "thermal_spare": 541,
-    "thermal_promised": 763,
-    "battery_spare": 3539,
-    "battery_promised": 4664,
-    "curtailed_wind_solar": 106,
-    "interruptible_load": 1407,
-    "offline_quick_start": 757,
-    "reported_total": 11778,
-    "thermal_running": 46186,
-    "thermal_online_capability": 47727,
-    "thermal_off_available": 3916,
-    "thermal_on_outage": 8934,
-    "battery_power_online": 16167,
-    "battery_output": 7847,
-    "battery_share_of_reported": 0.6965,
-    "battery_and_load_share_of_reported": 0.8159
+    "thermal_spare": 510,
+    "thermal_promised": 734,
+    "battery_spare": 3500,
+    "battery_promised": 4750,
+    "curtailed_wind_solar": 95,
+    "interruptible_load": 1408,
+    "offline_quick_start": 716,
+    "reported_total": 11714,
+    "thermal_running": 46064,
+    "thermal_online_capability": 47547,
+    "thermal_off_available": 3566,
+    "thermal_on_outage": 9397,
+    "battery_power_online": 16436,
+    "battery_output": 8056,
+    "battery_share_of_reported": 0.7043,
+    "battery_and_load_share_of_reported": 0.8245
    },
-   "hours": 6599,
+   "hours": 7151,
    "first": "2026-01-01 00:00:00",
-   "last": "2026-10-02 23:00:00",
+   "last": "2026-10-25 23:00:00",
    "from_unit_files": true
   }
  },
@@ -3145,7 +4197,7 @@
    "7": 4843,
    "8": 4931,
    "9": 5503,
-   "10": 10393,
+   "10": 11104,
    "11": 14877,
    "12": 9844
   },
@@ -4896,7 +5948,7 @@
    "max": 1373,
    "mean_load": 59751,
    "net_p999": 72408,
-   "storage_max": 11892
+   "storage_max": 11900
   }
  ],
  "battery": {
