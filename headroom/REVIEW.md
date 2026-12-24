@@ -121,6 +121,26 @@ A correction to an earlier statement: the mismatch between total and net demand 
 raised in these dockets before this work, by ERCOT's market monitor (August 2026) and others.
 What is added here is the measurement.
 
+## Fifth review: site by site
+
+A new reviewer recomputed the site-level figures with separate code. Confirmed: the counts by
+zone, the hub average, 10.83 TWh of curtailed wind and solar, unused capacity by zone, the
+figures quoted from ERCOT's December 10 report, and plant locations (one error, below).
+
+| Finding | Response |
+|---|---|
+| The title said the biggest requests are "where the grid is hardest to reach". Over all hours West sites are not dear, in real time the North's mean premium was higher, and only about half of West counties lean dear. | Accepted. Title and text now say much of the West runs dear when the grid is tight, name the areas, and show real-time counts. |
+| "A site's position tends to last" is false for relieved West sites: 2 of 40 stayed relieved, against 102 of 102 in the South. | Corrected, with the split shown. |
+| Sites are not independent. They amount to 2 to 4 price patterns. | Computed and stated. |
+| Prices at generators run below load prices behind an export limit, so "relieved" is overstated for a load. | Stated. |
+| Horse Hollow's private line was mapped to Taylor County but is priced in Kendall County. | Fixed. |
+| The survey quotes were selective: 1.8-hour batteries compared with a 4.3-hour need, no mention of diesel, no sample size for the $1,500 price. | Rewritten with the 23 GW, the 56 respondents, the diesel and the basis of the comparison. |
+| Little curtailment in the tight hours is partly by construction; in the 100 highest-demand hours it is 857 MW. | Both are shown. |
+| "Unused power plants" hid that about 40% had been sold as reserve. | Relabelled, with the share stated. |
+| North and Houston leans change with the choice of hours; West and South do not, across nine alternatives. | Stated. |
+
+The rewritten text and the reserve share for batteries have not been checked by a second reader.
+
 ## Not reviewed
 
 The price parser was not checked against raw files, and the 2015 – 2016 fuel-mix layout was

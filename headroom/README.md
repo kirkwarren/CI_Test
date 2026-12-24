@@ -86,17 +86,28 @@ than 0.5% of its energy.
    contracted demand for 15 years whether or not they curtail. Being off in the tightest
    0.5% of hours saved a load about $5 per kW in 2025 and $8 through October 25, 2026,
    against a transmission rate of $75.53 per kW-year.
-10. **Location matters.** In 2026's 100 tightest hours the South zone was more than $5/MWh
-    below the hub average in 61, and the West and North zones more than $5 above it in 53
-    and 47.
+10. **West Texas draws the most requests, and much of it runs dear when the grid is tight.**
+    Data centers told ERCOT they want 73 GW in the West zone, of 177 GW in all. Using
+    day-ahead prices at every generator and battery in the 100 tightest hours of each of two
+    years (to October 25, 2026), 138 of 204 West sites were squeezed both times (priced more
+    than $5/MWh above the hub average far more often than below), mostly around the Permian
+    Basin. In the South 102 of 163 were relieved, along the coast, around Laredo and in the
+    Rio Grande Valley, and 31 around San Antonio, the Hill Country and Del Rio were squeezed.
+    In real time the West zone was that dear in 45 of the 100 hours, against 80 day-ahead.
+    These are a few recurring bottlenecks: the sites amount to about 2 to 4 independent price
+    patterns.
+11. **Unused wind and solar is large but absent when it is needed.** 10.8 TWh was held back
+    in the year to October 25, 2026, 1,236 MW on average and 77 MW in the 100 tightest hours.
 
 `BRIEF.md` applies these findings to PUC Project 58482 and to what Project 58000 left open.
-`REVIEW.md` records four independent reviews and what changed because of them.
+`REVIEW.md` records five independent reviews and what changed because of them.
 
 ## What it does not show
 
-- **Whether a site can connect.** The counts are system-wide. The zone prices show where
-  power was stuck in the past, not local transmission capacity.
+- **Whether a site can connect.** The amounts are system-wide. Site prices show which side
+  of past congestion a place was on, not how much could be added there. They are prices at
+  generators and batteries, which run lower than load prices behind an export limit, so
+  "relieved" is overstated for a load. North and Houston results depend on the hours chosen.
 - **The future.** Each figure describes one past year. 2026 is covered to October 25 and
   misses the end of the autumn maintenance season.
 - **How long a reserve must last.** 6,500 MW was chosen for totals counted by power. Asking
@@ -136,12 +147,15 @@ energy over `L x hours`. Headroom at a given rate is the largest L that stays wi
 
 ```
 pip install -r requirements.txt
-python -m pytest                              # 43 tests, including Python/JavaScript parity
+python -m pytest                              # 51 tests, including Python/JavaScript parity
 PYTHONPATH=src python -m headroom.fetch       # ~410 MB of ERCOT files into data/raw/
 PYTHONPATH=src python -m headroom.ingest      # -> data/processed/*.parquet  (about 5 minutes)
 PYTHONPATH=src python -m headroom.composition # unit-level disclosure, ~25 GB streamed, 1-2 hours
 PYTHONPATH=src python -m headroom.batteries   # per-battery energy, from the cache composition builds
 PYTHONPATH=src python -m headroom.analysis    # -> results/*.json and site/*.json
+PYTHONPATH=src python -m headroom.sites_reference  # plant -> county and zone, data/reference/
+PYTHONPATH=src python -m headroom.sites_fetch      # node prices and unit output, ~25 GB streamed, ~20 minutes
+PYTHONPATH=src python -m headroom.sites            # -> results/sites.json and site/sites.json
 ```
 
 `hourly.parquet`, `prices.parquet`, `composition.parquet` and `battery_backed.parquet` are
@@ -155,7 +169,9 @@ the interval-level file (`sced.parquet`, 46 MB, rebuilt by `ingest`).
 | `src/headroom/composition.py` | Reduces each day's unit-level disclosure to headroom by resource class; keeps per-battery records |
 | `src/headroom/batteries.py` | How much battery reserve has energy behind it, battery by battery |
 | `src/headroom/model.py` | Margins, curtailment, headroom, events, battery simulation |
-| `src/headroom/analysis.py` | Every number in the report, written to JSON |
+| `src/headroom/analysis.py` | Every system-wide number in the report, written to JSON |
+| `src/headroom/sites_fetch.py`, `sites_reference.py`, `sites.py` | Site prices, unused wind and solar, and plant locations, by site and county |
+| `src/headroom/county_shapes.py` | County outlines for the map, from the `us-atlas` npm package |
 | `site/` | The explorer page and a JavaScript port of the model |
 | `tests/` | Unit tests for the model and parsers, and a parity test between Python and JavaScript |
 

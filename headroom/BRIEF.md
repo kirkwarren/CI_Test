@@ -142,15 +142,25 @@ Counted by power they never did.
   to October, 30 fell between 9 pm and 2 am in 2026, against 5 in 2024.
 - **Do not rely on extreme weather alone as the trigger.** Those 46 hours were spread over
   24 days between January and October, not confined to one event.
+- **Look at where the load is as well as when.** Data centers want 73 GW in the West zone.
+  In the 100 tightest hours of each of the past two years, 138 of 204 priced sites there
+  were dearer than the hub average both times, mostly around the Permian Basin. In real
+  time the zone was more than $5/MWh dear in 45 of the past year's 100. A megawatt curtailed
+  behind a full line helps more than one curtailed elsewhere. The rule should say whether
+  location counts.
+- **Price alone will not call on many of them.** Of the 56 data centers that gave ERCOT a
+  voluntary curtailment price, the median was about $1,500/MWh. The hourly hub price peaked at
+  $1,072 in the year to October 25, 2026.
 - **Large loads fit this need.** A load that can stay off for four or five hours supplies what
   a two-hour battery cannot.
 
 ## Limits
 
-System-wide figures only; local transmission is not modelled. Each figure describes one past
+Amounts are system-wide; local transmission is not modelled, and site prices show past
+congestion, not room to connect. Each figure describes one past
 year, not a forecast. For 2024 and 2025 the unit-level data gives battery power, not state of
 charge. The 2026 energy figures leave actual battery behaviour unchanged; operators could have
 held batteries back. Eleven years is a short weather record and 2024 and 2025 had mild
 summers. Billing hours come from hourly data, not the rule's 30-minute intervals. The method
-and code were reviewed independently four times; see REVIEW.md. This is analysis, not legal
+and code were reviewed independently five times; see REVIEW.md. This is analysis, not legal
 advice.

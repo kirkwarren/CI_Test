@@ -111,6 +111,13 @@ td.note { text-align: left; white-space: normal; color: var(--ink-2); min-width:
 canvas { display: block; width: 100%; touch-action: pan-y; }
 .sub { font-size: .84rem; line-height: 1.45; color: var(--ink-2); }
 
+.site-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 820px) { .site-grid { grid-template-columns: minmax(0, 1fr); } }
+.site-grid > div { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+#map path:focus-visible { outline: none; stroke: var(--ink); stroke-width: 2; }
+#site-panel .tiles { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.nodes { max-height: 230px; overflow-y: auto; }
+input[type="text"] { font: 400 16px/1.2 var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 4px; padding: 8px 10px; width: 100%; }
 .multiples { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
 .multiples > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; align-items: start; }
@@ -296,16 +303,35 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     </div>
   </section>
 
-  <section id="where">
-    <h2>Where a new load hurts least</h2>
+  <section id="sites">
+    <h2>Site by site: West Texas draws the most requests, and much of it runs dear when the grid is tight</h2>
     <div class="prose">
-      <p>Everything above treats Texas as one place. Prices show where that fails. When the whole system is tight, a zone that is still cheap has power the rest of the state cannot reach, and a zone that is dear cannot be reached. In 2026's 100 tightest hours the South zone was more than $5 below the state average in <span class="v" data-v="locs">–</span> and above it in <span class="v" data-v="locs2">–</span>. The West and North (Dallas – Fort Worth) zones were more than $5 above it in <span class="v" data-v="locw">–</span> and <span class="v" data-v="locn">–</span>.</p>
-      <p>The West and North have been the dear side in most years since 2019. Much of this holds whenever prices are high, and not only in the very tightest hours. It is a zone-level reading of past congestion and does not say whether a given site can connect.</p>
+      <p>Everything above treats Texas as one place. ERCOT prices energy separately at every generator and battery. The gaps between those prices come from full transmission lines. When the whole grid is tight, a site priced above the average sits where cheaper power has trouble getting in. A site priced below it sits where power has trouble getting out.</p>
+      <p>Data centers told ERCOT this autumn that they want <span class="v">73</span> GW in the West zone, more than anywhere else. ERCOT calls such totals an upper bound. We took the 100 tightest hours in each of the past two years. In the West, <span class="v" data-v="swq">–</span> of <span class="v" data-v="swn">–</span> priced sites were squeezed both times, mostly in and around the Permian Basin. The Panhandle and the Rolling Plains showed no steady lean.</p>
+      <p>The South zone is two places. There <span class="v" data-v="ssr">–</span> of <span class="v" data-v="ssn">–</span> sites were relieved, nearly all along the coast, around Laredo and in the Rio Grande Valley. Another <span class="v" data-v="ssq">–</span>, around San Antonio, the Hill Country and the border near Del Rio, were squeezed.</p>
+      <p>Average prices hide this. Over all hours the typical West site was priced at $<span class="v" data-v="wmean">–</span> per MWh, about the same as the North's $<span class="v" data-v="nmean">–</span>, because sun and wind make many of its hours cheap.</p>
     </div>
     <figure>
-      <div class="scroll" id="table-where"></div>
-      <figcaption>Number of each year's 100 tightest hours in which the zone's real-time price was more than $5 per MWh above / below the hub average.</figcaption>
+      <div class="scroll" id="table-zones"></div>
+      <figcaption>Requested demand is from ERCOT's Data Center State and Community Impact Report, December 10, 2026 (429 facilities of 25 MW or more, self-reported). A site is squeezed if its day-ahead price was more than $5 per MWh above the hub average in clearly more tight hours than it was $5 below, in both of the last two years; relieved is the reverse. The real-time column counts the past year's 100 tight hours in which the price loads pay in that zone was more than $5 above / below the average. Spare plants are thermal units running below their limit or switched off but available, averaged over the tight hours since December 6, 2025. About <span class="v" data-v="rsv">–</span>% of that plant, and a large part of the battery power, was already sold as reserve.</figcaption>
     </figure>
+    <div class="calc" id="finder">
+      <div class="controls">
+        <div class="field"><label for="s-find">Find a county, plant or price node</label><input type="text" id="s-find" list="s-list" placeholder="e.g. Pecos" autocomplete="off"><datalist id="s-list"></datalist></div>
+        <div class="field"><span class="lab" id="s-layer-lab">Color the map by</span><div class="seg" id="s-layer" role="group" aria-labelledby="s-layer-lab"></div></div>
+      </div>
+      <div class="site-grid">
+        <div><div id="map"></div><div class="legend" id="map-key"></div></div>
+        <div id="site-panel" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Being squeezed lasted: <span class="v" data-v="spq">–</span> sites squeezed in the year to October 2025 were squeezed again the next year. Being relieved lasted in the South (<span class="v" data-v="sprs">–</span>) but not in the West (<span class="v" data-v="sprw">–</span>), where the advantage mostly faded. Neighboring sites move together, so hundreds of sites amount to only about <span class="v" data-v="npat">–</span> separate price patterns. This is a few bottlenecks that recurred, not hundreds of confirmations.</p>
+      <p>Wind and solar plants were held back by <span class="v" data-v="cutwh">–</span> TWh over the year, by full lines or low prices, an average of <span class="v" data-v="cumw">–</span> MW. In the 100 tightest hours the figure was <span class="v" data-v="cutt">–</span> MW. In the 100 hours of highest demand, which are mostly sunny, it was <span class="v" data-v="cutl">–</span> MW. Using it can cheapen a load's ordinary hours, but there is little of it when the grid is short.</p>
+      <p>Some planned data centers offer to step back. In ERCOT's survey <span class="v">71</span> of <span class="v">429</span>, with about 23 GW of the 177 GW requested, plan to join a curtailment program or register as a load ERCOT can turn down. Only 56 gave a price at which they would curtail voluntarily, and the median was about $1,500 per MWh. The hourly system price never got that high in the past year; its maximum was $<span class="v" data-v="stmax">–</span>. In the 100 tightest hours it passed $250 in <span class="v" data-v="st250">–</span>. At least half of those 56 would never have been asked by price alone.</p>
+      <p>On-site power could. The batteries they plan last 1.8 hours on average at full output, where a duration was given. One sized to carry a whole 1 GW load through every 2026 shortage would have needed <span class="v" data-v="byo1b">–</span>. They also plan 71 GW of diesel backup, typically with 12 to 48 hours of fuel.</p>
+      <p class="sub">Read the map as a first screen. Prices describe the next megawatt, and a large load changes them. They come from places that already have a generator or battery, which often sit behind a line that limits exports, so a nearby load would usually see a somewhat higher price: "relieved" is overstated for a load, and "squeezed" if anything understated. The leans use the day-ahead market. Real-time prices agree on the direction in the West and South but less often. In the North and Houston the answer depends on which hours are chosen. Nothing here says a site can connect; only a study by the utility and ERCOT does.</p>
+    </div>
   </section>
 
   <section id="long">
@@ -341,7 +367,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
   <section id="limits">
     <h2>What this does not show</h2>
     <ul class="limits">
-      <li><b>It is a system-wide count.</b> Whether a specific site can connect depends on local transmission, which this ignores. West Texas load has more than tripled since 2015.</li>
+      <li><b>The amounts are system-wide.</b> The site map shows which side of past congestion a place was on. It does not say how much could be added there or whether a site can connect.</li>
       <li><b>It is the grid as it was, not as it will be.</b> Each figure describes one past year. 2026 is covered to October 25, on a reserve total rebuilt from unit files, and so misses the end of the autumn maintenance season.</li>
       <li><b>How much energy a reserve needs is a judgement.</b> The 2026 figures are shown for half an hour, one hour and two hours because the answer moves so much between them. They leave everything the batteries actually did unchanged. Operators who saw a shortage coming could have held batteries back, so these figures say what was there, not what could have been arranged.</li>
       <li><b>Batteries run out, and before 2026 the files do not say how full they were.</b> For 2024 and 2025 counting spare battery power gives an upper figure and ignoring it a lower one. The 2026 figures use state of charge, which is published from December 6, 2025.</li>
@@ -452,9 +478,77 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
   new MutationObserver(() => redraws.forEach(f => f())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   /* ---------- load data ---------- */
-  Promise.all([fetch("results.json").then(r => r.json()), fetch("explorer.json").then(r => r.json())])
-    .then(([R, B]) => init(R, B))
+  Promise.all(["results.json", "explorer.json", "sites.json", "counties.json"].map(f => fetch(f).then(r => r.json())))
+    .then(([R, B, S, G]) => { siteValues(S); init(R, B); initSites(S, G); })
     .catch(err => { const d = html("div", { className: "err", textContent: "The data files did not load, so the charts cannot be drawn. (" + err.message + ")" }); $(".page").insertBefore(d, $("#fits")); });
+
+  /* ---------- sites ---------- */
+  const REQUESTED = { West: 73, South: 49, North: 45, Houston: 10 };
+  function siteValues(S) {
+    const z = Object.fromEntries(S.zones.map(r => [r.zone, r])), old = r => r.nodes - r.new, p = S.persistence;
+    const zp = S.persistence_by_zone, of = m => m.same + " of " + m.n;
+    const V = { swq: z.West.squeezed, swn: old(z.West), ssq: z.South.squeezed, ssr: z.South.relieved, ssn: old(z.South),
+      spq: of(p.squeezed_first_year), sprs: of(zp.South.relieved_first_year), sprw: of(zp.West.relieved_first_year), npat: fmt(S.patterns.y1.effective) + " to " + fmt(S.patterns.y2.effective),
+      rsv: fmt(100 * S.reserve_share.plants_awarded / S.reserve_share.plants), wmean: fmt(z.West.mean_price), nmean: fmt(z.North.mean_price),
+      cutwh: fmt(S.curtailment.total_twh, 1), cumw: fmt(S.curtailment.mean_mw), cutt: fmt(S.curtailment.mean_mw_in_tight), cutl: fmt(S.curtailment.mean_mw_highest_load), stmax: fmt(S.strike.max), st250: fmt(S.strike.rt_over_250) };
+    document.querySelectorAll("[data-v]").forEach(el => { if (V[el.dataset.v] != null) el.textContent = V[el.dataset.v]; });
+table($("#table-zones"), ["Zone", "Data center demand requested, GW", "Sites with two years", "Squeezed", "Relieved", "Zone price dearer / cheaper, real time, of 100 hours", "Spare plants, tight hours, GW", "Batteries good for an hour, GW"],
+      ["West", "South", "North", "Houston"].map(n => { const q = S.spare.zones[n], r = S.load_zones.y2[n].rtm; return [n, REQUESTED[n], fmt(old(z[n])), fmt(z[n].squeezed), fmt(z[n].relieved), r.dearer + " / " + r.cheaper, gw(q.plant + q.idle), gw(q.battery_1h)]; }));
+  }
+  function initSites(S, G) {
+    const key = n => n.toLowerCase().replace(/[^a-z]/g, ""), C = Object.fromEntries(S.counties.map(c => [key(c.county), c]));
+    const by = {}; S.nodes.forEach(n => { if (n.county) (by[key(n.county)] = by[key(n.county)] || []).push(n); });
+    const signed = (v, d) => (v > 0 ? "+" : v < 0 ? "\u2212" : "") + "$" + fmt(Math.abs(v), d == null ? 0 : d);
+    const LAYERS = {
+      tight: { label: "Tight-hour price", val: c => c.tight_median, fill: v => v >= 0 ? "var(--s2)" : "var(--s1)", alpha: v => Math.abs(v) < 2 ? 0.08 : 0.2 + 0.8 * Math.min(1, Math.abs(v) / 25),
+        key: [["var(--s1)", 1, "Cheaper than average when the grid is tight"], ["var(--s2)", 1, "Dearer"], ["var(--rule)", 0.55, "No priced site"]] },
+      waste: { label: "Unused wind and solar", val: c => c.curtailed_gwh, fill: () => "var(--s3)", alpha: v => v < 1 ? 0.06 : 0.15 + 0.85 * Math.min(1, Math.sqrt(v / 600)),
+        key: [["var(--s3)", 0.2, "Little"], ["var(--s3)", 1, "600 GWh a year or more"], ["var(--rule)", 0.55, "No priced site"]] },
+      cut: { label: "Hours far above average", val: c => c.cut_off_hours, fill: () => "var(--s2)", alpha: v => v < 10 ? 0.06 : 0.15 + 0.85 * Math.min(1, v / 1500),
+        key: [["var(--s2)", 0.2, "Few"], ["var(--s2)", 1, "1,500 or more hours at least $25 above average"], ["var(--rule)", 0.55, "No priced site"]] },
+    };
+    let layer = "tight", chosen = null, chosenNode = null;
+    const host = $("#map"), s = svg("svg", { viewBox: `0 0 ${G.width} ${G.height}`, role: "group", "aria-label": "Texas counties" }, host), P = {};
+    G.counties.forEach(g => {
+      const k = key(g.name), c = C[k], p = svg("path", { d: g.d, stroke: "var(--surface)", "stroke-width": 0.8, "stroke-linejoin": "round" }, s); P[k] = p;
+      if (!c) { p.addEventListener("pointermove", e => showTip(e, el => { tipTitle(el, g.name); tipRow(el, null, "No priced site", ""); })); p.addEventListener("pointerleave", hideTip); return; }
+      p.style.cursor = "pointer"; p.setAttribute("role", "button"); p.setAttribute("aria-label", g.name + " County");
+      hover(p, el => { tipTitle(el, g.name + ", " + c.zone + " zone"); tipRow(el, null, "Tight-hour price against average", signed(c.tight_median)); tipRow(el, null, "Unused wind and solar", fmt(c.curtailed_gwh) + " GWh"); tipRow(el, null, "Priced sites", fmt(c.nodes)); });
+      p.addEventListener("click", () => pick(k)); p.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(k); } });
+    });
+    const ring = svg("path", { fill: "none", stroke: "var(--ink)", "stroke-width": 2, "pointer-events": "none" }, s);
+    function paint() {
+      const L = LAYERS[layer];
+      G.counties.forEach(g => { const c = C[key(g.name)], p = P[key(g.name)]; if (!c) { p.setAttribute("fill", "var(--rule)"); p.setAttribute("fill-opacity", 0.55); return; } const v = L.val(c); p.setAttribute("fill", L.fill(v)); p.setAttribute("fill-opacity", L.alpha(v)); });
+      const kk = $("#map-key"); kk.textContent = ""; L.key.forEach(([col, a, t]) => { const sp = html("span", {}, kk), i = html("i", {}, sp); i.style.cssText = `width:12px;height:12px;border-radius:2px;background:${col};opacity:${a}`; sp.appendChild(document.createTextNode(t)); });
+    }
+    const WORD = { squeezed: "Squeezed", relieved: "Relieved", mixed: "No steady lean", new: "Under two years of data" };
+    const SAY = {
+      squeezed: "Sites here were dearer than the state average when the grid was tight, two years running. Cheaper power has trouble getting in.",
+      relieved: "Sites here were cheaper than the state average when the grid was tight, two years running. That suggests power here had trouble getting out. Prices do not say how much.",
+      mixed: "Sites here did not lean the same way in both years, or sat close to the state average.", new: "These sites have less than two years of prices, so the lean cannot be tested." };
+    function pick(k, node) {
+      chosen = k; chosenNode = node || null; const c = C[k]; if (!c) return;
+      const g = G.counties.find(x => key(x.name) === k); ring.setAttribute("d", g.d);
+      const el = $("#site-panel"); el.textContent = "";
+      html("h3", { textContent: g.name + " County" }, el); html("div", { className: "sub", textContent: c.zone + " zone, " + fmt(c.nodes) + " priced site" + (c.nodes === 1 ? "" : "s") }, el);
+      const v = html("p", { className: "verdict" }, el); html("b", { textContent: WORD[c.verdict] + ". " }, v); v.appendChild(document.createTextNode(SAY[c.verdict]));
+      const t = html("div", { className: "tiles" }, el);
+      [["Tight-hour price", signed(c.tight_median, 0), "per MWh against the average; dearer in " + c.tight_dearer + " of 100 hours, cheaper in " + c.tight_cheaper],
+       ["Average price", "$" + fmt(c.mean_price), "per MWh, day-ahead, all hours"],
+       ["Hours far above average", fmt(c.cut_off_hours), "at least $25 above the average"],
+       ["Hours at zero or below", fmt(c.free_hours), "local surplus"],
+       ["Unused wind and solar", fmt(c.curtailed_gwh) + " GWh", "at least 100 MW in " + fmt(c.curtailed_hours_100) + " hours"],
+       ["Of that, in tight hours", fmt(c.curtailed_in_tight) + " MW", "average across the 100 tightest"]]
+        .forEach(x => { const d = html("div", { className: "tile" }, t); html("div", { className: "k", textContent: x[0] }, d); html("div", { className: "n", textContent: x[1] }, d); html("div", { className: "s", textContent: x[2] }, d); });
+      const box = html("div", { className: "scroll nodes" }, el);
+      table(box, ["Plant", "Lean", "Tight hours", "Average"], (by[k] || []).sort((a, b) => (b.node === chosenNode) - (a.node === chosenNode) || b.tight_median - a.tight_median).map(n => [n.node, { squeezed: "squeezed", relieved: "relieved", mixed: "mixed", new: "new" }[n.verdict], signed(n.tight_median), "$" + fmt(n.mean)]));
+    }
+    seg($("#s-layer"), Object.entries(LAYERS).map(([k, l]) => ({ value: k, label: l.label })), layer, v => { layer = v; paint(); });
+    const list = $("#s-list"); G.counties.filter(g => C[key(g.name)]).map(g => g.name).sort().forEach(n => html("option", { value: n }, list)); S.nodes.filter(n => n.county).forEach(n => html("option", { value: n.node }, list));
+    $("#s-find").addEventListener("input", e => { const q = e.target.value.trim(); if (!q) return; const n = S.nodes.find(x => x.county && (x.node.toLowerCase() === q.toLowerCase() || x.also.some(a => a.toLowerCase() === q.toLowerCase()))); if (n) return pick(key(n.county), n.node); if (C[key(q)]) pick(key(q)); });
+    paint(); pick(C.pecos ? "pecos" : Object.keys(C)[0]);
+  }
 
   function init(R, B) {
     const YEARS = Object.keys(R.headroom.reserve["3000"]).map(Number);
@@ -519,7 +613,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     }
     const Y = R.y2026.years, BE = R.battery_energy, f65 = y => Y[y].floors["6500"];
     if (Y[2026] && BE.days) {
-      const K = R.backed, kc = K.floors["6500"].with_cold, sh = K.tight_shift, pr = Object.fromEntries(R.priciest.map(r => [r.year, r])), lo = R.location.find(r => r.year === 2026);
+      const K = R.backed, kc = K.floors["6500"].with_cold, sh = K.tight_shift, pr = Object.fromEntries(R.priciest.map(r => [r.year, r]));
       Object.assign(V, {
         y26pow: gw(f65(2026).all_power["0.005"]), y25pow: gw(f65(2025).all_power["0.005"]), y26load: gw(Y[2026].mean_load - Y[2025].mean_load),
         y26batt: gw(Y[2026].battery_power_online), y25batt: gw(Y[2025].battery_power_online),
@@ -532,8 +626,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
         bk1: gw(kc.hold1_serve2), bk0: gw(kc.by_power), late26: fmt(pr[2026].late_21_01), late24: fmt(pr[2024].late_21_01),
         tb0: gw(K.tight.power), tb1: gw(K.tight.ready_1h), tb2: gw(K.tight.ready_2h), bkh: gw(kc["hold0.5_serve2"]), sh65: fmt(sh.ready_1h.hours_below_6500), shdays: fmt(sh.ready_1h.days_below_6500),
         shpl: fmt(sh.price.ready_only), shpe: fmt(sh.price.power_only), shpa: fmt(sh.price.all_hours),
-        locs: fmt(lo.south.cheaper_hours), locs2: fmt(lo.south.dearer_hours), locw: fmt(lo.west.dearer_hours), locn: fmt(lo.north.dearer_hours),
-        byo1: fmt(K.bring_your_own[1000].battery_h_all, 1), byo3: fmt(K.bring_your_own[3000].battery_h_all, 1),
+        byo1: fmt(K.bring_your_own[1000].battery_h_all, 1), byo1b: fmt(K.bring_your_own[1000].battery_h_all, 1) + " hours", byo3: fmt(K.bring_your_own[3000].battery_h_all, 1),
       });
     }
     document.querySelectorAll("[data-v]").forEach(el => { if (V[el.dataset.v] != null) el.textContent = V[el.dataset.v]; });
@@ -666,7 +759,6 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
       table($("#table-late"), ["Year", "Afternoon, 1 – 6 pm", "Evening, 6 – 9 pm", "Late, 9 pm – 2 am"], rows.map(r => [r.year, r.afternoon_13_17, r.evening_18_20, r.late_21_01]));
     }
     responsive(drawLate);
-    table($("#table-where"), ["Year", "West", "North", "South", "Houston"], R.location.map(r => [r.year].concat(["west", "north", "south", "houston"].map(z => r[z].dearer_hours + " / " + r[z].cheaper_hours))));
 
     function drawSoc() {
       const host = $("#chart-soc"), pr = BE.profile;
