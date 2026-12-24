@@ -8,14 +8,14 @@
 
 | Variant | Beats hold | Median return | Median max DD | Median curve vol | Median WF out-of-sample | Median luck percentile | Median trades |
 |---|---|---|---|---|---|---|---|
-| trend | 15/38 | -0.8% | -11.4% | 0.40% | -0.2% | 44 | 20 |
-| trend+vt | 16/38 | -0.5% | -6.2% | 0.24% | +0.0% | 44 | 20 |
+| trend | 16/38 | -0.8% | -11.4% | 0.40% | -0.2% | 43 | 20 |
+| trend+vt | 16/38 | -0.5% | -6.2% | 0.24% | +0.0% | 43 | 20 |
 | meanrev | 16/38 | -3.1% | -10.9% | 0.41% | -0.1% | 40 | 17.5 |
-| breakout | 15/38 | -1.5% | -9.9% | 0.39% | -1.2% | 35 | 17 |
-| ensemble | 16/38 | +0.0% | -7.3% | 0.26% | +1.8% | 44 | 9 |
-| ensemble+vt | 16/38 | +0.0% | -3.4% | 0.14% | +1.5% | 44 | 9 |
+| breakout | 16/38 | -1.6% | -9.9% | 0.39% | -1.2% | 35 | 17 |
+| ensemble | 16/38 | +0.0% | -7.3% | 0.26% | +1.8% | 43 | 9 |
+| ensemble+vt | 16/38 | +0.0% | -3.4% | 0.14% | +1.5% | 43 | 9 |
 
-Median buy-and-hold across the same assets: **+24.8%**.
+Median buy-and-hold across the same assets: **+21.3%**.
 
 ## Deflated Sharpe verdict
 
