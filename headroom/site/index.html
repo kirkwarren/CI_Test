@@ -1,7 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Texas Grid Headroom</title>
+<meta name="claude:search" content="Study of how much new flexible electricity demand, such as data centers, the ERCOT grid in Texas could host, from reserve and battery data 2015 to 2026. Charts, tables and a calculator where you pick a load size, year and on-site battery and see when it would have been curtailed. Also covers the 12CP transmission rule.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
+:root { padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+[hidden] { display: none !important; }
 /* Layout: one reading column of findings; charts break out to the full 1060px measure;
    the calculator is the single boxed object on the page. */
 :root {
@@ -117,16 +126,17 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
 .err { border: 1px solid var(--s2); border-radius: 6px; padding: 14px; background: var(--surface); }
 @media (prefers-reduced-motion: no-preference) { .seg button, .hit { transition: background-color .12s, opacity .12s; } }
 </style>
-
+</head>
+<body>
 <div class="page">
   <header>
     <div class="kicker">ERCOT · measured reserves, 2015 – 2026</div>
     <h1>How much new load can the Texas grid take if the load can step back?</h1>
-    <p class="lede">As of mid-2026 ERCOT was tracking about 474 GW of large loads asking to connect to a grid whose all-time peak is 91 GW. The method behind a widely cited national estimate, applied to ERCOT, says about 10 GW of it could connect today if it gave up half a percent of its energy. ERCOT's own reserve record, read every five minutes for eleven years and unit by unit for the last two, supports a smaller number, and shows that the recent growth in it is battery power. In 2026, the first year ERCOT published how full those batteries were, the fleet dropped below a fifth of its capacity on <span class="v" data-v="soc20">–</span> of <span class="v" data-v="socdays">–</span> days.</p>
+    <p class="lede">As of mid-2026 ERCOT was tracking about 474 GW of large loads asking to connect to a grid whose all-time peak is 91 GW. The method behind a widely cited national estimate, applied to ERCOT, says about 10 GW of it could connect today if it gave up half a percent of its energy. ERCOT's own reserve record, read every five minutes for eleven years and unit by unit for the last two, supports a smaller number, and shows that the recent growth in it is battery power. In 2026 ERCOT published for the first time how full each battery was. Asking each battery to have an hour of energy behind its share of the reserve cuts the room from about 9 GW to about 1.</p>
     <div class="figures">
-      <div class="figure"><div class="num"><span data-v="lo25">–</span> – <span data-v="hi25">–</span><small>GW</small></div><div class="cap">of new round-the-clock load fit in 2025, curtailing 0.5% of its energy, without touching capacity that carries a reserve award. The low end counts thermal plants, including ones that were off but available. The high end adds spare battery power.</div></div>
-      <div class="figure"><div class="num"><span data-v="batshare25">–</span></div><div class="cap">of the reserves ERCOT reported in 2025's 100 tightest hours were batteries (<span class="v" data-v="batonly25">–</span>) or interruptible customers. Thermal plants on line had <span class="v" data-v="thspare25">–</span> GW free.</div></div>
-      <div class="figure"><div class="num"><span data-v="in4cp25">–</span><small>of 100</small></div><div class="cap">of 2025's tightest hours fell in the summer-afternoon window that 4CP transmission charges reward loads for avoiding. In 2019 it was <span class="v" data-v="in4cp19">–</span>.</div></div>
+      <div class="figure"><div class="num"><span data-v="bk1">–</span><small>GW</small></div><div class="cap">of new round-the-clock load fit in 2026, curtailing 0.5% of its energy, if batteries can back a 6,500 MW reserve for an hour. For half an hour it is <span class="v" data-v="bkh">–</span> GW. Counting battery power alone it is <span class="v" data-v="bk0">–</span>.</div></div>
+      <div class="figure"><div class="num"><span data-v="late26">–</span><small>of 100</small></div><div class="cap">of 2026's most expensive hours fell between 9 pm and 2 am. In 2024 it was <span class="v" data-v="late24">–</span>. The grid's short hours are running later into the night.</div></div>
+      <div class="figure"><div class="num"><span data-v="bprank">–</span></div><div class="cap">tightest hour of its month: the typical hour that would have set transmission charges last year under the rule Texas adopted on December 17.</div></div>
     </div>
   </header>
 
@@ -175,32 +185,43 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
   <section id="y2026">
     <h2>2026: the added room is battery power</h2>
     <div class="prose">
-      <p>ERCOT stopped publishing its reserve figures when it redesigned its market in December 2025. Its unit-level files continue, currently to October 2, 2026, so a reserve total can be rebuilt from them on one definition for all three years. The table compares the same months of each year, with 6,500 MW held back.</p>
+      <p>ERCOT stopped publishing its reserve figures when it redesigned its market in December 2025. Its unit-level files continue, currently to October 25, 2026, so a reserve total can be rebuilt from them on one definition for all three years. The table compares the same months of each year, with 6,500 MW held back.</p>
     </div>
     <figure>
       <div class="scroll" id="table-2026"></div>
-      <figcaption>January 24 to October 2 of each year; room is the largest flat load at a 0.5% curtailment budget with reserves kept above 6,500 MW, sampled once per quarter hour. The rebuilt total counts generation headroom on line, off-line plant with a reserve award and interruptible load. It leaves out some off-line plant and controllable load that ERCOT's own figure counted, so it runs about 1 GW below ERCOT's own basis in 2024 and 2025 (<span data-v="wb24">–</span> and <span data-v="wb25">–</span> GW for the same months).</figcaption>
+      <figcaption>January 24 to October 25 of each year; room is the largest flat load at a 0.5% curtailment budget with reserves kept above 6,500 MW, sampled once per quarter hour. The rebuilt total leaves out some off-line plant and controllable load that ERCOT's own figure counted, so it runs about 1 GW below ERCOT's own basis in 2024 and 2025 (<span data-v="wb24">–</span> and <span data-v="wb25">–</span> GW for the same months).</figcaption>
     </figure>
     <div class="prose">
-      <p>Counted by power, room doubled again in 2026, from <span class="v" data-v="y25pow">–</span> to <span class="v" data-v="y26pow">–</span> GW, although demand averaged <span class="v" data-v="y26load">–</span> GW more than in the same months of 2025. Batteries did that: <span class="v" data-v="y26batt">–</span> GW on line against <span class="v" data-v="y25batt">–</span>. Reserves that are not batteries did not grow. In the 100 tightest hours they were <span class="v" data-v="y25nb">–</span> GW in 2025 and <span class="v" data-v="y26nb">–</span> GW in 2026, while batteries went from <span class="v" data-v="y25bs">–</span> to <span class="v" data-v="y26bs">–</span> of the total. Counting plant that was off but available as well, the thinnest 100 hours fell from <span class="v" data-v="y25firm">–</span> to <span class="v" data-v="y26firm">–</span> GW.</p>
-      <p>2026 is also the first year the files say how much energy the batteries held. Over these months the fleet averaged <span class="v" data-v="socgwh">–</span> GWh behind <span class="v" data-v="socgw">–</span> GW, about two hours. On July 22, the day of the all-time demand record, it was <span class="v" data-v="soc18">–</span> full at 6 pm and <span class="v" data-v="soc22">–</span> full at 10 pm. On <span class="v" data-v="soc20">–</span> of <span class="v" data-v="socdays">–</span> days it fell below a fifth of its capacity, usually late in the evening and on about a quarter of days after the morning peak.</p>
-      <p>What that does to the answer depends on who holds the reserve. If batteries hold it wherever they have an hour of energy behind them, as they do in practice, and every available cold plant is started for the new load, <span class="v" data-v="y26bh">–</span> GW fit in 2026, against <span class="v" data-v="y26cp">–</span> GW when battery power is counted without checking the energy. Without the cold plant it is <span class="v" data-v="y26bhnc">–</span> GW, and requiring two hours of energy gives <span class="v" data-v="y26bh2">–</span> GW. If the reserve has to sit on power plants and the load leans on what the batteries have left, at most <span class="v" data-v="y26phi">–</span> GW fit, and nothing without the cold plant.</p>
+      <p>Counted by power, room doubled again in 2026, from <span class="v" data-v="y25pow">–</span> to <span class="v" data-v="y26pow">–</span> GW, although demand averaged <span class="v" data-v="y26load">–</span> GW more than in the same months of 2025. Batteries did that: <span class="v" data-v="y26batt">–</span> GW on line against <span class="v" data-v="y25batt">–</span>. Reserves that are not batteries stayed flat, at <span class="v" data-v="y25nb">–</span> GW in the 100 tightest hours of 2025 and <span class="v" data-v="y26nb">–</span> in 2026.</p>
+      <p>2026 is also the first year the files say how much energy each battery held. The fleet averaged <span class="v" data-v="socgwh">–</span> GWh behind <span class="v" data-v="socgw">–</span> GW, about two hours. On July 22, the day of the all-time demand record, it was <span class="v" data-v="soc18">–</span> full at 6 pm and <span class="v" data-v="soc22">–</span> full at 10 pm. On <span class="v" data-v="soc20">–</span> of <span class="v" data-v="socdays">–</span> days it fell below a fifth of its capacity.</p>
+      <p>So the answer turns on how long a battery must last to count. The figures below go battery by battery: a full one cannot cover for an empty one, and each must have enough stored to keep up what it is already delivering as well as its share of the reserve. In the 100 tightest hours, <span class="v" data-v="tb0">–</span> GW of battery headroom shrinks to <span class="v" data-v="tb1">–</span> GW that could last an hour and <span class="v" data-v="tb2">–</span> GW that could last two.</p>
     </div>
+    <figure>
+      <div class="chart">
+        <div class="legend"><span><i class="sw-bar"></i>Counting plant that is off but available</span><span><i class="sw-bar" style="background:var(--s2)"></i>Plant already running only</span></div>
+        <div id="chart-backed"></div>
+      </div>
+      <figcaption>Largest flat load in 2026 at a 0.5% budget with 6,500 MW held back, GW, by how long a battery must be able to deliver for its power to count toward the reserve. December 6, 2025 to October 25, 2026. This is a stricter test than ERCOT's own, which counts power.</figcaption>
+      <details class="table"><summary>Show as a table</summary><div class="scroll" id="table-backed"></div></details>
+    </figure>
     <figure>
       <div class="chart"><div id="chart-soc"></div></div>
       <figcaption>Energy stored in ERCOT's batteries by hour on July 22, 2026, in GWh. The line across the top is the fleet's capacity. Output peaked near <span data-v="socout">–</span> GW around 8 pm.</figcaption>
     </figure>
   </section>
 
+
   <section id="try">
     <h2>Try a load</h2>
-    <p>Pick a size and a year. Everything below is computed in your browser from the hourly record.</p>
+    <p>Pick a size and a year. Everything below is computed in your browser from the hourly record. The hour-of-energy measure counts plant that is off but available; the rebuilt measure does not. Both cover the calendar year, so they differ a little from the chart above, which starts in December.</p>
     <div class="calc">
       <div class="controls">
-        <div class="field"><label for="c-size">Load size <span class="readout" id="c-size-out"></span></label><input type="range" id="c-size" min="100" max="15000" step="100" value="4000"></div>
+        <div class="field"><label for="c-size">Load size <span class="readout" id="c-size-out"></span></label><input type="range" id="c-size" min="100" max="15000" step="100" value="3000"></div>
         <div class="field"><label for="c-year">Year</label><select id="c-year"></select></div>
         <div class="field"><label for="c-method">Measure</label><select id="c-method">
-          <option value="reserve">Reported reserves</option>
+          <option value="reserve">Reported reserves (2015 – 25)</option>
+          <option value="rebuilt">Rebuilt reserves (2024 – 26)</option>
+          <option value="ready" selected>Batteries need an hour of energy (2026)</option>
           <option value="spare_all">No award, plus batteries (2024 – 25)</option>
           <option value="spare_thermal">No award, thermal incl. off-line (2024 – 25)</option>
           <option value="spare_online">No award, thermal on line (2024 – 25)</option>
@@ -239,6 +260,22 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     </figure>
   </section>
 
+  <section id="later">
+    <h2>The short hours are running later into the night</h2>
+    <div class="prose">
+      <p>Counting power, 2026's tightest hours are 7 to 9 pm. Ask instead for an hour of energy behind each battery and about two thirds of the 100 tightest hours change. Most of the new ones come after 9 pm, once the fleet has discharged. Counted that way, reserves fell below 6,500 MW in <span class="v" data-v="sh65">–</span> hours on <span class="v" data-v="shdays">–</span> days. Counted by power they never did.</p>
+      <p>The late hours were genuinely tight: the ones only the energy count picks averaged $<span class="v" data-v="shpl">–</span> per MWh, against $<span class="v" data-v="shpa">–</span> for the average hour. The evening hours only the power count picks were about as expensive, at $<span class="v" data-v="shpe">–</span>, so prices do not say one count is better. They say each misses hours the other catches. The clock position of each year's most expensive hours, which needs none of this modelling, shows the same drift into the night.</p>
+    </div>
+    <figure>
+      <div class="chart">
+        <div class="legend"><span><i class="sw-line" style="background:var(--s2)"></i>Afternoon (1 – 6 pm)</span><span><i class="sw-line" style="background:var(--s1)"></i>Evening (6 – 9 pm)</span><span><i class="sw-line" style="background:var(--s3)"></i>Late (9 pm – 2 am)</span></div>
+        <div id="chart-late"></div>
+      </div>
+      <figcaption>When each year's 100 most expensive hours fell, January to October, real-time price averaged across ERCOT's hubs. The remaining hours fell between 2 am and 1 pm. February 2021 was Winter Storm Uri.</figcaption>
+      <details class="table"><summary>Show as a table</summary><div class="scroll" id="table-late"></div></details>
+    </figure>
+  </section>
+
   <section id="rule">
     <h2>The new transmission rule does not reward flexibility when it is needed</h2>
     <div class="prose">
@@ -254,9 +291,21 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     </figure>
     <div class="prose">
       <p>New large loads face a second provision. For 15 years they are billed on at least 85% of the demand they contracted for, or on their own highest demand if that is greater. Switching off in a tight hour does not lower that bill. The Commission considered a separate rate for flexible loads and declined, reasoning that such loads can respond to energy prices instead and should still pay for the wires built to serve them.</p>
-      <p>Energy prices have been paying little for it. A load that was off through 2025's <span class="v" data-v="fvn25">–</span> tightest hours saved about $<span class="v" data-v="fv25">–</span> per kW of demand. Through October 2026 the figure was $<span class="v" data-v="fv26">–</span>. In the hot summer of 2023 it was $<span class="v" data-v="fv23">–</span>. The transmission charge is $<span class="v" data-v="stamp26">–</span> per kW a year. An existing customer that avoids all twelve billing half-hours can escape most of that, usually at times when the grid has power to spare.</p>
+      <p>Energy prices have been paying little for it. A load that was off through 2025's <span class="v" data-v="fvn25">–</span> tightest hours saved about $<span class="v" data-v="fv25">–</span> per kW of demand. From January to October 25, 2026 the figure was $<span class="v" data-v="fv26">–</span>. In the hot summer of 2023 it was $<span class="v" data-v="fv23">–</span>. The transmission charge is $<span class="v" data-v="stamp26">–</span> per kW a year. An existing customer that avoids all twelve billing half-hours can escape most of that, usually at times when the grid has power to spare.</p>
       <p class="sub">The charge exists to pay for wires, and the Commission's stated view is that resource adequacy is not what drives transmission cost. The point here is narrower: the incentive to cut demand that the rule deliberately keeps now falls mostly in hours when cutting demand does not help. ERCOT's market monitor made the same observation about total and net peaks in its August 2026 comments.</p>
     </div>
+  </section>
+
+  <section id="where">
+    <h2>Where a new load hurts least</h2>
+    <div class="prose">
+      <p>Everything above treats Texas as one place. Prices show where that fails. When the whole system is tight, a zone that is still cheap has power the rest of the state cannot reach, and a zone that is dear cannot be reached. In 2026's 100 tightest hours the South zone was more than $5 below the state average in <span class="v" data-v="locs">–</span> and above it in <span class="v" data-v="locs2">–</span>. The West and North (Dallas – Fort Worth) zones were more than $5 above it in <span class="v" data-v="locw">–</span> and <span class="v" data-v="locn">–</span>.</p>
+      <p>The West and North have been the dear side in most years since 2019. Much of this holds whenever prices are high, and not only in the very tightest hours. It is a zone-level reading of past congestion and does not say whether a given site can connect.</p>
+    </div>
+    <figure>
+      <div class="scroll" id="table-where"></div>
+      <figcaption>Number of each year's 100 tightest hours in which the zone's real-time price was more than $5 per MWh above / below the hub average.</figcaption>
+    </figure>
   </section>
 
   <section id="long">
@@ -264,7 +313,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     <div class="two">
       <div class="prose">
         <p>Under either floor, and in every year except 2021, the typical curtailment lasts two to four hours and the longest between <span class="v" data-v="maxlo">–</span> and <span class="v" data-v="maxhi">–</span> hours. A half-percent energy budget sounds small but it is spread thin: for the <span class="v" data-v="h25w">–</span> GW load in 2025 it meant <span class="v" data-v="ev25">–</span> separate events on <span class="v" data-v="days25">–</span> days, nearly all between 6 and 10 pm.</p>
-        <p>That is the shape a battery at the load can cover. In 2025, <span class="v" data-v="bat25">–</span> hours of on-site storage would have carried the load through all of it; in 2024, <span class="v" data-v="bat24">–</span> hours. Storage at the load is not the same as leaning on the grid's batteries: it is energy the load has set aside for itself.</p>
+        <p>That is the shape a battery at the load can cover. In 2025, <span class="v" data-v="bat25">–</span> hours of on-site storage would have carried the load through all of it; in 2024, <span class="v" data-v="bat24">–</span> hours. Storage at the load is not the same as leaning on the grid's batteries: it is energy the load has set aside for itself. 2026 asks for more. With grid batteries counted only where they could last an hour, a 1 GW load would have needed <span class="v" data-v="byo1">–</span> hours of its own storage and a 3 GW load <span class="v" data-v="byo3">–</span>.</p>
         <p>Winter Storm Uri is the exception that sizing has to respect. From February 15 to 17, 2021, reserves were below 6,500 MW for <span class="v" data-v="uriw">–</span> of 72 hours and below 3,000 MW for <span class="v" data-v="urie">–</span>. No battery covers that. A load that wants to run through an event like it needs fuel on site, or has to accept being off.</p>
       </div>
       <figure>
@@ -292,9 +341,9 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
   <section id="limits">
     <h2>What this does not show</h2>
     <ul class="limits">
-      <li><b>It is a system-wide count.</b> Whether a specific site can connect depends on local transmission, which this ignores. West Texas load has more than tripled since 2015 and is the hardest place to add more.</li>
-      <li><b>It is the grid as it was, not as it will be.</b> Each figure describes one past year. 2026 is covered only to October 2, on a reserve total rebuilt from unit files, and so misses the autumn maintenance season in which 2024 and 2025 had many of their tightest hours.</li>
-      <li><b>The 2026 battery figures are a model.</b> It treats the fleet as one battery, which is generous: on the evening of July 22 two thirds of the remaining battery headroom sat on units with under fifteen minutes of energy. It leaves everything the batteries actually did unchanged, and it assumes cold plant could always be started in time. It says what the stored energy allowed, not what operators would have done.</li>
+      <li><b>It is a system-wide count.</b> Whether a specific site can connect depends on local transmission, which this ignores. West Texas load has more than tripled since 2015.</li>
+      <li><b>It is the grid as it was, not as it will be.</b> Each figure describes one past year. 2026 is covered to October 25, on a reserve total rebuilt from unit files, and so misses the end of the autumn maintenance season.</li>
+      <li><b>How much energy a reserve needs is a judgement.</b> The 2026 figures are shown for half an hour, one hour and two hours because the answer moves so much between them. They leave everything the batteries actually did unchanged. Operators who saw a shortage coming could have held batteries back, so these figures say what was there, not what could have been arranged.</li>
       <li><b>Batteries run out, and before 2026 the files do not say how full they were.</b> For 2024 and 2025 counting spare battery power gives an upper figure and ignoring it a lower one. The 2026 figures use state of charge, which is published from December 6, 2025.</li>
       <li><b>Reported reserves include customers.</b> About <span class="v" data-v="lr25">–</span> GW of the 2025 figure is load that has agreed to be interrupted, not generation.</li>
       <li><b>Cold plants need notice.</b> The thermal figure that includes off-line units assumes every one of them could be started in time for every tight hour, which needs perfect foresight. The on-line figure assumes none could. Outside the tight hours far more plant is available than either shows.</li>
@@ -465,12 +514,12 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
         thrun25: gw(c25.thermal_running), thcap25: gw(c25.thermal_online_capability), thidle25: fmt(c25.thermal_off_available / 1000),
         bathsl24: comp(2024) ? fmt(comp(2024).battery_power_online / 1000) : "–",
         sp25th: gw(H("spare_thermal", 0, 2025, 0.005)), sp25all: gw(H("spare_all", 0, 2025, 0.005)),
-        unitdays: "January 24, 2024 to October 2, 2026",
+        unitdays: "January 24, 2024 to October 25, 2026",
       });
     }
     const Y = R.y2026.years, BE = R.battery_energy, f65 = y => Y[y].floors["6500"];
     if (Y[2026] && BE.days) {
-      const en = f65(2026).energy, bh = en.batteries_hold_reserve, ph = en.plant_holds_reserve;
+      const K = R.backed, kc = K.floors["6500"].with_cold, sh = K.tight_shift, pr = Object.fromEntries(R.priciest.map(r => [r.year, r])), lo = R.location.find(r => r.year === 2026);
       Object.assign(V, {
         y26pow: gw(f65(2026).all_power["0.005"]), y25pow: gw(f65(2025).all_power["0.005"]), y26load: gw(Y[2026].mean_load - Y[2025].mean_load),
         y26batt: gw(Y[2026].battery_power_online), y25batt: gw(Y[2025].battery_power_online),
@@ -480,8 +529,11 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
         wb24: gw(Y[2024].workbook_all_power["6500"]), wb25: gw(Y[2025].workbook_all_power["6500"]),
         socgwh: fmt(BE.fleet_energy_gwh), socgw: fmt(BE.fleet_power_gw), soc18: pct(BE.peak_day.share_18, 0), soc22: pct(BE.peak_day.share_22, 0),
         soc20: fmt(BE.days_below_20pct), socdays: fmt(BE.days), socout: fmt(Math.max(...BE.profile.output_gw), 1),
-        y26bh: gw(bh.cold_1h), y26bhnc: gw(bh.no_cold_1h), y26bh2: gw(bh.cold_2h), y26cp: gw(f65(2026).with_cold_all_power["0.005"]),
-        y26plo: gw(Math.min(ph.cold_1h, ph.cold_2h, ph.no_cold_1h)), y26phi: gw(Math.max(ph.cold_1h, ph.cold_2h, ph.no_cold_1h)),
+        bk1: gw(kc.hold1_serve2), bk0: gw(kc.by_power), late26: fmt(pr[2026].late_21_01), late24: fmt(pr[2024].late_21_01),
+        tb0: gw(K.tight.power), tb1: gw(K.tight.ready_1h), tb2: gw(K.tight.ready_2h), bkh: gw(kc["hold0.5_serve2"]), sh65: fmt(sh.ready_1h.hours_below_6500), shdays: fmt(sh.ready_1h.days_below_6500),
+        shpl: fmt(sh.price.ready_only), shpe: fmt(sh.price.power_only), shpa: fmt(sh.price.all_hours),
+        locs: fmt(lo.south.cheaper_hours), locs2: fmt(lo.south.dearer_hours), locw: fmt(lo.west.dearer_hours), locn: fmt(lo.north.dearer_hours),
+        byo1: fmt(K.bring_your_own[1000].battery_h_all, 1), byo3: fmt(K.bring_your_own[3000].battery_h_all, 1),
       });
     }
     document.querySelectorAll("[data-v]").forEach(el => { if (V[el.dataset.v] != null) el.textContent = V[el.dataset.v]; });
@@ -555,7 +607,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
 
     /* ---- 2026 ---- */
     if (Y[2026]) {
-      const ys = [2024, 2025, 2026], g05 = (y, k) => gw(f65(y)[k]["0.005"]), en = y => f65(y).energy;
+      const ys = [2024, 2025, 2026], g05 = (y, k) => gw(f65(y)[k]["0.005"]);
       table($("#table-2026"), ["Same months of each year", "2024", "2025", "2026"], [
         ["Average demand, GW"].concat(ys.map(y => gw(Y[y].mean_load))),
         ["Demand net of wind and solar, 99.9th percentile, GW"].concat(ys.map(y => gw(Y[y].net_p999))),
@@ -564,10 +616,58 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
         ["Reserves in the 100 tightest hours: batteries, GW"].concat(ys.map(y => gw(Y[y].tight_battery))),
         ["Room, counting reserves by power, GW"].concat(ys.map(y => g05(y, "all_power"))),
         ["Room, also counting plant that is off but available, GW"].concat(ys.map(y => g05(y, "with_cold_all_power"))),
-        ["Same, batteries holding the reserve only with an hour of energy, GW"].concat(ys.map(y => en(y) ? gw(en(y).batteries_hold_reserve.cold_1h) : "no data")),
-        ["Same, power plants holding the reserve, GW"].concat(ys.map(y => en(y) ? gw(en(y).plant_holds_reserve.cold_1h) : "no data")),
       ]);
     }
+    /* ---- energy-backed room ---- */
+    const BK = R.backed.floors["6500"], STEPS = [["by_power", "Power only"], ["hold0.5_serve2", "Half an hour"], ["hold1_serve2", "One hour"], ["hold2_serve2", "Two hours"]];
+    function drawBacked() {
+      const f = frame($("#chart-backed"), 250, { l: 36, r: 10, t: 26, b: 30 }), ax = niceAxis(BK.with_cold.by_power / 1000 * 1.05);
+      f.s.setAttribute("aria-label", "Room for new load by hours of energy required");
+      yAxis(f, ax.max, ax.n, t => fmt(t, ax.decimals));
+      const band = (f.x1 - f.x0) / STEPS.length, bw = Math.min(24, band * 0.3), Y1 = v => f.y0 - (v / 1000 / ax.max) * (f.y0 - f.y1);
+      STEPS.forEach(([k, label], i) => {
+        const cx = f.x0 + band * (i + 0.5);
+        [["with_cold", "var(--s1)", -1], ["no_cold", "var(--s2)", 1]].forEach(([c, col, side]) => {
+          const v = BK[c][k], x = side < 0 ? cx - bw - 1 : cx + 1, top = Y1(v), hh = f.y0 - top, rr = Math.min(4, hh);
+          if (hh > 0.5) svg("path", { d: `M${x},${f.y0}V${top + rr}q0,${-rr} ${rr},${-rr}H${x + bw - rr}q${rr},0 ${rr},${rr}V${f.y0}Z`, fill: col }, f.s);
+          const t = svg("text", { x: x + bw / 2, y: top - 6, "text-anchor": "middle", class: "strong" }, f.s); t.textContent = gw(v);
+        });
+        const t = svg("text", { x: cx, y: f.y0 + 18, "text-anchor": "middle" }, f.s); t.textContent = label;
+        const hit = svg("rect", { x: cx - band / 2, y: f.y1, width: band, height: f.y0 - f.y1, fill: "transparent" }, f.s);
+        hover(hit, el => { tipTitle(el, label); tipRow(el, "var(--s1)", "With off-line plant", gw(BK.with_cold[k]) + " GW"); tipRow(el, "var(--s2)", "Running plant only", gw(BK.no_cold[k]) + " GW"); });
+      });
+      const u = svg("text", { x: f.x0 - 28, y: 12 }, f.s); u.textContent = "GW";
+      table($("#table-backed"), ["Energy a battery needs to count", "Counting plant off but available, GW", "Running plant only, GW"], STEPS.map(([k, l]) => [l, gw(BK.with_cold[k]), gw(BK.no_cold[k])]));
+    }
+    responsive(drawBacked);
+
+    /* ---- clock hours of the priciest hours ---- */
+    function drawLate() {
+      const rows = R.priciest, f = frame($("#chart-late"), 250, { l: 36, r: 34, t: 16, b: 28 });
+      const X = i => f.x0 + (f.x1 - f.x0) * i / (rows.length - 1), Y1 = v => f.y0 - v / 100 * (f.y0 - f.y1);
+      f.s.setAttribute("aria-label", "Clock position of each year's 100 most expensive hours");
+      yAxis(f, 100, 4, t => fmt(t));
+      const ser = [["afternoon_13_17", "var(--s2)", "Afternoon"], ["evening_18_20", "var(--s1)", "Evening"], ["late_21_01", "var(--s3)", "Late"]];
+      ser.forEach(([k, c]) => {
+        svg("path", { d: rows.map((r, i) => (i ? "L" : "M") + X(i) + "," + Y1(r[k])).join(""), fill: "none", stroke: c, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, f.s);
+        const v = rows[rows.length - 1][k];
+        svg("circle", { cx: X(rows.length - 1), cy: Y1(v), r: 4.5, fill: c, stroke: "var(--surface)", "stroke-width": 2 }, f.s);
+        const t = svg("text", { x: X(rows.length - 1) + 9, y: Y1(v) + 4, class: "strong" }, f.s); t.textContent = fmt(v);
+      });
+      rows.forEach((r, i) => { if (f.W > 640 || i % 2 === 1) { const t = svg("text", { x: X(i), y: f.y0 + 18, "text-anchor": "middle" }, f.s); t.textContent = f.W > 640 ? r.year : "'" + String(r.year).slice(2); } });
+      const cross = svg("line", { y1: f.y1, y2: f.y0, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" }, f.s);
+      const hit = svg("rect", { x: f.x0, y: f.y1, width: f.x1 - f.x0, height: f.y0 - f.y1, fill: "transparent" }, f.s);
+      hit.addEventListener("pointermove", e => {
+        const b = hit.getBoundingClientRect(), i = Math.max(0, Math.min(rows.length - 1, Math.round((e.clientX - b.left) / b.width * (rows.length - 1))));
+        cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
+        showTip(e, el => { tipTitle(el, String(rows[i].year)); ser.forEach(([k, c, n]) => tipRow(el, c, n, fmt(rows[i][k]) + " of 100")); });
+      });
+      hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
+      table($("#table-late"), ["Year", "Afternoon, 1 – 6 pm", "Evening, 6 – 9 pm", "Late, 9 pm – 2 am"], rows.map(r => [r.year, r.afternoon_13_17, r.evening_18_20, r.late_21_01]));
+    }
+    responsive(drawLate);
+    table($("#table-where"), ["Year", "West", "North", "South", "Houston"], R.location.map(r => [r.year].concat(["west", "north", "south", "houston"].map(z => r[z].dearer_hours + " / " + r[z].cheaper_hours))));
+
     function drawSoc() {
       const host = $("#chart-soc"), pr = BE.profile;
       if (!pr) { host.textContent = "State-of-charge data is not loaded."; return; }
@@ -581,7 +681,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
       svg("path", { d: path + `L${X(23)},${f.y0}L${X(0)},${f.y0}Z`, fill: "var(--s1)", "fill-opacity": 0.1 }, f.s);
       svg("path", { d: path, fill: "none", stroke: "var(--s1)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, f.s);
       [0, 6, 12, 18, 22].forEach(hr => { const t = svg("text", { x: X(hr), y: f.y0 + 18, "text-anchor": "middle" }, f.s); t.textContent = hourLabel(hr); });
-      [18, 22].forEach(hr => { svg("circle", { cx: X(hr), cy: Yv(pr.stored_gwh[hr]), r: 4.5, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2 }, f.s); const t = svg("text", { x: X(hr) + (hr === 18 ? -8 : -8), y: Yv(pr.stored_gwh[hr]) + (hr === 18 ? -10 : -8), "text-anchor": "end", class: "strong" }, f.s); t.textContent = fmt(pr.stored_gwh[hr], 1) + " GWh"; });
+      [18, 22].forEach(hr => { svg("circle", { cx: X(hr), cy: Yv(pr.stored_gwh[hr]), r: 4.5, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2 }, f.s); const t = svg("text", { x: X(hr) + (hr === 18 ? -8 : -8), y: Yv(pr.stored_gwh[hr]) + (hr === 18 ? 20 : -8), "text-anchor": "end", class: "strong" }, f.s); t.textContent = fmt(pr.stored_gwh[hr], 1) + " GWh"; });
       const u = svg("text", { x: f.x0 - 30, y: 12 }, f.s); u.textContent = "GWh";
       const cross = svg("line", { y1: f.y1, y2: f.y0, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" }, f.s);
       const hit = svg("rect", { x: f.x0, y: f.y1, width: f.x1 - f.x0, height: f.y0 - f.y1, fill: "transparent" }, f.s);
@@ -707,19 +807,19 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
     }
     const cs = { size: $("#c-size"), year: $("#c-year"), floor: $("#c-floor"), method: $("#c-method"), batt: $("#c-batt") };
     function yearOptions() {
-      const unit = cs.method.value.startsWith("spare"), keep = +cs.year.value || 2025;
-      const ys = YEARS.filter(y => !unit || (B.years[y] && R.headroom.spare_all["0"][y]));
+      const m = cs.method.value, unit = m.startsWith("spare"), keep = +cs.year.value || 2025;
+      const ys = m === "ready" ? [2026] : m === "rebuilt" ? [2024, 2025, 2026] : YEARS.filter(y => !unit || R.headroom.spare_all["0"][y]);
       cs.year.textContent = "";
       const pick = ys.includes(keep) ? keep : ys[ys.length - 1];
-      ys.forEach(y => html("option", { value: y, textContent: y + (y === 2025 ? " (to Dec 4)" : unit && y === 2024 ? " (from Jan 24)" : ""), selected: y === pick }, cs.year));
+      ys.forEach(y => html("option", { value: y, textContent: y + (y === 2026 ? " (to Oct 25)" : y === 2025 ? (m === "rebuilt" ? "" : " (to Dec 4)") : (unit || m === "rebuilt") && y === 2024 ? " (from Jan 24)" : ""), selected: y === pick }, cs.year));
     }
     yearOptions();
-    cs.method.addEventListener("change", yearOptions);
+    cs.method.addEventListener("input", yearOptions);   // before calc, so the year always has data
     R.meta.floors.forEach(fl => html("option", { value: fl, textContent: fmt(fl) + " MW" + (fl === 3000 ? " (Watch level)" : ""), selected: fl === 6500 }, cs.floor));
     let sim = null;
     function calc() {
       const L = +cs.size.value, year = +cs.year.value, method = cs.method.value, floor = +cs.floor.value, bh = +cs.batt.value;
-      cs.floor.disabled = method !== "reserve";
+      cs.floor.disabled = !["reserve", "rebuilt", "ready"].includes(method);
       $("#c-size-out").textContent = fmt(L) + " MW"; $("#c-batt-out").textContent = bh ? bh + " h" : "none";
       const d = yearData(year), m = HR.margin(d, method, floor), s = HR.simulate(m, L, year, d.price), b = bh ? HR.battery(m, L, bh) : null;
       const fit = HR.headroom(m, 0.005);
@@ -793,7 +893,8 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
       if (!sim) return;
       const host = $("#c-hist"), f = frame(host, 190, { l: 30, r: 6, t: 14, b: 26 });
       const bins = new Array(13).fill(0); sim.s.events.forEach(e => bins[Math.min(13, e.hours) - 1]++);
-      const ax = niceAxis(Math.max(4, ...bins)), max = ax.max;
+      const ax = niceAxis(Math.max(4, ...bins)); if (ax.decimals) { const st = 5 * Math.max(1, Math.round(ax.max / ax.n / 5)); ax.n = Math.ceil(ax.max / st); ax.max = st * ax.n; }
+      const max = ax.max;
       f.s.setAttribute("aria-label", "Events by duration");
       yAxis(f, max, ax.n, t => fmt(t));
       const band = (f.x1 - f.x0) / 13, bw = Math.min(24, band - 2);
@@ -811,3 +912,5 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: .86rem
   }
 })();
 </script>
+</body>
+</html>

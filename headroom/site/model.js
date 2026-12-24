@@ -20,7 +20,7 @@
   /* Margin (MW) available to a new load each hour. Reserve-based methods subtract the floor. */
   function margin(yearData, method, floor) {
     const raw = yearData[method];
-    if (method !== "reserve") return raw;   // only reported reserves take a floor
+    if (!["reserve", "rebuilt", "ready"].includes(method)) return raw;   // only reserve totals take a floor
     const m = new Float64Array(raw.length);
     for (let i = 0; i < raw.length; i++) m[i] = raw[i] - floor;
     return m;

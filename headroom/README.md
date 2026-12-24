@@ -5,7 +5,7 @@ How much new load can the Texas grid take if the load can step back when the gri
 This folder answers that from ERCOT's own public record: hourly demand, 15-minute
 generation by fuel, real-time prices, the operating reserves ERCOT reported at every
 five-minute dispatch run from January 2015 to December 4, 2025 (1.16 million readings),
-and unit-by-unit dispatch for every day from January 24, 2024 to October 2, 2026,
+and unit-by-unit dispatch for every day from January 24, 2024 to October 25, 2026,
 including each battery's state of charge from December 2025.
 
 Open `site/index.html` through a local web server to explore the results:
@@ -58,33 +58,50 @@ than 0.5% of its energy.
    with a combined shortfall of about 730 MWh. The proposed Large Load Demand Management
    Service (PUC Project 58482) is budgeted for 10,800 MWh a year.
 
-7. **In 2026 the added room is battery power, and the batteries run down.** ERCOT stopped
+7. **In 2026 the added room is battery power, and it does not last.** ERCOT stopped
    publishing reserve figures in December 2025, so 2026 uses a total rebuilt from the
-   unit-level files (it runs about 1 GW below ERCOT's own basis). Comparing January 24 to
-   October 2 of each year with 6,500 MW held back: room counted by power went 1.3, 3.0,
-   6.2 GW in 2024, 2025, 2026, while demand averaged 3.9 GW more in 2026 than in 2025.
-   Battery power on line went 4.6, 9.1, 14.7 GW. Reserves that are not batteries, in the
-   100 tightest hours, went 4.1, 3.8, 3.8 GW. The 2026 files give state of charge for the
-   first time: about 29 GWh behind 15 GW; 92% full at 6 pm and 12% at 10 pm on the record
-   demand day (July 22); below a fifth of capacity on 137 of 252 days. Counting that
-   energy, 4.5 GW fit in 2026 if batteries hold the reserve wherever an hour of energy
-   stands behind them and every available cold plant is started (8.5 GW without the
-   energy check, 2.8 GW without the cold plant), and at most 1.2 GW if the reserve has
-   to sit on power plants.
+   unit-level files (about 1 GW below ERCOT's own basis). Over January 24 to October 25,
+   with 6,500 MW held back, room counted by power went 1.3, 2.8, 6.2 GW in 2024, 2025,
+   2026. Battery power on line went 4.8, 9.2, 14.9 GW; other reserves in the tight hours
+   stayed near 4 GW. The 2026 files give each battery's state of charge. If a battery's
+   share of the reserve must last, on top of what it is already delivering, the 2026 room
+   (December 6 to October 25, counting off-line plant that could be started) is:
 
-`BRIEF.md` puts findings 4 to 6 in the form of comments on the two open PUC rulemakings.
-`REVIEW.md` records three independent reviews and what changed because of them.
+   | Batteries counted | Room |
+   |---|---|
+   | by power, as ERCOT does | 8.8 GW |
+   | with half an hour of energy | 4.7 GW |
+   | with one hour | 1.2 GW |
+   | with two hours | 0 |
+
+8. **The short hours are running later.** Of the 100 most expensive hours of each January to
+   October, 87 fell between 1 and 6 pm in 2019 and 9 in 2026. Between 9 pm and 2 am it was
+   0 in 2019, 5 in 2024, 22 in 2025 and 30 in 2026. Requiring an hour of battery energy
+   moves the tightest reserve hours the same way.
+9. **The transmission rule adopted December 17, 2026 does not reward flexibility when the
+   grid is short.** Twelve monthly peaks of total demand replace four summer ones (PUC
+   Project 58000). Applied to October 2025 to September 2026, the typical billing hour was
+   the 399th tightest of its month, with 24 GW in reserve; the hour of peak demand net of
+   wind and solar was typically the 5th. New large loads are billed on at least 85% of
+   contracted demand for 15 years whether or not they curtail. Being off in the tightest
+   0.5% of hours saved a load about $5 per kW in 2025 and $8 through October 25, 2026,
+   against a transmission rate of $75.53 per kW-year.
+10. **Location matters.** In 2026's 100 tightest hours the South zone was more than $5/MWh
+    below the hub average in 61, and the West and North zones more than $5 above it in 53
+    and 47.
+
+`BRIEF.md` applies these findings to PUC Project 58482 and to what Project 58000 left open.
+`REVIEW.md` records four independent reviews and what changed because of them.
 
 ## What it does not show
 
-- **Location.** This is a system-wide count. Local transmission decides whether a given
-  site can connect.
-- **The future.** Each figure describes one past year. 2026 is covered to October 2 on
-  a rebuilt reserve total, and so misses the autumn maintenance season, in which about a
-  quarter of each earlier year's tightest hours fell.
-- **How full the batteries were, before 2026.** For 2024 and 2025 the "thermal" and
-  "batteries" rows bracket the answer. The 2026 battery figures are a model that treats
-  the fleet as one battery, which is generous, and holds its actual behaviour fixed.
+- **Whether a site can connect.** The counts are system-wide. The zone prices show where
+  power was stuck in the past, not local transmission capacity.
+- **The future.** Each figure describes one past year. 2026 is covered to October 25 and
+  misses the end of the autumn maintenance season.
+- **How long a reserve must last.** 6,500 MW was chosen for totals counted by power. Asking
+  it to last an hour is a stricter test than ERCOT applies. The figures leave actual battery
+  behaviour unchanged; operators who saw a shortage coming could have held some back.
 - **Whether cold plants could start in time.** The thermal row that includes off-line
   units assumes perfect foresight; the on-line row assumes none. Outside the tight hours
   far more plant is available than either shows.
@@ -112,28 +129,31 @@ energy over `L x hours`. Headroom at a given rate is the largest L that stays wi
 | `spare_thermal` | the same plus thermal plant that is off but available | 2024-2025 |
 | `spare_all` | the same plus batteries | 2024-2025 |
 | `peak_pooled` | highest summer / winter hourly demand of 2016-2024 minus demand | 2015-2025 |
-| rebuilt total | unit-file generation headroom + off-line plant with a reserve award + interruptible load, minus a floor; see `analysis.year_2026` | 2024-2026 |
+| rebuilt total | unit-file generation headroom + off-line plant with a reserve award + interruptible load, minus a floor; see `analysis.quarter_hours` | 2024-2026 |
+| energy-backed | the same, with each battery counted only for `min(HSL, stored energy / hours) - output`; see `batteries.py` | Dec 2025-Oct 2026 |
 
 ## Reproduce
 
 ```
 pip install -r requirements.txt
-python -m pytest                              # 40 tests, including Python/JavaScript parity
+python -m pytest                              # 43 tests, including Python/JavaScript parity
 PYTHONPATH=src python -m headroom.fetch       # ~410 MB of ERCOT files into data/raw/
 PYTHONPATH=src python -m headroom.ingest      # -> data/processed/*.parquet  (about 5 minutes)
-PYTHONPATH=src python -m headroom.composition # unit-level disclosure, ~24 GB streamed, ~2 hours
+PYTHONPATH=src python -m headroom.composition # unit-level disclosure, ~25 GB streamed, 1-2 hours
+PYTHONPATH=src python -m headroom.batteries   # per-battery energy, from the cache composition builds
 PYTHONPATH=src python -m headroom.analysis    # -> results/*.json and site/*.json
 ```
 
-`hourly.parquet`, `prices.parquet` and `composition.parquet` are committed, so the analysis
-step runs without downloading anything except for the emergency-record table, which needs
+`hourly.parquet`, `prices.parquet`, `composition.parquet` and `battery_backed.parquet` are
+committed. The analysis step also reads
 the interval-level file (`sced.parquet`, 46 MB, rebuilt by `ingest`).
 
 | File | What it holds |
 |---|---|
 | `src/headroom/fetch.py` | Downloader for the ERCOT source files |
 | `src/headroom/ingest.py` | Parsers for each file layout ERCOT has used; glitch filter; hourly join |
-| `src/headroom/composition.py` | Reduces each day's unit-level disclosure to headroom by resource class |
+| `src/headroom/composition.py` | Reduces each day's unit-level disclosure to headroom by resource class; keeps per-battery records |
+| `src/headroom/batteries.py` | How much battery reserve has energy behind it, battery by battery |
 | `src/headroom/model.py` | Margins, curtailment, headroom, events, battery simulation |
 | `src/headroom/analysis.py` | Every number in the report, written to JSON |
 | `site/` | The explorer page and a JavaScript port of the model |
@@ -158,5 +178,9 @@ the interval-level file (`sced.parquet`, 46 MB, rebuilt by `ingest`).
   85,508 MW); the 2026 peak is 91,134 MW on July 22, matching ERCOT's figure; the days with
   PRC below 2,500 MW include the Level 1 emergencies of August 13 and 15, 2019, Winter
   Storm Uri, and the Level 2 emergency of September 6, 2023.
-- The published method's ERCOT figure is our replication. The paper could not be reached
-  from the build environment to confirm its own table.
+- The published method's ERCOT figure is our replication. Testimony by its lead author to
+  the U.S. House (March 5, 2025) gives the same 10 GW at 0.5%. The paper's own table could
+  not be reached from the build environment.
+- The hours used for 12CP come from hourly data; the rule uses 30-minute intervals. The four
+  2025 peak days match the official ones in PUC Docket 59080. A reviewer's check on
+  half-hour data gave a median rank of 413 instead of 399 for 2025-26.

@@ -26,6 +26,8 @@ CASES = [  # (year, method, floor, load MW, battery hours)
     (2024, "peak", 0, 5000, 2.0),
     (2025, "spare_all", 0, 3000, 2.0),
     (2024, "spare_thermal", 0, 1500, 3.0),
+    (2026, "rebuilt", 6500, 6000, 3.0),
+    (2026, "ready", 6500, 2000, 4.0),
 ]
 
 JS = r"""
@@ -71,7 +73,7 @@ def test_js_matches_python(js_results, i):
     raw = _decode(y[method], b["scale_mw"])
     price = _decode(y["price"], 1)
     idx = pd.date_range(f"{year}-01-01", periods=len(raw), freq="h")
-    m = pd.Series(raw - floor if method == "reserve" else raw, index=idx)
+    m = pd.Series(raw - floor if method in ("reserve", "rebuilt", "ready") else raw, index=idx)
     js = js_results[i]
 
     assert js["rate"] == pytest.approx(M.curtail_rate(m.values, L), rel=1e-9, abs=1e-12)

@@ -412,7 +412,8 @@ def flexibility_value(h: pd.DataFrame) -> list[dict]:
     rows = []
     for year in range(2015, 2027):
         g = h[h.index.year == year]
-        r = (g["rtotcap_min"] if year < 2026 else g["q_total"]).dropna()
+        # the rebuilt total from 2025 on, so 2025 and 2026 are ranked alike
+        r = (g["rtotcap_min"] if year < 2025 else g["q_total"]).dropna()
         n = int(round(0.005 * len(r)))
         p = g["price"].reindex(r.index)
         t = r.nsmallest(n).index
@@ -428,8 +429,8 @@ def backed_reserves(h: pd.DataFrame) -> dict:
     """2026 room when each battery counts only for energy it held, unit by unit.
 
     Two jobs, two tests (headroom.batteries).  Batteries hold the reserve floor
-    only as far as they had `ready` energy for it at that moment; plant covers
-    the rest.  Beyond the floor, batteries may serve the new load only with
+    only as far as they had `ready` energy for it at that moment, over and above
+    their present output; plant covers the rest.  Beyond the floor, batteries may serve the new load only with
     power they could have kept up for `serve` hours on top of what they did.
     Room is the largest flat load at a 0.5% curtailment budget.
     """
@@ -784,7 +785,14 @@ def _b64(a: np.ndarray, scale: float) -> str:
 def explorer_bundle(h: pd.DataFrame, m: pd.DataFrame) -> dict:
     """Hourly series for the in-browser calculator, int16-packed per year."""
     years = {}
-    for year in RESERVE_YEARS:
+    ready = pd.Series(np.nan, index=h.index)
+    path = PROC / "battery_backed.parquet"
+    if path.exists():   # plant (running or available) plus battery power with an hour of energy behind it
+        c = quarter_hours()
+        c["t"] = c["ts"].dt.floor("15min")
+        d = c.merge(pd.read_parquet(path)[["t", "r1"]], on="t").dropna(subset=["r1"])
+        ready = (d["rebuilt_nonbatt"] + d["cold_available"] + d["r1"]).groupby(d["ts"].dt.floor("h")).min().reindex(h.index)
+    for year in range(2015, 2027):
         k = h.index.year == year
         idx = pd.date_range(f"{year}-01-01", f"{year}-12-31 23:00", freq="h")
         hh, mm = h[k].reindex(idx), m[k].reindex(idx)
@@ -794,6 +802,10 @@ def explorer_bundle(h: pd.DataFrame, m: pd.DataFrame) -> dict:
             "spare_online": _b64(mm["spare_online"].values, 10),
             "price": _b64(hh["price"].values, 1),
         }
+        if year >= 2024:
+            years[str(year)]["rebuilt"] = _b64(hh["q_total"].values, 10)
+        if year == 2026:
+            years["2026"]["ready"] = _b64(ready[k].reindex(idx).values, 10)
     return {"scale_mw": 10, "nan": -32768, "years": years}
 
 

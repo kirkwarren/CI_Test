@@ -3,11 +3,15 @@
 *Draft for discussion. Not filed anywhere. Every number is reproducible from the code in
 this folder and public ERCOT files; see README.md.*
 
-Two rulemakings before the Public Utility Commission turn on facts that the public record
-can supply and that the filings we read do not contain: how often the grid is actually
-short, for how long, and at what time of day. We computed those from the operating
-reserves ERCOT reported at each five-minute dispatch run from January 2015 through
-December 4, 2025.
+*Updated December 24, 2026.* The PUC adopted the transmission cost rule (Project 58000) on
+December 17. The Large Load Demand Management Service (Project 58482) is still open: its
+comment period closed September 4 and no adoption order has been filed. The two are now
+linked. The transmission charge gives new large loads no reason to curtail, so energy
+prices and that service are the signals left.
+
+The figures come from the reserves ERCOT reported at each five-minute dispatch run from
+January 2015 to December 4, 2025, and from unit-level dispatch and battery state of charge
+through October 25, 2026.
 
 ## 1. Large Load Demand Management Service (Project 58482, proposed 16 TAC §25.521)
 
@@ -44,25 +48,40 @@ What follows from that:
   3,000 MW, the Watch level, for about 464 hours outside Uri, almost all before 2023. The
   choice of trigger changes the expected use of the service by two orders of magnitude.
 
-## 2. Transmission cost allocation (4CP and the proposed move to 12CP)
+## 2. What the adopted transmission rule leaves open (Project 58000)
 
-Four-coincident-peak billing gives large customers a strong reason to reduce demand on
-summer afternoons. That used to be when the grid was short. It no longer is.
+The rule replaces four summer peaks with twelve monthly ones, still measured on total
+demand less exports and wholesale storage load, over 30-minute intervals. The Commission
+said it wants to keep "a signal for a voluntary reduction in demand." This is where that
+signal would have fallen:
 
-| | 2019 | 2022 | 2023 | 2024 | 2025 |
+| Billing year (October to September) | 2023-24 | 2024-25 | 2025-26 |
+|---|---|---|---|
+| Median tightness rank of the 12 billing hours within their month | 99th | 254th | 399th |
+| Median rank of the monthly peaks net of wind and solar | 5th | 2nd | 5th |
+| Billing hours among the tightest 10% of their month | 5 of 12 | 2 of 12 | 2 of 12 |
+| Net-peak hours among the tightest 10% | 11 of 12 | 11 of 12 | 12 of 12 |
+| Median reserves at the billing hours | 12.5 GW | 16.7 GW | 24.3 GW |
+
+A month has about 720 hours. December to February are the exception: demand and net demand
+peak on the same cold mornings.
+
+New large loads are billed for 15 years on the greatest of 85% of contracted demand, their
+own highest demand, and their 12CP demand. Curtailing does not lower that. The Commission
+declined separate treatment for flexible loads, saying they can respond to energy prices.
+What energy prices paid, per kW of load, for being off in the tightest 0.5% of hours:
+
+| 2019 | 2022 | 2023 | 2024 | 2025 | 2026 to Oct 25 |
 |---|---|---|---|---|---|
-| Of the year's 100 tightest hours, share in June-September between 3 and 6 pm | 64% | 33% | 27% | 0% | 0% |
-| Share between 6 and 10 pm, any month | 4% | 32% | 65% | 85% | 92% |
-| Reserves at the hour of monthly peak demand (median month) | 6.5 GW | 10.4 GW | 10.8 GW | 15.7 GW | 20.6 GW |
-| Lowest reserves in the same month (median month) | 4.7 GW | 5.7 GW | 6.3 GW | 6.4 GW | 8.2 GW |
+| $93 | $67 | $104 | $25 | $5 | $8 |
 
-In 2025 the hour of monthly peak demand was typically the 226th tightest hour of its month.
-The hour of peak demand net of wind and solar was typically the second tightest.
+The 2026 transmission rate is $75.53 per kW-year (Docket 59080).
 
-Moving from four peaks to twelve does not fix this if the twelve are still peaks of total
-demand: the monthly demand peak is the hour in the table above. A coincident-peak charge
-that is meant to reward load for being off when the system needs it would have to be
-measured on demand net of wind and solar, or on reserves directly.
+Two fair objections. The charge exists to pay for wires, and the Commission holds that
+resource adequacy is not what drives transmission cost. And ERCOT's market monitor, which
+noted the gap between total and net peaks in its August 2026 comments, wants less
+coincident-peak response, not a better-aimed version. Our point is narrower: the rule should
+not be counted on to bring load down when the grid is short.
 
 ## 3. How much flexible load fits, and what it rests on
 
@@ -98,33 +117,40 @@ unit's high sustained limit, less its dispatch, less its ancillary-service award
 
 ### 2026
 
-ERCOT's reserve figures stop in December 2025. Rebuilding a total from the unit-level
-files and comparing January 24 to October 2 of each year, with 6,500 MW held back:
+ERCOT's reserve figures stop in December 2025. On a total rebuilt from the unit-level files,
+for January 24 to October 25 of each year with 6,500 MW held back:
 
 | | 2024 | 2025 | 2026 |
 |---|---|---|---|
-| Average demand | 53.8 GW | 57.2 GW | 61.1 GW |
-| Battery power on line | 4.6 GW | 9.1 GW | 14.7 GW |
-| Reserves in the 100 tightest hours that are not batteries | 4.1 GW | 3.8 GW | 3.8 GW |
-| Room for flat load, reserves counted by power | 1.3 GW | 3.0 GW | 6.2 GW |
+| Average demand | 53.7 GW | 57.1 GW | 60.7 GW |
+| Battery power on line | 4.8 GW | 9.2 GW | 14.9 GW |
+| Reserves in the 100 tightest hours that are not batteries | 4.0 GW | 3.6 GW | 3.7 GW |
+| Room for flat load, reserves counted by power | 1.3 GW | 2.8 GW | 6.2 GW |
 
-The rebuilt total runs about 1 GW below ERCOT's own basis. On it, room doubled again in
-2026 and all of the increase is battery power. The 2026 files report battery state of
-charge for the first time. The fleet held about two hours of energy, was 92% full at 6 pm
-and 12% full at 10 pm on the day of the demand record, and fell below a fifth of its
-capacity on 137 of 252 days. Counting that energy, 4.5 GW fit in 2026 if batteries hold
-the reserve wherever an hour of energy stands behind them and every available cold plant
-is started, and at most 1.2 GW if the reserve must sit on power plants. A reserve figure
-that counts battery megawatts without their energy overstates what a round-the-clock load
-can lean on.
+The rebuilt total runs about 1 GW below ERCOT's own basis. All of the 2026 increase is
+battery power. State of charge, published since December 6, 2025, shows how far it goes. If
+each battery's share of the reserve must last on top of what it is already delivering, the
+room (now also counting off-line plant that could be started) is 8.8 GW by power, 4.7 GW for
+half an hour, 1.2 GW for one hour and nothing for two. That is a stricter test than ERCOT
+applies. Reserves able to last an hour fell below 6,500 MW in 46 hours on 24 days of 2026.
+Counted by power they never did.
+
+### What this suggests for Project 58482
+
+- **Define the need by duration as well as megawatts.** The scarce thing on a 2026 evening is
+  energy after about 9 pm, not power at 7 pm. Of the 100 most expensive hours of each January
+  to October, 30 fell between 9 pm and 2 am in 2026, against 5 in 2024.
+- **Do not rely on extreme weather alone as the trigger.** Those 46 hours were spread over
+  24 days between January and October, not confined to one event.
+- **Large loads fit this need.** A load that can stay off for four or five hours supplies what
+  a two-hour battery cannot.
 
 ## Limits
 
-System-wide figures only; local transmission is not modelled. Each figure describes one
-past year, not a forecast. For 2024 and 2025 the unit-level data gives battery power, not
-state of charge, which is why the table gives a figure with and without batteries. Eleven
-years is a short weather record and the last two summers were mild. ERCOT stopped
-publishing its reserve fields with its December 2025 market redesign; 2026 is covered to
-October 2 on a total rebuilt from unit files, and its battery figures come from a model
-that treats the fleet as a single battery. The method and code were reviewed independently
-three times; see REVIEW.md.
+System-wide figures only; local transmission is not modelled. Each figure describes one past
+year, not a forecast. For 2024 and 2025 the unit-level data gives battery power, not state of
+charge. The 2026 energy figures leave actual battery behaviour unchanged; operators could have
+held batteries back. Eleven years is a short weather record and 2024 and 2025 had mild
+summers. Billing hours come from hourly data, not the rule's 30-minute intervals. The method
+and code were reviewed independently four times; see REVIEW.md. This is analysis, not legal
+advice.

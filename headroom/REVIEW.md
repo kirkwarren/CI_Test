@@ -93,10 +93,39 @@ every figure in the 2026 section reproduced with the reviewer's own code.
 The revised 2026 figures (the consistent rebuilt total and the two reserve-holding cases)
 were computed after this review and have not been checked by a second reader.
 
+## Fourth review: battery by battery, and the adopted transmission rule
+
+The third review's open item, the single-battery simplification, was removed: `batteries.py`
+now counts each battery separately. The figures the third review left unchecked are superseded
+by it. A new reviewer recomputed everything below without importing the code.
+
+Confirmed exactly: the 12CP ranks and reserves; the clock hours of the most expensive prices;
+the 2024-2026 table; hour alignment of prices, load and unit files; no missing or duplicated
+battery records. The late-night tight hours are not an artefact of batteries sitting empty
+with nothing to do: those hours were at the 84th percentile of net demand.
+
+| Finding | Response |
+|---|---|
+| A battery's stored energy was counted twice. The first version credited reserve energy without setting aside what the unit needed to keep up its present output. In the 100 tightest hours the claimed two-hour reserve would have needed 28 GWh when 18 GWh was stored. | Fixed, with two new tests. Room at one hour fell from 3.2 to 1.2 GW, at half an hour from 5.5 to 4.7, at two hours from 0.6 to nothing. The corrected code matches the reviewer's independent figures. |
+| Prices were offered as evidence for the energy count. Hours only the power count picks were about as expensive ($108 against $123). | Accepted. The text says the late hours were genuinely tight and that prices do not settle which count is better. |
+| The value of flexibility compared 2025 and 2026 on different reserve totals. | Fixed. Both use the rebuilt total; 2025 went from $6.90 to $5.20 per kW. |
+| The zone price pattern holds in many expensive hours, not only the tightest. | Stated on the page. |
+| The hour skipped in March was read as zero battery energy. | Fixed. No effect on results. |
+| A 6,500 MW floor set for power-counted totals is a stricter test when applied to energy. | Stated wherever the figures appear. |
+
+Known and left as is: batteries that are charging could stop, which would add a little (the
+reviewer puts one-hour room at 1.6 GW instead of 1.2). At the 3,000 MW floor the battery
+figures reuse some energy and are not quoted.
+
+A correction to an earlier statement: the mismatch between total and net demand peaks was
+raised in these dockets before this work, by ERCOT's market monitor (August 2026) and others.
+What is added here is the measurement.
+
 ## Not reviewed
 
 The price parser was not checked against raw files, and the 2015 – 2016 fuel-mix layout was
 not spot-checked. Claims taken from outside this dataset were not verified here: the size
 of ERCOT's large-load queue, the terms of the proposed rules, the load shed during Winter
-Storm Uri, and the published paper's own ERCOT figure, which could not be reached from the
-build environment.
+Storm Uri, and the published paper's own ERCOT table (its lead author's House testimony
+gives the same 10 GW). The definitions and Commission
+responses quoted from the adopted transmission rule were read in the order itself.
