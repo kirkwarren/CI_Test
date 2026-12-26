@@ -1,0 +1,26 @@
+[
+  {
+    "symbol": "BTC-USD",
+    "rule": "cross_20_100_1",
+    "whoLoses": "Holders who sell early into a rise or hang on through a fall, and leveraged traders forced out late.",
+    "whyTheyKeepLosing": "Few cash flows anchor the price, so opinion adjusts slowly and in herds.",
+    "whyNotCompetedAway": "Drawdowns are too deep for most professional mandates.",
+    "priorKnowledge": "Not a clean guess: PROGRAMS.md and HEDGE-FUND-TEST.md already showed BTC trend rules did well before 2024."
+  },
+  {
+    "symbol": "SPY",
+    "rule": "momentum_5_-1",
+    "whoLoses": "Funds that must sell after a bad week (volatility targeting, redemptions) and pay for immediacy.",
+    "whyTheyKeepLosing": "Their rules force the trade regardless of price.",
+    "whyNotCompetedAway": "It probably has been, mostly; providing liquidity in a crash is what is left to be paid for.",
+    "priorKnowledge": "A long-only SPY dip rule already failed in HEDGE-FUND-TEST.md."
+  },
+  {
+    "symbol": "TLT",
+    "rule": "momentum_200_1",
+    "whoLoses": "Pension and insurance hedgers who buy duration whatever the rate cycle is doing.",
+    "whyTheyKeepLosing": "Liabilities, not expected return, set their demand.",
+    "whyNotCompetedAway": "Policy cycles are few and slow, so the edge is hard to prove and tiring to hold.",
+    "priorKnowledge": "TLT trend was only tested before as part of ETF baskets."
+  }
+]

@@ -1,0 +1,333 @@
+{
+  "sealDate": "2023-12-18",
+  "priorTries": 44,
+  "trials": [
+    {
+      "symbol": "BTC-USD",
+      "rule": "cross_20_100_1",
+      "registered": "2026-12-26",
+      "sharpe": 0.046264816296946835,
+      "bar": 0.04458853132990301,
+      "confidence": 0.5336318581139389,
+      "verdict": "REJECT",
+      "opened": false,
+      "tries": 47,
+      "judged": "2026-12-26",
+      "annualSharpe": 0.8838880742783198,
+      "annualBar": 0.8518626949500582,
+      "holdSharpe": 1.1216148755497757
+    },
+    {
+      "symbol": "SPY",
+      "rule": "momentum_5_-1",
+      "registered": "2026-12-26",
+      "sharpe": -0.026627314144015667,
+      "bar": 0.0537222343871785,
+      "confidence": 0.0003863830655234102,
+      "verdict": "REJECT",
+      "opened": false,
+      "tries": 47,
+      "judged": "2026-12-26",
+      "annualSharpe": -0.422695507839949,
+      "annualBar": 0.8528140323791805,
+      "holdSharpe": 0.6427192728042505
+    },
+    {
+      "symbol": "TLT",
+      "rule": "momentum_200_1",
+      "registered": "2026-12-26",
+      "sharpe": 0.02458624444863862,
+      "bar": 0.0537222343871785,
+      "confidence": 0.11098204076468376,
+      "verdict": "REJECT",
+      "opened": false,
+      "tries": 47,
+      "judged": "2026-12-26",
+      "annualSharpe": 0.39029453090484084,
+      "annualBar": 0.8528140323791805,
+      "holdSharpe": -0.07851753549283262
+    }
+  ],
+  "searches": [
+    {
+      "id": "menu",
+      "date": "2026-12-26",
+      "newTries": 59997,
+      "tries": 60044,
+      "assets": 30,
+      "skipped": [],
+      "best": [
+        {
+          "symbol": "BTC-USD",
+          "rule": "cross_2_115_1",
+          "annualSharpe": 1.3548659948419997,
+          "annualBar": 1.6180920558114216,
+          "confidence": 0.23884201688720907,
+          "confidenceIfOnlyTry": 0.9991091826626914,
+          "days": 2552
+        },
+        {
+          "symbol": "ETH-USD",
+          "rule": "cross_4_50_1",
+          "annualSharpe": 1.270233189605694,
+          "annualBar": 1.6180920558114216,
+          "confidence": 0.1759357131595532,
+          "confidenceIfOnlyTry": 0.9979697349168284,
+          "days": 2552
+        },
+        {
+          "symbol": "NVDA",
+          "rule": "cross_40_175_1",
+          "annualSharpe": 1.201196466766164,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.131433096833515,
+          "confidenceIfOnlyTry": 0.9963829464754644,
+          "days": 1758
+        },
+        {
+          "symbol": "SOL-USD",
+          "rule": "momentum_29_1",
+          "annualSharpe": 1.9252514227980857,
+          "annualBar": 2.705254772872865,
+          "confidence": 0.10059089841782276,
+          "confidenceIfOnlyTry": 0.9955566035648022,
+          "days": 913
+        },
+        {
+          "symbol": "DOGE-USD",
+          "rule": "cross_34_70_-1",
+          "annualSharpe": 1.9260540578543934,
+          "annualBar": 2.6847490268495537,
+          "confidence": 0.09906263410942973,
+          "confidenceIfOnlyTry": 0.9966741333352864,
+          "days": 927
+        },
+        {
+          "symbol": "LTC-USD",
+          "rule": "cross_10_50_1",
+          "annualSharpe": 1.088756023145049,
+          "annualBar": 1.6180920558114216,
+          "confidence": 0.07025163299638176,
+          "confidenceIfOnlyTry": 0.9935092979833944,
+          "days": 2552
+        },
+        {
+          "symbol": "MSFT",
+          "rule": "cross_36_135_1",
+          "annualSharpe": 1.0404147401451096,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.06458120286353242,
+          "confidenceIfOnlyTry": 0.9864160618089977,
+          "days": 1758
+        },
+        {
+          "symbol": "VNQ",
+          "rule": "cross_32_70_-1",
+          "annualSharpe": 1.0364749466830563,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.05358640214584587,
+          "confidenceIfOnlyTry": 0.9897935867208886,
+          "days": 1758
+        },
+        {
+          "symbol": "XLV",
+          "rule": "cross_40_130_-1",
+          "annualSharpe": 0.9787508385263418,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.04101799102086323,
+          "confidenceIfOnlyTry": 0.9830364740875022,
+          "days": 1758
+        },
+        {
+          "symbol": "META",
+          "rule": "cross_32_55_1",
+          "annualSharpe": 0.9260567070583019,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.028194170012497133,
+          "confidenceIfOnlyTry": 0.9775427092232165,
+          "days": 1758
+        },
+        {
+          "symbol": "AAPL",
+          "rule": "momentum_23_1",
+          "annualSharpe": 0.8859222796823586,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.026661102673381842,
+          "confidenceIfOnlyTry": 0.9651809839655922,
+          "days": 1758
+        },
+        {
+          "symbol": "TSLA",
+          "rule": "momentum_18_1",
+          "annualSharpe": 0.8103362541279522,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.01649222388347049,
+          "confidenceIfOnlyTry": 0.9469536742360826,
+          "days": 1758
+        },
+        {
+          "symbol": "UNH",
+          "rule": "momentum_27_-1",
+          "annualSharpe": 0.77887811842051,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.01329985834289854,
+          "confidenceIfOnlyTry": 0.937569192139629,
+          "days": 1758
+        },
+        {
+          "symbol": "QQQ",
+          "rule": "cross_4_140_1",
+          "annualSharpe": 0.7438211104467016,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.010737391665006146,
+          "confidenceIfOnlyTry": 0.9244793652719275,
+          "days": 1758
+        },
+        {
+          "symbol": "XLK",
+          "rule": "cross_28_155_1",
+          "annualSharpe": 0.7112064367511364,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.008911454038780853,
+          "confidenceIfOnlyTry": 0.910084719668761,
+          "days": 1758
+        },
+        {
+          "symbol": "AMZN",
+          "rule": "cross_22_175_1",
+          "annualSharpe": 0.7210853747642901,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.00889111344464355,
+          "confidenceIfOnlyTry": 0.9165989910832478,
+          "days": 1758
+        },
+        {
+          "symbol": "TLT",
+          "rule": "cross_14_50_1",
+          "annualSharpe": 0.6819019356661307,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.006586747935090453,
+          "confidenceIfOnlyTry": 0.9001004339093,
+          "days": 1758
+        },
+        {
+          "symbol": "IWM",
+          "rule": "cross_34_150_-1",
+          "annualSharpe": 0.669861152020164,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.005916138847746166,
+          "confidenceIfOnlyTry": 0.894971550749096,
+          "days": 1758
+        },
+        {
+          "symbol": "ADA-USD",
+          "rule": "cross_6_140_1",
+          "annualSharpe": 1.0644966017574886,
+          "annualBar": 2.579744553962938,
+          "confidence": 0.005915318513341372,
+          "confidenceIfOnlyTry": 0.893940408033596,
+          "days": 1004
+        },
+        {
+          "symbol": "EEM",
+          "rule": "cross_20_65_1",
+          "annualSharpe": 0.6278213489009303,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.004182998490435297,
+          "confidenceIfOnlyTry": 0.8740389242498183,
+          "days": 1758
+        },
+        {
+          "symbol": "XLM-USD",
+          "rule": "cross_40_175_-1",
+          "annualSharpe": 0.7076886841085722,
+          "annualBar": 1.960170142530723,
+          "confidence": 0.0036130297757890895,
+          "confidenceIfOnlyTry": 0.8430573552548187,
+          "days": 1739
+        },
+        {
+          "symbol": "XLF",
+          "rule": "cross_16_240_-1",
+          "annualSharpe": 0.6023284713041994,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.00349255504487328,
+          "confidenceIfOnlyTry": 0.8588326799028554,
+          "days": 1758
+        },
+        {
+          "symbol": "GOOGL",
+          "rule": "cross_40_55_1",
+          "annualSharpe": 0.5737189738339925,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.003116638342689604,
+          "confidenceIfOnlyTry": 0.8378115029765656,
+          "days": 1758
+        },
+        {
+          "symbol": "LINK-USD",
+          "rule": "momentum_49_-1",
+          "annualSharpe": 0.7351043311591839,
+          "annualBar": 2.022169401677245,
+          "confidence": 0.0030960153391570433,
+          "confidenceIfOnlyTry": 0.8510646506039934,
+          "days": 1634
+        },
+        {
+          "symbol": "XLE",
+          "rule": "momentum_163_1",
+          "annualSharpe": 0.5698736017279832,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.0025360173931837093,
+          "confidenceIfOnlyTry": 0.8403129717445055,
+          "days": 1758
+        },
+        {
+          "symbol": "XOM",
+          "rule": "cross_16_230_1",
+          "annualSharpe": 0.5320429224624432,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.0021048561780431796,
+          "confidenceIfOnlyTry": 0.8111182391356446,
+          "days": 1758
+        },
+        {
+          "symbol": "JPM",
+          "rule": "cross_14_45_-1",
+          "annualSharpe": 0.4522227264103761,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.0010245373223283227,
+          "confidenceIfOnlyTry": 0.7499846827636352,
+          "days": 1758
+        },
+        {
+          "symbol": "GLD",
+          "rule": "cross_38_60_1",
+          "annualSharpe": 0.4437064182921881,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.0009708919971280205,
+          "confidenceIfOnlyTry": 0.7423437047638741,
+          "days": 1758
+        },
+        {
+          "symbol": "EFA",
+          "rule": "momentum_79_1",
+          "annualSharpe": 0.4258605188504833,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.0007487367577660997,
+          "confidenceIfOnlyTry": 0.728791618334734,
+          "days": 1758
+        },
+        {
+          "symbol": "SPY",
+          "rule": "momentum_81_-1",
+          "annualSharpe": 0.3328409054836706,
+          "annualBar": 1.619899097656996,
+          "confidence": 0.00034447564600026404,
+          "confidenceIfOnlyTry": 0.6401211607177064,
+          "days": 1758
+        }
+      ]
+    }
+  ]
+}
