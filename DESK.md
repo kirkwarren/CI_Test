@@ -2,7 +2,7 @@
 
 *A rule menu, a judge and a referee, after an X article (article 2132097729333469184). Build data ends before 2023-12-18; later data is sealed and opened once per idea, only if the idea passes. Paper only: no broker, no keys, no orders. Commands: `./scripts/desk.sh ideas | search | noise`.*
 
-**Tries counted so far: 60,044** (including 44 strategies from PROGRAMS.md and HEDGE-FUND-TEST.md). Approved for paper: **0**.
+**Tries counted so far: 60,062** (including 44 strategies from PROGRAMS.md and HEDGE-FUND-TEST.md). Approved for paper: **0**.
 
 ## Ideas with a reason
 
