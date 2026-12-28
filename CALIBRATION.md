@@ -2,12 +2,12 @@
 
 *The only honest meaning of "accurately predicts": make explicit probability-interval forecasts, register them BEFORE the outcome, then score every one when it matures. Accuracy is calibration — 68% intervals should contain the outcome ~68% of the time, 95% intervals ~95%. This page is the platform's complete accuracy record, misses included. Point predictions of direction are deliberately absent; they are not honestly makeable.*
 
-Registered forecasts: **3624** (152 added this run) · matured & scored: **1172** · pending: **2452**
+Registered forecasts: **3776** (152 added this run) · matured & scored: **1226** · pending: **2550**
 
 | Horizon | Matured | 68%-interval coverage (target ≈68%) | 95%-interval coverage (target ≈95%) |
 |---|---|---|---|
-| 1m | 738 | 66% | 94% |
-| 3m | 434 | 69% | 97% |
+| 1m | 776 | 67% | 95% |
+| 3m | 450 | 67% | 96% |
 | 1y | 0 | awaiting maturity | awaiting maturity |
 | 5y | 0 | awaiting maturity | awaiting maturity |
 
