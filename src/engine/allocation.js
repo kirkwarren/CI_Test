@@ -88,7 +88,7 @@ export function portfolioVol(barsBySymbol, weights, { lookback = 90, ppy = 252 }
 }
 
 // Build the weekly allocation.
-//   inputs.volsBySymbol   - trailing 12m annualized vol per symbol
+//   inputs.volsBySymbol   - annualized vol per symbol over the screen window (3 years)
 //   inputs.screenTop      - equities/ETFs ordered by composite screen (best first)
 //   inputs.cryptoAbove200d- trend gate state for the crypto sleeve
 //   inputs.barsBySymbol   - daily bars for portfolio-vol overlay (optional)
@@ -104,7 +104,7 @@ export function buildAllocation(inputs, rules = ALLOCATION_RULES) {
       symbol: s,
       weight: R.coreSleeve * coreW[i],
       sleeve: 'core',
-      rule: `inverse-vol core (12m vol ${(coreVols[i] * 100).toFixed(0)}%), cap ${(R.coreMaxWeight * 100).toFixed(0)}%`,
+      rule: `inverse-vol core (3y vol ${(coreVols[i] * 100).toFixed(0)}%), cap ${(R.coreMaxWeight * 100).toFixed(0)}%`,
     });
   });
 

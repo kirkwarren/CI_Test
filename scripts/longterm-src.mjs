@@ -14,6 +14,7 @@ import path from 'node:path';
 import { parseCsvBars, inferPeriodsPerYear } from '../src/engine/loader';
 import { megaTrendSummary } from '../src/engine/megatrends';
 import { buildAllocation, ALLOCATION_RULES } from '../src/engine/allocation';
+import { ewmaVol, garchVol, portfolioReturns } from '../src/engine/volforecast';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const HIST_DIR = path.join(DATA_DIR, 'history');
@@ -108,6 +109,18 @@ async function main() {
     asOf: screen.summary.dataThrough,
   });
 
+  // Comparison only: what other volatility estimates would have done to the
+  // overlay this week (OVERLAY.md). Nothing here feeds the weights above.
+  const unscaled = Object.fromEntries(allocation.allocations.map((l) => [l.symbol, l.weight / allocation.overlay.scale]));
+  const held = Object.keys(unscaled);
+  const byDate = Object.fromEntries(held.map((s) => [s, new Map(barsBySymbol[s].map((b) => [b.date, b.close]))]));
+  const shared = barsBySymbol.SPY.map((b) => b.date).filter((d) => held.every((s) => byDate[s].has(d)));
+  const aligned = Object.fromEntries(held.map((s) => [s, shared.map((d) => byDate[s].get(d))]));
+  const past = portfolioReturns(aligned, unscaled, 0, shared.length - 1);
+  allocation.overlayComparison = [['Exponential (0.94)', ewmaVol(past)], ['GARCH(1,1)', garchVol(past)]].map(([method, vol]) => ({
+    method, vol, scale: Math.min(1, ALLOCATION_RULES.portfolioVolTarget / vol),
+  }));
+
   const A = [];
   A.push('# Weekly Model Allocation (rules-based)');
   A.push('');
@@ -121,6 +134,8 @@ async function main() {
   A.push(`| ${(allocation.cash * 100).toFixed(1)}% | **CASH** | reserve | cash floor${allocation.overlay.scale < 1 ? ' + vol-target overlay overflow' : ''}${!btc?.above200d ? ' + closed crypto gate' : ''} |`);
   A.push('');
   A.push(`Portfolio vol overlay: realized ${allocation.overlay.realizedVol ? (allocation.overlay.realizedVol * 100).toFixed(1) + '%' : 'n/a'} vs target ${(allocation.overlay.target * 100).toFixed(0)}% → scale ${allocation.overlay.scale.toFixed(2)}.`);
+  A.push('');
+  A.push(`For comparison only, not used in the weights: ${allocation.overlayComparison.map((o) => `${o.method} reads ${(o.vol * 100).toFixed(1)}% → scale ${o.scale.toFixed(2)}`).join('; ')}. See OVERLAY.md.`);
   A.push('');
   A.push('## Why these rules and not "better" ones');
   A.push('');

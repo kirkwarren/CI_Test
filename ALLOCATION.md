@@ -5,11 +5,11 @@
 | Weight | Asset | Sleeve | Rule (auditable) |
 |---|---|---|---|
 | 13.8% | **TLT** | diversifier | low measured STRESS-day correlation to equities (study 4) |
-| 11.2% | **EFA** | core | inverse-vol core (12m vol 16%), cap 20% |
-| 11.0% | **SPY** | core | inverse-vol core (12m vol 16%), cap 20% |
-| 8.4% | **IWM** | core | inverse-vol core (12m vol 21%), cap 20% |
-| 8.2% | **EEM** | core | inverse-vol core (12m vol 22%), cap 20% |
-| 8.0% | **QQQ** | core | inverse-vol core (12m vol 22%), cap 20% |
+| 11.2% | **EFA** | core | inverse-vol core (3y vol 16%), cap 20% |
+| 11.0% | **SPY** | core | inverse-vol core (3y vol 16%), cap 20% |
+| 8.4% | **IWM** | core | inverse-vol core (3y vol 21%), cap 20% |
+| 8.2% | **EEM** | core | inverse-vol core (3y vol 22%), cap 20% |
+| 8.0% | **QQQ** | core | inverse-vol core (3y vol 22%), cap 20% |
 | 7.5% | **GLD** | diversifier | low measured STRESS-day correlation to equities (study 4) |
 | 2.8% | **AAPL** | momentum-tilt | top-3 composite screen; documented factor, but it FAILED our own 3y test (study 5) — kept small |
 | 2.8% | **META** | momentum-tilt | top-3 composite screen; documented factor, but it FAILED our own 3y test (study 5) — kept small |
