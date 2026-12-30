@@ -47,6 +47,7 @@ def study(q, t):
     side = np.where(I >= STRONG, 1, np.where(I <= 1 - STRONG, -1, 0))
     on = side != 0
     out["strong"] = on.mean()
+    out["signals"] = on.sum()
     for h in MARKS:
         move = mid[at(grid + h * SEC)] / m0 - 1
         out[f"move{h}"] = (side * move)[on].mean() * 1e4
@@ -136,7 +137,7 @@ def main(folders):
         found = list(ex.map(one, files))
     for f, (r, hours, nq, nt) in zip(files, found):
         c = lambda k: f"{r[k].mean():+.3f}"
-        L += [f"## {f.name.split('_')[2]}", "", f"{hours:.1f} hours, {nq:,} quotes, {nt:,} trades, {len(r)} blocks. Average spread {r.spread.mean():.3f} bp. Imbalance was strong {r.strong.mean() * 100:.0f}% of the time.", "",
+        L += [f"## {f.name.split('_')[2]}", "", f"{hours:.1f} hours, {nq:,} quotes, {nt:,} trades, {len(r)} blocks. Average spread {r.spread.mean():.3f} bp. Imbalance was strong {r.strong.mean() * 100:.0f}% of the time: {int(r.signals.sum()):,} signals in {(r.signals > 0).sum()} blocks.", "",
               "| After strong imbalance | Mid price moves the predicted way | Right, when it moves | t across blocks |", "|---|---|---|---|"]
         L += [f"| {h}s later | {c(f'move{h}')} bp | {r[f'right{h}'].mean() * 100:.0f}% | {tstat(r[f'move{h}']):.1f} |" for h in MARKS]
         L += ["", "| Taking: cross the spread, leave after 10s | Before fees | After fees |", "|---|---|---|"]
@@ -146,7 +147,8 @@ def main(folders):
         L += ["", f"A maker needs at least {MAKER} bp here on each side just to cover fees.", ""]
     L += ["## Limits", "", f"1. {len(files)} sample{'s' if len(files) > 1 else ''}, {sum(x[1] for x in found):.0f} hours in all, on one contract. The plan was 28 days; the free source reached its transfer limit.",
           "2. Any 2026 sample was recorded live, where quotes arrive in slices of roughly 200 ms, so it cannot show the fastest moves.",
-          "3. Queue position is estimated from displayed size. Not a forecast or a recommendation.", ""]
+          "3. Results average the blocks equally, so a sample with few signals says little about the signal or about delay.",
+          "4. Queue position is estimated from displayed size. Not a forecast or a recommendation.", ""]
     Path("ORDERBOOK.md").write_text("\n".join(L))
     print("\n".join(L))
 
