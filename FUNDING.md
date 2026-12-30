@@ -1,6 +1,6 @@
 # Funding-rate study
 
-*Deribit BTC and ETH perpetuals, hourly, daily rules over 2019-05-03 to 2026-12-28. Experiment A follows an X article ("How to Build a One-Person Quant Trading Lab"); B and C are ours. Regenerate: `NODE_USE_ENV_PROXY=1 node scripts/fetch-funding.mjs && ./scripts/funding.sh`.*
+*Deribit BTC and ETH perpetuals, hourly, daily rules over 2019-05-03 to 2026-12-29. Experiment A follows an X article ("How to Build a One-Person Quant Trading Lab"); B and C are ours. Regenerate: `NODE_USE_ENV_PROXY=1 node scripts/fetch-funding.mjs && ./scripts/funding.sh`.*
 
 Funding is a fee paid between holders of perpetual futures. When it is positive, buyers pay sellers.
 
@@ -20,14 +20,14 @@ High minus other: 95% range -1.03% to +0.45%. Not a reliable gain, so the final 
 | Rule | Yearly, first 70% | Benchmark | Monthly t of the difference | Yearly, last 30% | Benchmark | Worst fall | Result |
 |---|---|---|---|---|---|---|---|
 | B1. Carry, always on (vs T-bills) | +8.0% | +2.4% | 2.93 | +4.6% | +4.1% | -8.0% | fail |
-| B2. Carry when funding beats T-bills (120 switches) | +5.2% | +2.4% | 1.53 | +0.0% | +4.1% | -5.0% | fail |
-| C. Step aside when crowded (14% of days; vs holding) | +28.1% | +40.8% | -1.20 | -28.3% | -10.2% | -68.4% | fail |
+| B2. Carry when funding beats T-bills (121 switches) | +5.2% | +2.4% | 1.53 | -0.1% | +4.1% | -5.0% | fail |
+| C. Step aside when crowded (14% of days; vs holding) | +28.0% | +40.8% | -1.20 | -28.9% | -10.9% | -68.4% | fail |
 
-The last 30% starts 2024-10-08. Always-on carry by year, against T-bills:
+The last 30% starts 2024-10-09. Always-on carry by year, against T-bills:
 
 | | 2019 (part) | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
 |---|---|---|---|---|---|---|---|---|
-| Carry | +2.8% | +9.8% | +17.7% | -2.2% | +7.0% | +10.8% | +5.6% | +1.1% |
+| Carry | +2.8% | +9.8% | +17.7% | -2.2% | +7.0% | +10.8% | +5.6% | +1.2% |
 | T-bills | +0.7% | +0.4% | +0.0% | +2.0% | +5.2% | +5.1% | +4.1% | +3.8% |
 
 ## ETH
@@ -47,13 +47,13 @@ High minus other: 95% range -0.39% to +0.71%. Not a reliable gain, so the final 
 |---|---|---|---|---|---|---|---|
 | B1. Carry, always on (vs T-bills) | +5.8% | +2.4% | 1.49 | +2.1% | +4.1% | -7.6% | fail |
 | B2. Carry when funding beats T-bills (140 switches) | +4.0% | +2.4% | 0.81 | -1.5% | +4.1% | -8.9% | fail |
-| C. Step aside when crowded (15% of days; vs holding) | +47.2% | +59.1% | -1.14 | -28.0% | -17.6% | -75.0% | fail |
+| C. Step aside when crowded (15% of days; vs holding) | +47.1% | +59.3% | -1.16 | -28.6% | -18.8% | -75.0% | fail |
 
-The last 30% starts 2024-10-08. Always-on carry by year, against T-bills:
+The last 30% starts 2024-10-09. Always-on carry by year, against T-bills:
 
 | | 2019 (part) | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
 |---|---|---|---|---|---|---|---|---|
-| Carry | -1.6% | +6.5% | +18.8% | -5.9% | +8.2% | +8.8% | +1.0% | +0.7% |
+| Carry | -1.6% | +6.5% | +18.8% | -5.9% | +8.2% | +8.8% | +1.0% | +0.8% |
 | T-bills | +0.7% | +0.4% | +0.0% | +2.0% | +5.2% | +5.1% | +4.1% | +3.8% |
 
 ## Limits
