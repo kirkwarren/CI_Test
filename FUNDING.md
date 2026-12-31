@@ -1,6 +1,6 @@
 # Funding-rate study
 
-*Deribit BTC and ETH perpetuals, hourly, daily rules over 2019-05-03 to 2026-12-29. Experiment A follows an X article ("How to Build a One-Person Quant Trading Lab"); B and C are ours. Regenerate: `NODE_USE_ENV_PROXY=1 node scripts/fetch-funding.mjs && ./scripts/funding.sh`.*
+*Deribit BTC and ETH perpetuals, hourly, daily rules over 2019-05-03 to 2026-12-30. Experiment A follows an X article ("How to Build a One-Person Quant Trading Lab"); B and C are ours. Regenerate: `NODE_USE_ENV_PROXY=1 node scripts/fetch-funding.mjs && ./scripts/funding.sh`.*
 
 Funding is a fee paid between holders of perpetual futures. When it is positive, buyers pay sellers.
 
@@ -20,8 +20,8 @@ High minus other: 95% range -1.03% to +0.45%. Not a reliable gain, so the final 
 | Rule | Yearly, first 70% | Benchmark | Monthly t of the difference | Yearly, last 30% | Benchmark | Worst fall | Result |
 |---|---|---|---|---|---|---|---|
 | B1. Carry, always on (vs T-bills) | +8.0% | +2.4% | 2.93 | +4.6% | +4.1% | -8.0% | fail |
-| B2. Carry when funding beats T-bills (121 switches) | +5.2% | +2.4% | 1.53 | -0.1% | +4.1% | -5.0% | fail |
-| C. Step aside when crowded (14% of days; vs holding) | +28.0% | +40.8% | -1.20 | -28.9% | -10.9% | -68.4% | fail |
+| B2. Carry when funding beats T-bills (122 switches) | +5.2% | +2.4% | 1.53 | -0.3% | +4.1% | -5.0% | fail |
+| C. Step aside when crowded (14% of days; vs holding) | +28.0% | +40.8% | -1.20 | -27.6% | -9.3% | -68.4% | fail |
 
 The last 30% starts 2024-10-09. Always-on carry by year, against T-bills:
 
@@ -47,7 +47,7 @@ High minus other: 95% range -0.39% to +0.71%. Not a reliable gain, so the final 
 |---|---|---|---|---|---|---|---|
 | B1. Carry, always on (vs T-bills) | +5.8% | +2.4% | 1.49 | +2.1% | +4.1% | -7.6% | fail |
 | B2. Carry when funding beats T-bills (140 switches) | +4.0% | +2.4% | 0.81 | -1.5% | +4.1% | -8.9% | fail |
-| C. Step aside when crowded (15% of days; vs holding) | +47.1% | +59.3% | -1.16 | -28.6% | -18.8% | -75.0% | fail |
+| C. Step aside when crowded (15% of days; vs holding) | +47.1% | +59.3% | -1.16 | -28.7% | -17.4% | -75.0% | fail |
 
 The last 30% starts 2024-10-09. Always-on carry by year, against T-bills:
 
