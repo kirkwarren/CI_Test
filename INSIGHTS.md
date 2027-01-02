@@ -6,7 +6,7 @@
 
 | Asset | Excess kurtosis (0 = normal) | Worst day | 3σ days observed | 3σ days a normal distribution predicts |
 |---|---|---|---|---|
-| BTC-USD | 3.75 | -14.0% | 17 | 3.0 |
+| BTC-USD | 3.76 | -14.0% | 17 | 3.0 |
 | SPY | 17.65 | -5.9% | 9 | 2.0 |
 | NVDA | 13.55 | -17.0% | 8 | 2.0 |
 
@@ -16,8 +16,8 @@
 
 | Asset | Full-period return | Missing the 10 BEST days | Missing the 10 WORST days | Best days within ±5d of a worst day |
 |---|---|---|---|---|
-| BTC-USD | +9.7% | -56.4% | +185.7% | 60% |
-| ETH-USD | -32.2% | -83.4% | +137.7% | 50% |
+| BTC-USD | +10.4% | -56.1% | +187.6% | 60% |
+| ETH-USD | -30.0% | -82.8% | +145.5% | 50% |
 | SPY | +53.1% | +6.7% | +124.2% | 50% |
 | QQQ | +64.6% | +3.6% | +167.4% | 40% |
 | NVDA | +180.0% | -19.1% | +706.5% | 30% |
@@ -28,7 +28,7 @@
 
 | Asset | Direction: lag-1 autocorr | Direction: avg lags 1–10 | Volatility (\|r\|): lag-1 autocorr | Volatility: avg lags 1–10 |
 |---|---|---|---|---|
-| BTC-USD | -0.027 | -0.001 | 0.183 | 0.067 |
+| BTC-USD | -0.024 | -0.001 | 0.182 | 0.067 |
 | SPY | -0.079 | -0.022 | 0.212 | 0.134 |
 
 **What it means:** yesterday's return says little about which WAY today goes (direction autocorrelation small, slightly negative here — mild mean reversion at best), but yesterday's SIZE of move says a lot about today's size (volatility autocorrelation several times larger, and it persists across lags). This asymmetry is the closest thing to a free, robust "truth" in market data — and note what it implies: the predictable quantity (risk) is the one honest systems manage, while the unpredictable one (direction) is the one hype systems claim to know.
@@ -38,7 +38,7 @@
 | Pair | Calm-day correlation | Stress-day correlation (top-quartile moves) |
 |---|---|---|
 | BTC-USD/ETH-USD | 0.59 | 0.88 |
-| BTC-USD/SPY | 0.21 | 0.49 |
+| BTC-USD/SPY | 0.22 | 0.48 |
 | SPY/QQQ | 0.82 | 0.97 |
 | SPY/TLT | 0.13 | 0.07 |
 | SPY/GLD | 0.07 | 0.27 |
@@ -53,10 +53,10 @@ Classic 12-1 momentum (the 11-month return ending one month before entry), month
 
 | Universe | Top-quartile (past winners) | Bottom-quartile (past losers) | Equal-weight all | Months top beat bottom |
 |---|---|---|---|---|
-| 16 crypto | -73.2% | -77.0% | -69.2% | 43% |
+| 16 crypto | -73.0% | -74.7% | -67.7% | 48% |
 | 22 equities/ETFs | +15.9% | +32.7% | +22.7% | 59% |
 
-**What it means:** this is the honest test of the dashboard screen's core premise on our own data, and the result cuts however it cuts: in crypto, past winners beat past losers (-73.2% vs -77.0%); in equities, past winners LAGGED past losers (+15.9% vs +32.7%). Factor premia are noisy and episodic, and three years is a short sample — which is precisely why a screen built on momentum must be treated as a tilt, not a truth. The equal-weight column shows how much of everything is just market beta. Where our own screen's premise fails on our own data, we say so.
+**What it means:** this is the honest test of the dashboard screen's core premise on our own data, and the result cuts however it cuts: in crypto, past winners beat past losers (-73.0% vs -74.7%); in equities, past winners LAGGED past losers (+15.9% vs +32.7%). Factor premia are noisy and episodic, and three years is a short sample — which is precisely why a screen built on momentum must be treated as a tilt, not a truth. The equal-weight column shows how much of everything is just market beta. Where our own screen's premise fails on our own data, we say so.
 
 ## 6 · Is the strategy distinguishable from luck? (usually: no)
 
@@ -64,7 +64,7 @@ Classic 12-1 momentum (the 11-month return ending one month before entry), month
 
 | Asset | Trend strategy, unit-notional replay (actual sized backtest) | Random-trader median | Random 95th percentile | Strategy's percentile among random |
 |---|---|---|---|---|
-| BTC-USD | -20.4% (+1.6%) | -20.6% | +118.5% | 50th |
+| BTC-USD | -19.7% (+1.6%) | -20.8% | +123.0% | 51st |
 | SPY | -3.2% (-6.2%) | -4.5% | +20.1% | 54th |
 
 **What it means:** a strategy below the ~95th percentile of random traders is statistically indistinguishable from luck. This is the test every "look at my bot's returns" screenshot silently fails — with enough random traders, some always look brilliant. Survivors post; the rest delete their accounts.
